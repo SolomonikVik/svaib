@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>svaib — обложка YouTube</title>
+<!-- Обложка записи на YouTube — разделитель блока шаблона презентаций. Копия кладётся в presentation/ события, рядом со slides.css.
+     Менять: текст в .meta, .kick, h2, .sub, дату в .foot и картинку в .art (из img/ события).
+     PNG: swift marketing/presentations/template/render-png.swift <обложка>.html cover.png 1920 1080, затем sips -z 720 1280 cover.png -->
+<link rel="stylesheet" href="fonts/montserrat.css">
+<link rel="stylesheet" href="slides.css">
+<style>
+  html, body { width: 1920px; height: 1080px; }
+  .deck { left: 0; top: 0; transform: none; }
+  .yt .mid { grid-template-columns: minmax(0, 1fr) 720px; gap: 80px; }
+  .yt .kick { font: 700 60px/1.1 var(--display); letter-spacing: -0.02em; color: var(--teal-deep); }
+  .yt h2 { margin-top: 28px; font-size: 116px; line-height: 1.04; }
+  .yt .sub { margin-top: 40px; font: 500 40px/1.3 var(--body); color: var(--ink-soft); }
+  .yt .art { width: 720px; height: 720px; }
+  .yt .foot { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide divider yt is-on">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+    <circle class="sh" cx="20" cy="1080" r="190" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Запись семинара</p></header>
+    <main class="mid">
+      <div>
+        <p class="kick">Живой показ</p>
+        <h2><em>AI</em>-партнёр руководителя</h2>
+        <p class="sub">на реальных задачах</p>
+      </div>
+      <img class="art" src="img/ai-partner-telegram.webp" alt="AI-партнёр svaib">
+    </main>
+    <footer class="foot"><p>15 октября 2026</p></footer>
+  </div>
+</section>
+</div>
+</body>
+</html>

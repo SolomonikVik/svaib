@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svaib — семинар ответов, тема 1</title>
+<!-- Montserrat — локально, показ не зависит от сети; Inter — из сети, без неё системный шрифт -->
+<link rel="stylesheet" href="fonts/montserrat.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<!-- Стили — внутри файла: база из шаблона презентаций и стили слайдов через их id. Шрифты, логотип и листание — общие с презентацией семинара 1 в этой папке. -->
+<style>
+/* Общий стиль презентации svaib — «мастер-слайд».
+   Холст 1920×1080, масштабируется под окно. Вид — по гайду презентаций (marketing/brand/brand-design-presentation.md)
+   и брендбуку svaib; мозаика ракурсов и розовая точка — из заставки семинара 15.10.
+   Бирюзовый — база; яркий розовый — акцент и фирменная точка; бледно-розовый — тёплое пятно; жёлтый — редко. */
+:root {
+  --bg: #FAFBFC;
+  --card: #FFFFFF;
+  --ink: #2C3E50;
+  --ink-soft: #5A6C7D;
+  --line: #DCE3E8;
+  --bullet: #B9C4CE;
+  --teal: #00B4A6;
+  --teal-deep: #008B7F;
+  --tint: #E0F7F5;
+  --tint-edge: #9ADDD6;
+  --tint-soft: #EAF8F6;
+  --soft: #F0FDFB;
+  --pink: #FF4D8D;
+  --pink-100: #FFE5ED;
+  --pink-edge: #FFB8D0;
+  --yellow: #FFD600;
+  --display: "Montserrat", "Arial Black", "Helvetica Neue", sans-serif;
+  --body: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+body { color: var(--ink); font-family: var(--body); }
+p, h1, h2, h3, ul { margin: 0; padding: 0; }
+
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+.slide { position: absolute; inset: 0; background: var(--bg); overflow: hidden; display: none; }
+.slide.is-on { display: block; }
+
+/* Рамка слайда: полоса, шапка с логотипом и номером блока, середина, подвал */
+.stripe { position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--teal); }
+.frame { position: relative; height: 100%; padding: 64px 96px 56px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 28px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; }
+/* Логотип — знак и слово одной бирюзы; знак — бирюзовая версия в скруглённом квадрате (marketing/brand/brand.md, «Знак: путь и точка») */
+.brand { font: 800 44px/1 var(--display); letter-spacing: -0.045em; color: var(--teal); }
+.brand::before { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.28em; vertical-align: -0.17em; background: url(img/svaib-mark-square-white-on-teal.svg) center / contain no-repeat; }
+.brand span { color: var(--pink); }
+.meta, .kicker { font: 500 19px/1.2 var(--body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); }
+/* Номер блока выступления и его название, между ними — розовая точка */
+.kicker b { font-weight: 600; color: var(--teal-deep); }
+.kd { display: inline-block; width: 9px; height: 9px; margin: 0 14px 0 13px; border-radius: 50%; background: var(--pink); vertical-align: 0.18em; }
+.foot { display: flex; justify-content: space-between; align-items: flex-end; font: 400 22px/1.3 var(--body); color: var(--ink-soft); }
+.foot strong { font-weight: 600; color: var(--ink); }
+
+/* Выделенное слово заголовка — тот же Montserrat, розовым. svaib в заголовке — как логотип */
+h2 em { font-style: normal; color: var(--pink); }
+.wm { white-space: nowrap; }
+.wm .sv, .wm .b { color: var(--teal); }
+.wm .ai, .wm .dot { color: var(--pink); }
+
+/* Строки заголовка не переносятся: если не влезают, slides.js уменьшает кегль (атрибут data-fit) */
+.ln { display: block; white-space: nowrap; width: max-content; }
+
+/* Фон: 2–3 фигуры по краям (крупная обрезана краем, средняя, мелкая) и клякса под главной картинкой.
+   Фигуры медленно плывут, пока слайд открыт (класс .play ставит slides.js) */
+.shapes { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--teal); pointer-events: none; }
+.shapes .sh { transform-box: fill-box; transform-origin: center; }
+.shapes .k-pink { fill: var(--pink-100); opacity: 0.9; }
+.shapes .k-yellow { fill: var(--yellow); opacity: 0.55; }
+.blob { fill: var(--tint-soft); }
+.slide.play .sh-drift { animation: drift 14s ease-in-out infinite alternate; }
+.slide.play .sh-spin { animation: spin 70s linear infinite; }
+.slide.play .sh-bob { animation: bob 11s ease-in-out infinite alternate; }
+.slide.play .sh-breathe { animation: breathe 9s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(34px, -22px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { to { transform: translateY(-26px) rotate(90deg); } }
+@keyframes breathe { to { transform: scale(1.12); } }
+
+/* Появление по нажатию: элемент с data-step="N" скрыт, пока не открыт N-й шаг слайда (класс .shown ставит slides.js) */
+[data-step] { opacity: 0; transform: translateY(18px); transition: opacity 1.2s ease, transform 1.5s cubic-bezier(.22, .7, .2, 1); }
+[data-step].shown { opacity: 1; transform: none; }
+
+/* Мозаика семи ракурсов — из заставки; плитки и значки определены в slides.html.
+   У ракурса один цвет на всю презентацию: «цели» — жёлтые, «ритм» — бледно-розовый */
+.tile .bg { stroke: none; }
+.t-deep  { --g: #FFFFFF; --l: #FFFFFF; }
+.t-deep .bg  { fill: var(--teal-deep); }
+.t-tint  { --g: var(--teal-deep); --l: var(--ink); }
+.t-tint .bg  { fill: var(--tint); stroke: var(--tint-edge); stroke-width: 1.5; }
+.t-teal  { --g: var(--ink); --l: var(--ink); }
+.t-teal .bg  { fill: var(--teal); }
+.t-block { --g: var(--teal); --l: #FFFFFF; }
+.t-block .bg { fill: var(--ink); }
+.t-yellow { --g: var(--ink); --l: var(--ink); }
+.t-yellow .bg { fill: var(--yellow); }
+.t-pink  { --g: var(--pink); --l: var(--ink); }
+.t-pink .bg  { fill: var(--pink-100); stroke: var(--pink-edge); stroke-width: 1.5; }
+.gs { fill: none; stroke: var(--g); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.gf { fill: var(--g); stroke: none; }
+.lbl { fill: var(--l); font: 600 32px var(--display); letter-spacing: -0.01em; }
+/* Розовые метки — ракурс подключён к AI; пустые кольца — не подключён */
+.ind { fill: var(--pink); }
+.ind-off { fill: none; stroke: var(--ink); stroke-opacity: 0.35; stroke-width: 2.5; }
+.ind-off.on-dark { stroke: #FFFFFF; stroke-opacity: 0.55; }
+.slot { fill: none; stroke: var(--pink-edge); stroke-width: 3.5; stroke-dasharray: 12 12; }
+.ai-dot { fill: var(--pink); }
+.dim { opacity: 0.35; }
+
+/* Значок ракурса — тот же, что на плитке; в карточке стоит вместо сторонней иконки */
+.glyph { display: block; height: 46px; width: auto; overflow: visible; --g: var(--teal-deep); }
+
+/* Точка AI медленно дышит: класс .ai-breathe для любой фигуры; на пути разделителя так дышит текущий блок */
+.ai-breathe { transform-box: fill-box; transform-origin: center; }
+.slide.play .ai-breathe { animation: aiBreathe 4s ease-in-out infinite alternate; }
+@keyframes aiBreathe { to { transform: scale(1.07); } }
+
+/* Разделитель блока: светлый фон, огромные номер и название, внизу путь из семи блоков — текущий розовый.
+   С картинкой название слева, картинка справа; без картинки (.solo) — название по центру */
+.divider { background: var(--soft); }
+.divider .mid { display: grid; grid-template-columns: minmax(0, 1fr) 720px; gap: 64px; align-items: center; min-height: 0; }
+.divider.solo .mid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.divider .num { font: 800 180px/1 var(--display); letter-spacing: -0.04em; color: var(--teal-deep); }
+.divider h2 { margin-top: 24px; font: 700 112px/1.05 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+.divider .art { width: 720px; height: 720px; object-fit: contain; }
+.divider .blob { fill: var(--tint); }
+.path { display: block; height: 36px; width: auto; overflow: visible; }
+.path line { stroke: var(--tint-edge); stroke-width: 3; }
+.path .done { fill: var(--teal); }
+.path .next { fill: var(--soft); stroke: var(--teal); stroke-width: 3; }
+.path .now { fill: var(--pink); transform-box: fill-box; transform-origin: center; }
+.divider.play .path .now { animation: aiBreathe 4s ease-in-out infinite alternate; }
+.divider .art-slot { width: 720px; height: 720px; }
+.divider.solo .foot { justify-content: center; }
+.divider.solo h2 { max-width: 1500px; }
+
+/* Место под картинку: пока картинки нет — пунктирная заглушка с подписью */
+.art-slot { position: relative; width: 640px; height: 640px; }
+.art-slot .ph { position: absolute; inset: 48px; display: grid; place-items: center; padding: 40px; border: 3px dashed var(--tint-edge); border-radius: 32px; font: 500 22px/1.5 var(--body); color: var(--ink-soft); text-align: center; }
+.art-slot img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+
+/* Тарифы: сначала все четыре карточки серые. По нажатию слева направо: текущая — зелёная, пройденные — обычные,
+   впереди — серые. Последнее нажатие (data-steps на слайде) — все обычные, зелёной снова становится рекомендуемая (.hl).
+   Бейдж «оптимальный путь» стоит всегда. Значок вверху — кто идёт этим путём; Виктор и Эрик — розовые точки рядом с командой */
+.prices .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 36px; min-height: 0; }
+.prices .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.prices h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+.prices .head p { max-width: 560px; font: 400 25px/1.5 var(--body); color: var(--ink-soft); text-align: right; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; min-height: 0; }
+.card { position: relative; display: flex; flex-direction: column; padding: 30px 30px 28px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); }
+.prices .card[data-step] { opacity: 0.3; transform: none; transition: opacity 1s ease; }
+.prices .card[data-step].shown { opacity: 1; }
+.prices[data-at="1"] .card[data-step="1"],
+.prices[data-at="2"] .card[data-step="2"],
+.prices[data-at="3"] .card[data-step="3"],
+.prices[data-at="4"] .card[data-step="4"],
+.prices[data-at="5"] .card.hl { --hl: var(--teal-deep); --dot: var(--pink); border-color: var(--teal-deep); background: var(--soft); box-shadow: inset 0 0 0 1px var(--teal-deep), inset 0 6px 0 var(--teal-deep); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 600 17px/1 var(--body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); }
+.card-top .c { white-space: nowrap; }
+.card-top .c { color: var(--hl, var(--ink-soft)); }
+.who { display: block; width: 92px; height: 44px; overflow: visible; --g: var(--teal-deep); }
+.who .gs { stroke-width: 6; }
+.who .gf { fill: var(--teal); }
+.who .us { fill: var(--pink); }
+.card h3 { margin-top: 30px; font: 600 30px/1.2 var(--display); letter-spacing: -0.015em; white-space: nowrap; }
+.card .price { margin-top: 30px; font: 700 54px/1.05 var(--display); letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card .price { color: var(--hl, var(--ink)); }
+.card .unit { margin-top: 10px; min-height: 2.8em; font: 400 21px/1.4 var(--body); color: var(--ink-soft); }
+.card ul { list-style: none; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.card li { position: relative; padding-left: 22px; font: 400 22px/1.45 var(--body); }
+.card li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--bullet); }
+.card li::before { background: var(--dot, var(--bullet)); }
+.card li strong { font-weight: 600; }
+.card .note { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); font: 400 19px/1.5 var(--body); color: var(--ink-soft); }
+.badge { position: absolute; top: -21px; right: 26px; padding: 10px 18px; border-radius: 999px; background: var(--pink); color: #FFFFFF; font: 600 17px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; }
+.terms { font: 400 20px/1.5 var(--body); color: var(--ink-soft); }
+
+/* Заглушка слайда: <section class="slide stub"> с заголовком h2 и .ph — что ждём и от кого; пунктирная рамка на всю середину */
+.stub .mid { display: flex; flex-direction: column; min-height: 0; }
+.stub h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+.stub .ph { flex: 1; margin-top: 48px; display: grid; place-items: center; padding: 40px; border: 3px dashed var(--tint-edge); border-radius: 32px; font: 500 30px/1.5 var(--body); color: var(--ink-soft); text-align: center; }
+
+/* Финал — ответы на вопросы: разделитель без номера; слева контакты крупно, справа картинка */
+.qa h2 { margin-top: 0; }
+.contacts { list-style: none; margin-top: 64px; display: flex; flex-direction: column; gap: 40px; }
+.contacts li { display: flex; flex-direction: column; gap: 10px; padding-left: 28px; border-left: 5px solid var(--teal); }
+.contacts .k { font: 400 28px/1.3 var(--body); color: var(--ink-soft); }
+.contacts b { font: 700 56px/1.1 var(--display); letter-spacing: -0.02em; color: var(--pink); }
+
+/* Подсказка управления — видна, пока двигается мышь */
+.hint { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); font: 500 12px/1 var(--body); color: var(--ink-soft); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; opacity: 0; transition: opacity .3s; }
+body.awake .hint { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide .sh, .ai-breathe, .path .now { animation: none !important; }
+  [data-step] { transition: none; }
+}
+
+/* ===== Семинар ответов, тема 1 — стили слайдов через их id ===== */
+
+/* 01 · Сегодня — три шага: три точки на одной линии, текст под ними; точка AI — на первом шаге */
+#s01-steps .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 40px; min-height: 0; }
+#s01-steps .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+#s01-steps h2 { font: 700 84px/1.1 var(--display); letter-spacing: -0.02em; }
+#s01-steps .head p { max-width: 600px; font: 400 26px/1.5 var(--body); color: var(--ink-soft); text-align: right; }
+#s01-steps .road { position: relative; align-self: center; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#s01-steps .rail { position: absolute; left: 0; top: 0; width: 100%; height: 132px; }
+#s01-steps .rail line { stroke: var(--tint-edge); stroke-width: 4; stroke-dasharray: 14 12; }
+#s01-steps .st { position: relative; text-align: center; padding: 0 22px; }
+#s01-steps .pin { position: relative; width: 132px; height: 132px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--soft); border: 5px solid var(--teal); font: 800 60px/1 var(--display); color: var(--teal-deep); }
+#s01-steps .pin i { position: absolute; right: -8px; top: -8px; width: 38px; height: 38px; border-radius: 50%; background: var(--pink); }
+#s01-steps .st h3 { margin-top: 44px; font: 700 40px/1.15 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+#s01-steps .st p { max-width: 380px; margin: 20px auto 0; font: 400 25px/1.45 var(--body); color: var(--ink-soft); }
+
+/* 04 · Профиль: слева файл, справа зачем и как начать */
+#s04-profile .mid { display: grid; grid-template-columns: 620px minmax(0, 1fr); gap: 110px; align-items: center; min-height: 0; }
+#s04-profile .file { position: relative; padding: 44px 48px 48px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); }
+#s04-profile .file .dot { position: absolute; right: -28px; top: -28px; width: 60px; height: 60px; border-radius: 50%; background: var(--pink); }
+#s04-profile .fname { padding-bottom: 22px; border-bottom: 1px solid var(--line); font: 600 19px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+#s04-profile .file ul { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 26px; }
+#s04-profile .file li { position: relative; display: flex; flex-direction: column; gap: 6px; padding-left: 34px; }
+#s04-profile .file li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 14px; height: 14px; border-radius: 4px; background: var(--teal); }
+#s04-profile .file li b { font: 600 32px/1.15 var(--display); letter-spacing: -0.01em; }
+#s04-profile .file li span { font: 400 22px/1.35 var(--body); color: var(--ink-soft); }
+#s04-profile .why h2 { font: 700 72px/1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+#s04-profile .pt { margin-top: 44px; padding-left: 28px; border-left: 5px solid var(--teal); }
+#s04-profile .pt h3 { font: 700 40px/1.15 var(--display); letter-spacing: -0.015em; }
+#s04-profile .pt p { margin-top: 12px; max-width: 900px; font: 400 25px/1.45 var(--body); color: var(--ink-soft); }
+#s04-profile .start { margin-top: 52px; padding: 30px 36px; border-radius: 24px; background: var(--tint); }
+#s04-profile .start .say { font: 700 40px/1.2 var(--display); letter-spacing: -0.015em; color: var(--teal-deep); }
+#s04-profile .start p + p { margin-top: 12px; font: 400 23px/1.45 var(--body); color: var(--ink); }
+
+/* 05 · Вопросы Эрику: контакты тёмным, розовая только точка рядом с командой */
+#s05-erik .contacts b { color: var(--ink); }
+#s05-erik .near { width: 720px; height: 720px; overflow: visible; }
+#s05-erik .near .tm circle { fill: none; stroke: var(--teal-deep); stroke-width: 12; }
+
+/* 02 · Как всё связано: схема на всю середину */
+#s02-links .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 36px; min-height: 0; }
+#s02-links h2 { font: 700 84px/1.1 var(--display); letter-spacing: -0.02em; }
+#s02-links .dg { width: 100%; height: 100%; overflow: visible; }
+#s02-links .dg .t { font: 700 40px var(--display); letter-spacing: -0.015em; fill: var(--ink); }
+#s02-links .dg .s { font: 400 26px var(--body); fill: var(--ink-soft); }
+#s02-links .dg .t2 { font: 600 28px var(--display); fill: var(--ink); }
+#s02-links .dg .s2 { font: 400 22px var(--body); fill: var(--ink-soft); }
+#s02-links .dg .l { font: 500 25px var(--body); fill: var(--teal-deep); }
+#s02-links .dg .l2 { font: 500 23px var(--body); fill: var(--teal-deep); }
+#s02-links .dg .you { fill: var(--soft); stroke: var(--teal-deep); stroke-width: 10; }
+#s02-links .dg .lk { fill: none; stroke: var(--tint-edge); stroke-width: 4; }
+#s02-links .dg .card { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+#s02-links .dg .space { fill: var(--tint); stroke: var(--tint-edge); stroke-width: 2; }
+#s02-links .dg .fold { fill: var(--teal); }
+#s02-links .dg .copy { fill: var(--bg); stroke: var(--teal); stroke-width: 3; stroke-dasharray: 12 10; }
+#s02-links .dg .ar { stroke: var(--teal-deep); stroke-width: 4; stroke-linecap: round; }
+
+/* 03 · Сначала руководитель, потом команда */
+#s03-team .mid { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 96px; align-items: center; min-height: 0; }
+#s03-team h2 { font: 700 72px/1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+#s03-team .ladder { list-style: none; margin: 56px 0 0; padding: 0; display: flex; flex-direction: column; gap: 34px; }
+#s03-team .ladder li { display: flex; align-items: center; gap: 30px; }
+#s03-team .ladder .n { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); border: 4px solid var(--teal); font: 800 40px/1 var(--display); color: var(--teal-deep); }
+#s03-team .ladder h3 { font: 700 42px/1.15 var(--display); letter-spacing: -0.015em; }
+#s03-team .ladder p { margin-top: 8px; font: 400 26px/1.4 var(--body); color: var(--ink-soft); }
+#s03-team .two { padding: 44px 48px 48px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); }
+#s03-team .cap { font: 600 19px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+#s03-team .acc { margin-top: 34px; padding-left: 28px; border-left: 5px solid var(--teal); }
+#s03-team .acc h3 { font: 700 38px/1.15 var(--display); letter-spacing: -0.015em; }
+#s03-team .acc p { margin-top: 10px; font: 400 25px/1.45 var(--body); color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<!-- Появление по нажатию: data-step="N" у элемента — он появится на N-м нажатии; номер открытого шага — в data-at слайда; число шагов слайд может задать сам — data-steps. -->
+<!-- Каждый слайд — блок <section> с id «sNN-имя». Правка слайда — только внутри его блока; общий вид — в стилях этого файла, правила — в гайде презентаций. -->
+<div class="deck" id="deck">
+
+<!-- ===== 01 · Сегодня — четыре шага: путь из четырёх точек, шаги появляются по нажатию; точка AI стоит на первом шаге ===== -->
+<section class="slide" id="s01-steps">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1240 880 L1292 970 L1188 970 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-40" cy="1120" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+    <rect class="sh sh-bob" x="1800" y="960" width="40" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.28"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>Тема 1</b><span class="kd" aria-hidden="true"></span>Ответы и доустановка</p></header>
+    <main class="mid">
+      <div class="head">
+        <h2>Сегодня — <em>четыре шага</em></h2>
+        <p>Первыми идут руководители: они создают компанию и приглашают команду.</p>
+      </div>
+      <div class="road">
+        <svg class="rail" viewBox="0 0 1728 80" preserveAspectRatio="none" aria-hidden="true"><line x1="216" y1="40" x2="1512" y2="40"/></svg>
+        <article class="st" data-step="1">
+          <div class="pin"><span>1</span><i class="ai-breathe" aria-hidden="true"></i></div>
+          <h3>Что важно руководителю</h3>
+          <p>Подключить компанию: Telegram-бот, пространство, доступ команде</p>
+        </article>
+        <article class="st" data-step="2">
+          <div class="pin"><span>2</span></div>
+          <h3>Как заполнить профиль</h3>
+          <p>Зачем он и с чего начать</p>
+        </article>
+        <article class="st" data-step="3">
+          <div class="pin"><span>3</span></div>
+          <h3>Вопросы по внедрению</h3>
+          <p>Отвечает Виктор</p>
+        </article>
+        <article class="st" data-step="4">
+          <div class="pin"><span>4</span></div>
+          <h3>Технические вопросы</h3>
+          <p>Отвечает Эрик. Кто не донастроил — остаётся с Эриком</p>
+        </article>
+      </div>
+    </main>
+    <footer class="foot"></footer>
+  </div>
+</section>
+
+<!-- ===== 02 · Как всё связано: вы → два входа (Telegram, компьютер) → пространство компании; Telegram читает копию на сервере ===== -->
+<section class="slide" id="s02-links">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M110 900 L162 990 L58 990 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1980" cy="1140" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>Шаг 1</b><span class="kd" aria-hidden="true"></span>Что важно руководителю</p></header>
+    <main class="mid">
+      <h2>Как всё <em>связано</em></h2>
+      <svg class="dg" viewBox="0 0 1728 640" role="img" aria-label="Вы с одним аккаунтом работаете через Telegram-бот и компьютер; оба ведут в пространство компании; Telegram читает его копию на сервере">
+        <defs>
+          <marker id="s02-ar" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#008B7F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        </defs>
+        <!-- Вы и два входа под одним аккаунтом -->
+        <g>
+          <path class="lk" d="M196 300 C 290 250, 320 170, 412 170"/>
+          <path class="lk" d="M196 360 C 290 410, 320 490, 412 490"/>
+          <circle class="you" cx="130" cy="330" r="62"/>
+          <text class="t" x="130" y="456" text-anchor="middle">Вы</text>
+          <text class="s" x="130" y="494" text-anchor="middle">один аккаунт</text>
+          <rect class="card" x="420" y="90" width="420" height="160" rx="28"/>
+          <text class="t" x="456" y="160">Telegram-бот</text>
+          <text class="s" x="456" y="206">вопросы на ходу</text>
+          <rect class="card" x="420" y="410" width="420" height="160" rx="28"/>
+          <text class="t" x="456" y="480">Компьютер</text>
+          <text class="s" x="456" y="526">BB + модель + плагин svaib</text>
+        </g>
+        <!-- Пространство: компьютер работает с папкой напрямую -->
+        <g data-step="1">
+          <rect class="space" x="1340" y="90" width="388" height="480" rx="32"/>
+          <path class="fold" d="M1380 150 h52 l16 18 h78 a10 10 0 0 1 10 10 v58 a10 10 0 0 1 -10 10 h-136 a10 10 0 0 1 -10 -10 v-76 a10 10 0 0 1 10 -10 z"/>
+          <circle class="ai-dot ai-breathe" cx="1716" cy="102" r="26"/>
+          <text class="t" x="1380" y="330">Пространство</text>
+          <text class="t" x="1380" y="376">компании</text>
+          <text class="s" x="1380" y="430">папка на Google Диске</text>
+          <text class="s" x="1380" y="466">или в git</text>
+          <line class="ar" x1="852" y1="490" x2="1326" y2="490" marker-start="url(#s02-ar)" marker-end="url(#s02-ar)"/>
+          <text class="l" x="1089" y="468" text-anchor="middle">читает и пишет</text>
+        </g>
+        <!-- Telegram: читает копию на сервере -->
+        <g data-step="2">
+          <rect class="copy" x="930" y="110" width="320" height="120" rx="24"/>
+          <text class="t2" x="1090" y="164" text-anchor="middle">копия на сервере</text>
+          <text class="s2" x="1090" y="200" text-anchor="middle">агент только читает</text>
+          <line class="ar" x1="852" y1="170" x2="918" y2="170" marker-end="url(#s02-ar)"/>
+          <line class="ar" x1="1328" y1="170" x2="1262" y2="170" marker-end="url(#s02-ar)"/>
+          <text class="l2" x="1090" y="282" text-anchor="middle">подключаем вместе с Эриком</text>
+        </g>
+      </svg>
+    </main>
+    <footer class="foot"></footer>
+  </div>
+</section>
+
+<!-- ===== 03 · Сначала руководитель, потом команда: слева три шага руководителя, справа — два доступа сотрудника ===== -->
+<section class="slide" id="s03-team">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1100 300 C1150 200 1400 170 1600 200 C1800 230 1860 360 1850 520 C1840 680 1780 800 1600 850 C1420 900 1180 880 1110 760 C1040 640 1050 400 1100 300 Z"/>
+    <path class="sh sh-spin k-yellow" d="M960 70 L1012 160 L908 160 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>Шаг 1</b><span class="kd" aria-hidden="true"></span>Что важно руководителю</p></header>
+    <main class="mid">
+      <div class="lead">
+        <h2>Сначала руководитель, потом&nbsp;<em>команда</em></h2>
+        <ol class="ladder">
+          <li data-step="1"><span class="n">1</span><div><h3>Создаёт компанию</h3><p>и становится её владельцем</p></div></li>
+          <li data-step="2"><span class="n">2</span><div><h3>Подключает пространство</h3><p>папку компании — сейчас вместе с Эриком</p></div></li>
+          <li data-step="3"><span class="n">3</span><div><h3>Приглашает команду</h3><p>каждому — код в Telegram, действует сутки</p></div></li>
+        </ol>
+      </div>
+      <div class="two" data-step="4">
+        <p class="cap">Сотруднику — два доступа</p>
+        <div class="acc">
+          <h3>Агент в Telegram</h3>
+          <p>хватит приглашения от руководителя</p>
+        </div>
+        <div class="acc">
+          <h3>Работа на компьютере</h3>
+          <p>нужен ещё доступ к самой папке — на Google Диске или в git</p>
+        </div>
+      </div>
+    </main>
+    <footer class="foot"></footer>
+  </div>
+</section>
+
+<!-- ===== 04 · Профиль: слева файл профиля, к нему тянется точка AI; справа два «зачем», внизу — как начать ===== -->
+<section class="slide" id="s04-profile">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M120 300 C150 200 330 160 520 180 C720 200 800 300 790 460 C780 620 760 760 600 820 C440 880 230 860 150 740 C80 630 90 420 120 300 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1800 110 L1852 200 L1748 200 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="1120" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>Шаг 2</b><span class="kd" aria-hidden="true"></span>Как заполнить профиль</p></header>
+    <main class="mid">
+      <div class="file">
+        <i class="dot ai-breathe" aria-hidden="true"></i>
+        <p class="fname">Ваше имя — профиль</p>
+        <ul>
+          <li><b>Кто я</b><span>роль и зона ответственности</span></li>
+          <li><b>Ценности</b><span>как проявляются в поступках</span></li>
+          <li><b>Цели</b><span>свои и в компании</span></li>
+          <li><b>Как думаю и работаю</b><span>сильное и слепые зоны</span></li>
+          <li><b>Контекст</b><span>проекты и люди</span></li>
+        </ul>
+      </div>
+      <div class="why">
+        <h2>Профиль — чтобы агент знал <em>вас</em></h2>
+        <div class="pt" data-step="1">
+          <h3>Ответ для вас, а не вообще</h3>
+          <p>На вопрос «а мне это вообще нужно?» агент отвечает, исходя из ваших целей и ценностей.</p>
+        </div>
+        <div class="pt" data-step="2">
+          <h3>Видит вашу зону</h3>
+          <p>Роль и зона ответственности открывают агенту вашу часть пространства и её цели.</p>
+        </div>
+        <div class="start" data-step="3">
+          <p class="say">«Давай заполним мой профиль»</p>
+          <p>Около 30 минут, можно в несколько заходов. Что попадёт в файл, решаете вы.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="foot"></footer>
+  </div>
+</section>
+
+<!-- ===== 05 · Вопросы Эрику: висит всё время технической части; справа команда и точка рядом — мы рядом ===== -->
+<section class="slide divider qa" id="s05-erik">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1000 70 L1052 160 L948 160 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>Шаг 4</b><span class="kd" aria-hidden="true"></span>Технические вопросы</p></header>
+    <main class="mid">
+      <div>
+        <h2>Вопросы&nbsp;—<br><em>Эрику</em></h2>
+        <ul class="contacts">
+          <li><span class="k">Установка, подключение, доступы</span><b>спрашивайте сейчас</b></li>
+          <li><span class="k">Кто ещё не настроил</span><b>остаётся с Эриком</b></li>
+        </ul>
+      </div>
+      <svg class="near" viewBox="0 0 720 720" role="img" aria-label="Команда, рядом — svaib">
+        <g class="tm"><circle cx="190" cy="380" r="68"/><circle cx="360" cy="380" r="68"/><circle cx="530" cy="380" r="68"/></g>
+        <circle class="ai-dot ai-breathe" cx="640" cy="270" r="32"/>
+      </svg>
+    </main>
+  </div>
+</section>
+
+</div>
+
+<p class="hint">← → листать · F — во весь экран</p>
+<script src="slides.js"></script>
+</body>
+</html>

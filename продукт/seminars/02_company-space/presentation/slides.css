@@ -1,0 +1,636 @@
+/* Общий стиль презентации svaib — «мастер-слайд».
+   Холст 1920×1080, масштабируется под окно. Вид — по гайду презентаций (marketing/brand/brand-design-presentation.md)
+   и брендбуку svaib; мозаика ракурсов и розовая точка — из заставки семинара 15.10.
+   Бирюзовый — база; яркий розовый — акцент и фирменная точка; бледно-розовый — тёплое пятно; жёлтый — редко. */
+:root {
+  --bg: #FAFBFC;
+  --card: #FFFFFF;
+  --ink: #2C3E50;
+  --ink-soft: #5A6C7D;
+  --line: #DCE3E8;
+  --bullet: #B9C4CE;
+  --teal: #00B4A6;
+  --teal-deep: #008B7F;
+  --tint: #E0F7F5;
+  --tint-edge: #9ADDD6;
+  --tint-soft: #EAF8F6;
+  --soft: #F0FDFB;
+  --pink: #FF4D8D;
+  --pink-100: #FFE5ED;
+  --pink-edge: #FFB8D0;
+  --yellow: #FFD600;
+  --display: "Montserrat", "Arial Black", "Helvetica Neue", sans-serif;
+  --body: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+body { color: var(--ink); font-family: var(--body); }
+p, h1, h2, h3, ul { margin: 0; padding: 0; }
+
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+.slide { position: absolute; inset: 0; background: var(--bg); overflow: hidden; display: none; }
+.slide.is-on { display: block; }
+
+/* Рамка слайда: полоса, шапка с логотипом и номером блока, середина, подвал */
+.stripe { position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--teal); }
+.frame { position: relative; height: 100%; padding: 64px 96px 56px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 28px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; }
+/* Логотип — знак и слово одной бирюзы; знак — бирюзовая версия в скруглённом квадрате (marketing/brand/brand.md, «Знак: путь и точка») */
+.brand { font: 800 44px/1 var(--display); letter-spacing: -0.045em; color: var(--teal); }
+.brand::before { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.28em; vertical-align: -0.17em; background: url(img/svaib-mark-square-white-on-teal.svg) center / contain no-repeat; }
+.brand span { color: var(--pink); }
+.meta, .kicker { font: 500 19px/1.2 var(--body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); }
+/* Номер блока выступления и его название, между ними — розовая точка */
+.kicker b { font-weight: 600; color: var(--teal-deep); }
+.kd { display: inline-block; width: 9px; height: 9px; margin: 0 14px 0 13px; border-radius: 50%; background: var(--pink); vertical-align: 0.18em; }
+.foot { display: flex; justify-content: space-between; align-items: flex-end; font: 400 22px/1.3 var(--body); color: var(--ink-soft); }
+.foot strong { font-weight: 600; color: var(--ink); }
+
+/* Выделенное слово заголовка — тот же Montserrat, розовым. svaib в заголовке — как логотип */
+h2 em { font-style: normal; color: var(--pink); }
+.wm { white-space: nowrap; }
+.wm .sv, .wm .b { color: var(--teal); }
+.wm .ai, .wm .dot { color: var(--pink); }
+
+/* Строки заголовка не переносятся: если не влезают, slides.js уменьшает кегль (атрибут data-fit) */
+.ln { display: block; white-space: nowrap; width: max-content; }
+
+/* Фон: 2–3 фигуры по краям (крупная обрезана краем, средняя, мелкая) и клякса под главной картинкой.
+   Фигуры медленно плывут, пока слайд открыт (класс .play ставит slides.js) */
+.shapes { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--teal); pointer-events: none; }
+.shapes .sh { transform-box: fill-box; transform-origin: center; }
+.shapes .k-pink { fill: var(--pink-100); opacity: 0.9; }
+.shapes .k-yellow { fill: var(--yellow); opacity: 0.55; }
+.blob { fill: var(--tint-soft); }
+.slide.play .sh-drift { animation: drift 14s ease-in-out infinite alternate; }
+.slide.play .sh-spin { animation: spin 70s linear infinite; }
+.slide.play .sh-bob { animation: bob 11s ease-in-out infinite alternate; }
+.slide.play .sh-breathe { animation: breathe 9s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(34px, -22px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { to { transform: translateY(-26px) rotate(90deg); } }
+@keyframes breathe { to { transform: scale(1.12); } }
+
+/* Появление по нажатию: элемент с data-step="N" скрыт, пока не открыт N-й шаг слайда (класс .shown ставит slides.js) */
+[data-step] { opacity: 0; transform: translateY(18px); transition: opacity 1.2s ease, transform 1.5s cubic-bezier(.22, .7, .2, 1); }
+[data-step].shown { opacity: 1; transform: none; }
+
+/* Мозаика семи ракурсов — из заставки; плитки и значки определены в slides.html.
+   У ракурса один цвет на всю презентацию: «цели» — жёлтые, «ритм» — бледно-розовый */
+.tile .bg { stroke: none; }
+.t-deep  { --g: #FFFFFF; --l: #FFFFFF; }
+.t-deep .bg  { fill: var(--teal-deep); }
+.t-tint  { --g: var(--teal-deep); --l: var(--ink); }
+.t-tint .bg  { fill: var(--tint); stroke: var(--tint-edge); stroke-width: 1.5; }
+.t-teal  { --g: var(--ink); --l: var(--ink); }
+.t-teal .bg  { fill: var(--teal); }
+.t-block { --g: var(--teal); --l: #FFFFFF; }
+.t-block .bg { fill: var(--ink); }
+.t-yellow { --g: var(--ink); --l: var(--ink); }
+.t-yellow .bg { fill: var(--yellow); }
+.t-pink  { --g: var(--pink); --l: var(--ink); }
+.t-pink .bg  { fill: var(--pink-100); stroke: var(--pink-edge); stroke-width: 1.5; }
+.gs { fill: none; stroke: var(--g); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.gf { fill: var(--g); stroke: none; }
+.lbl { fill: var(--l); font: 600 32px var(--display); letter-spacing: -0.01em; }
+/* Розовые метки — ракурс подключён к AI; пустые кольца — не подключён */
+.ind { fill: var(--pink); }
+.ind-off { fill: none; stroke: var(--ink); stroke-opacity: 0.35; stroke-width: 2.5; }
+.ind-off.on-dark { stroke: #FFFFFF; stroke-opacity: 0.55; }
+.slot { fill: none; stroke: var(--pink-edge); stroke-width: 3.5; stroke-dasharray: 12 12; }
+.ai-dot { fill: var(--pink); }
+.dim { opacity: 0.35; }
+
+/* Значок ракурса — тот же, что на плитке; в карточке стоит вместо сторонней иконки */
+.glyph { display: block; height: 46px; width: auto; overflow: visible; --g: var(--teal-deep); }
+
+/* Точка AI медленно дышит: класс .ai-breathe для любой фигуры; на пути разделителя так дышит текущий блок */
+.ai-breathe { transform-box: fill-box; transform-origin: center; }
+.slide.play .ai-breathe { animation: aiBreathe 4s ease-in-out infinite alternate; }
+@keyframes aiBreathe { to { transform: scale(1.07); } }
+
+/* Разделитель блока: светлый фон, огромные номер и название, внизу путь из блоков выступления — текущий розовый.
+   С картинкой название слева, картинка справа; без картинки (.solo) — название по центру */
+.divider { background: var(--soft); }
+.divider .mid { display: grid; grid-template-columns: minmax(0, 1fr) 720px; gap: 64px; align-items: center; min-height: 0; }
+.divider.solo .mid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.divider .num { font: 800 180px/1 var(--display); letter-spacing: -0.04em; color: var(--teal-deep); }
+.divider h2 { margin-top: 24px; font: 700 112px/1.05 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+.divider .art { width: 720px; height: 720px; object-fit: contain; }
+.divider .blob { fill: var(--tint); }
+.path { display: block; height: 36px; width: auto; overflow: visible; }
+.path line { stroke: var(--tint-edge); stroke-width: 3; }
+.path .done { fill: var(--teal); }
+.path .next { fill: var(--soft); stroke: var(--teal); stroke-width: 3; }
+.path .now { fill: var(--pink); transform-box: fill-box; transform-origin: center; }
+.divider.play .path .now { animation: aiBreathe 4s ease-in-out infinite alternate; }
+.divider .art-slot { width: 720px; height: 720px; }
+.divider.solo .foot { justify-content: center; }
+.divider.solo h2 { max-width: 1500px; }
+
+/* Место под картинку: пока картинки нет — пунктирная заглушка с подписью */
+.art-slot { position: relative; width: 640px; height: 640px; }
+.art-slot .ph { position: absolute; inset: 48px; display: grid; place-items: center; padding: 40px; border: 3px dashed var(--tint-edge); border-radius: 32px; font: 500 22px/1.5 var(--body); color: var(--ink-soft); text-align: center; }
+.art-slot img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+
+/* Тарифы: сначала все четыре карточки серые. По нажатию слева направо: текущая — зелёная, пройденные — обычные,
+   впереди — серые. Последнее нажатие (data-steps на слайде) — все обычные, зелёной снова становится рекомендуемая (.hl).
+   Бейдж «оптимальный путь» стоит всегда. Значок вверху — кто идёт этим путём; Виктор и Эрик — розовые точки рядом с командой */
+.prices .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 36px; min-height: 0; }
+.prices .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.prices h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+.prices .head p { max-width: 560px; font: 400 25px/1.5 var(--body); color: var(--ink-soft); text-align: right; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; min-height: 0; }
+.card { position: relative; display: flex; flex-direction: column; padding: 30px 30px 28px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); }
+.prices .card[data-step] { opacity: 0.3; transform: none; transition: opacity 1s ease; }
+.prices .card[data-step].shown { opacity: 1; }
+.prices[data-at="1"] .card[data-step="1"],
+.prices[data-at="2"] .card[data-step="2"],
+.prices[data-at="3"] .card[data-step="3"],
+.prices[data-at="4"] .card[data-step="4"],
+.prices[data-at="5"] .card.hl { --hl: var(--teal-deep); --dot: var(--pink); border-color: var(--teal-deep); background: var(--soft); box-shadow: inset 0 0 0 1px var(--teal-deep), inset 0 6px 0 var(--teal-deep); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 600 17px/1 var(--body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); }
+.card-top .c { white-space: nowrap; }
+.card-top .c { color: var(--hl, var(--ink-soft)); }
+.who { display: block; width: 92px; height: 44px; overflow: visible; --g: var(--teal-deep); }
+.who .gs { stroke-width: 6; }
+.who .gf { fill: var(--teal); }
+.who .us { fill: var(--pink); }
+.card h3 { margin-top: 30px; font: 600 30px/1.2 var(--display); letter-spacing: -0.015em; white-space: nowrap; }
+.card .price { margin-top: 30px; font: 700 54px/1.05 var(--display); letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card .price { color: var(--hl, var(--ink)); }
+.card .unit { margin-top: 10px; min-height: 2.8em; font: 400 21px/1.4 var(--body); color: var(--ink-soft); }
+.card ul { list-style: none; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.card li { position: relative; padding-left: 22px; font: 400 22px/1.45 var(--body); }
+.card li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--bullet); }
+.card li::before { background: var(--dot, var(--bullet)); }
+.card li strong { font-weight: 600; }
+.card .note { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); font: 400 19px/1.5 var(--body); color: var(--ink-soft); }
+.badge { position: absolute; top: -21px; right: 26px; padding: 10px 18px; border-radius: 999px; background: var(--pink); color: #FFFFFF; font: 600 17px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; }
+.terms { font: 400 20px/1.5 var(--body); color: var(--ink-soft); }
+
+/* Заглушка слайда: <section class="slide stub"> с заголовком h2 и .ph — что ждём и от кого; пунктирная рамка на всю середину */
+.stub .mid { display: flex; flex-direction: column; min-height: 0; }
+.stub h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+.stub .ph { flex: 1; margin-top: 48px; display: grid; place-items: center; padding: 40px; border: 3px dashed var(--tint-edge); border-radius: 32px; font: 500 30px/1.5 var(--body); color: var(--ink-soft); text-align: center; }
+
+/* Финал — ответы на вопросы: разделитель без номера; слева контакты крупно, справа картинка */
+.qa h2 { margin-top: 0; }
+.contacts { list-style: none; margin-top: 64px; display: flex; flex-direction: column; gap: 40px; }
+.contacts li { display: flex; flex-direction: column; gap: 10px; padding-left: 28px; border-left: 5px solid var(--teal); }
+.contacts .k { font: 400 28px/1.3 var(--body); color: var(--ink-soft); }
+.contacts b { font: 700 56px/1.1 var(--display); letter-spacing: -0.02em; color: var(--pink); }
+
+/* Подсказка управления — видна, пока двигается мышь */
+.hint { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); font: 500 12px/1 var(--body); color: var(--ink-soft); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; opacity: 0; transition: opacity .3s; }
+body.awake .hint { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide .sh, .ai-breathe, .path .now { animation: none !important; }
+  [data-step] { transition: none; }
+}
+
+/* ===================== Семинар 2 «Пространство моей компании» — стили слайдов ===================== */
+/* Стиль слайда пишем через его id: общее имя класса действует на всю презентацию */
+
+/* Разделители блоков: над вопросом мелко — часть пространства или тема блока */
+.divider .dv-lbl { margin-top: 18px; font: 600 26px/1.2 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-deep); }
+.divider .dv-lbl + h2 { margin-top: 14px; }
+/* Мини-схема пространства на разделителях 02–08: шесть частей 3×2, как на слайде «Из чего состоит».
+   Пройденные — бирюзовые, текущая — розовая и дышит, следующие — белые; ваши папки — пунктиром */
+.ms { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 290px); gap: 10px; }
+.ms li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--tint-edge); border-radius: 14px; background: var(--card); font: 600 18px/1.15 var(--body); color: var(--ink-soft); }
+.ms svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ms svg .f { fill: currentColor; stroke: none; }
+.ms .yours { border-style: dashed; }
+.ms .done { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+.ms .now { background: var(--pink); border-color: var(--pink); color: #FFFFFF; }
+.divider.play .ms .now { animation: aiBreathe 4s ease-in-out infinite alternate; }
+
+
+/* Спеки файлов (.spec — вводная, README, профиль): слева заголовок и зачем файл, справа документ — разделы по нажатию */
+.spec .mid { display: grid; grid-template-columns: minmax(0, 1fr) 1000px; gap: 72px; align-items: center; min-height: 0; }
+.spec h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.spec .sc-lead { margin-top: 32px; font: 400 32px/1.4 var(--body); color: var(--ink-soft); }
+.spec .sc-doc { padding: 40px 48px 44px; border: 1px solid var(--line); border-radius: 32px; background: var(--card); box-shadow: 0 18px 50px rgba(44, 62, 80, 0.06); }
+.spec .sc-file { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; border-bottom: 2px solid var(--line); font: 500 26px/1.2 var(--body); color: var(--ink-soft); }
+.spec .sc-file b { font-weight: 700; color: var(--ink); }
+.spec .sc-ic { flex: none; width: 26px; height: 32px; border: 3px solid var(--teal-deep); border-radius: 4px; }
+.spec .sc-parts { margin: 0; padding: 0; list-style: none; }
+.spec .sc-parts li { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.spec .sc-parts li:last-child { border-bottom: 0; padding-bottom: 0; }
+.spec .sc-parts b { font: 600 30px/1.2 var(--display); letter-spacing: -0.01em; color: var(--teal-deep); }
+.spec .sc-parts span { font: 400 27px/1.35 var(--body); color: var(--ink); }
+.spec .sc-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.spec .sc-chips i { padding: 8px 14px; border: 1px solid var(--tint-edge); border-radius: 12px; background: var(--soft); font: 500 23px/1.2 var(--body); font-style: normal; }
+.spec .sc-note { font: 400 28px/1.4 var(--body); color: var(--ink-soft); }
+
+/* 01 · Обложка: слева номер семинара, название и подзаголовок; справа офис в разрезе 3:2 */
+.cover .mid { display: grid; grid-template-columns: minmax(0, 1fr) 900px; align-items: center; gap: 64px; min-height: 0; }
+.cover .sem { font: 600 22px/1.2 var(--body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal-deep); }
+.cover h1 { margin-top: 24px; font: 700 calc(100px * var(--fit, 1))/1.08 var(--display); letter-spacing: -0.025em; }
+.cover h1 em { font-style: normal; color: var(--pink); }
+.cover .sub { margin-top: 36px; max-width: 740px; font: 400 32px/1.4 var(--body); color: var(--ink-soft); }
+.cover .art { width: 900px; height: 600px; object-fit: contain; border-radius: 28px; }
+
+/* 04 · Вспоминаем семинар 1: четыре карточки 2×2 по нажатию; ключевая — розовая */
+#s04-recap .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 44px; min-height: 0; }
+#s04-recap h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s04-recap .rc-cards { list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 28px; min-height: 0; }
+#s04-recap .rc-cards li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 30px; align-items: start; padding: 36px 40px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); }
+#s04-recap .rc-ic { width: 104px; height: 104px; padding: 20px; border-radius: 26px; background: var(--tint); fill: none; stroke: var(--teal-deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+#s04-recap .rc-cards b { display: block; font: 600 40px/1.15 var(--display); letter-spacing: -0.015em; }
+#s04-recap .rc-cards p { margin-top: 14px; font: 400 28px/1.45 var(--body); color: var(--ink-soft); }
+#s04-recap .rc-key { border-color: var(--pink-edge); background: #FFF7FA; }
+#s04-recap .rc-key .rc-ic { background: var(--pink-100); stroke: var(--pink); }
+#s04-recap .rc-today { font: 600 34px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s04-recap .rc-today em { font-style: normal; color: var(--pink); }
+
+/* 05–06 · Новый заместитель и амнезия: текст слева, картинка справа 720×720 */
+#s05-deputy .mid, #s06-amnesia .mid { display: grid; grid-template-columns: minmax(0, 1fr) 720px; gap: 72px; align-items: center; min-height: 0; }
+#s05-deputy .art, #s06-amnesia .art { width: 720px; height: 720px; object-fit: contain; border-radius: 32px; }
+#s06-amnesia .art-slot { width: 720px; height: 720px; }
+#s05-deputy h2, #s06-amnesia h2 { font: 700 88px/1.08 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+#s05-deputy .dz-sub { margin-top: 36px; max-width: 820px; font: 400 36px/1.4 var(--body); color: var(--ink-soft); }
+#s06-amnesia .am-list { list-style: none; margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+#s06-amnesia .am-list li { position: relative; padding-left: 40px; font: 400 32px/1.4 var(--body); color: var(--ink-soft); }
+#s06-amnesia .am-list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 16px; height: 16px; border-radius: 50%; background: var(--teal); }
+#s06-amnesia .am-list li b { font-weight: 600; color: var(--ink); }
+#s06-amnesia .am-today { font: 600 34px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s06-amnesia .am-today em { font-style: normal; color: var(--pink); }
+
+/* 08 · Что такое пространство (#s08-space): заголовок, определение; ниже три плитки «где лежит»; внизу мелко — Битрикс и Notion */
+#s08-space .mid { display: flex; flex-direction: column; justify-content: center; gap: 88px; min-height: 0; }
+#s08-space h2 { font: 700 84px/1.1 var(--display); letter-spacing: -0.02em; }
+#s08-space .sp-def { margin-top: 32px; max-width: 1300px; font: 400 40px/1.4 var(--body); color: var(--ink); }
+#s08-space .sp-lbl { font: 600 22px/1.2 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-deep); }
+#s08-space .sp-tiles { margin-top: 26px; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: 1500px; }
+#s08-space .sp-tiles li { display: flex; align-items: center; gap: 30px; padding: 34px 38px; border: 1px solid var(--tint-edge); border-radius: 28px; background: var(--soft); }
+#s08-space .sp-ic { flex: none; width: 104px; height: 104px; padding: 20px; border-radius: 26px; background: var(--card); fill: none; stroke: var(--teal-deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+#s08-space .sp-tiles b { font: 600 38px/1.15 var(--display); letter-spacing: -0.015em; }
+#s08-space .sp-more { font: 400 28px/1.4 var(--body); color: var(--ink-soft); }
+
+/* 09 · Из чего состоит пространство (#s09-parts): шесть карточек 3×2 по нажатию — значок, номер и имя, строка смысла, имена.
+   Универсальные — бирюзовые; ваши папки — белая карточка с пунктиром и пометкой «ваше» */
+#s09-parts .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 36px; min-height: 0; }
+#s09-parts h2 { font: 700 68px/1.1 var(--display); letter-spacing: -0.02em; }
+#s09-parts .pt-head p { margin-top: 14px; font: 400 28px/1.4 var(--body); color: var(--ink-soft); }
+#s09-parts .pt-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 26px; min-height: 0; }
+#s09-parts .pt-c { display: flex; flex-direction: column; gap: 14px; padding: 26px 30px; border: 1px solid var(--tint-edge); border-radius: 26px; background: var(--soft); min-height: 0; }
+#s09-parts .pt-yours { border: 3px dashed var(--tint-edge); background: var(--card); }
+#s09-parts .pt-n { display: flex; align-items: center; gap: 18px; }
+#s09-parts .pt-n span { font: 700 32px/1.15 var(--display); letter-spacing: -0.015em; }
+#s09-parts .pt-n small { margin-right: 12px; font: 600 26px/1 var(--display); color: var(--teal-deep); }
+#s09-parts .pt-ic { flex: none; width: 60px; height: 60px; padding: 11px; border-radius: 16px; background: var(--card); fill: none; stroke: var(--teal-deep); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+#s09-parts .pt-ic .f { fill: var(--teal-deep); stroke: none; }
+#s09-parts .pt-yours .pt-ic { background: var(--soft); }
+#s09-parts .pt-tag { margin-left: auto; padding: 7px 14px; border-radius: 999px; background: var(--tint); color: var(--teal-deep); font: 600 18px/1 var(--body); font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; }
+#s09-parts .pt-t { font: 400 25px/1.35 var(--body); color: var(--ink); }
+#s09-parts .pt-names { margin-top: auto; display: flex; flex-wrap: wrap; gap: 7px; }
+#s09-parts .pt-names code { padding: 5px 10px; border: 1px solid var(--tint-edge); border-radius: 10px; background: var(--card); font: 600 19px/1.2 var(--body); color: var(--teal-deep); }
+#s09-parts .pt-next { font: 400 28px/1.4 var(--body); color: var(--ink-soft); }
+
+/* 02 · Где мы (#s02-where): программа серии без шагов — тема 1 пройдена (бирюзовая), тема 2 — «мы здесь» (розовая), дальше — впереди */
+#s02-where { --row: 96px; }
+#s02-where .mid { display: flex; flex-direction: column; gap: 56px; min-height: 0; }
+#s02-where h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s02-where .pg-lead { margin-top: 18px; font: 400 29px/1.45 var(--body); color: var(--ink-soft); }
+#s02-where .pg-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 820px minmax(0, 1fr); gap: 72px; align-items: center; }
+#s02-where .pg-list { position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-auto-rows: var(--row); }
+#s02-where .pg-list::before, #s02-where .pg-fill { content: ""; position: absolute; left: 27px; top: calc(var(--row) / 2); width: 6px; border-radius: 3px; }
+#s02-where .pg-list::before { bottom: calc(var(--row) / 2); background: var(--tint-edge); }
+#s02-where .pg-fill { height: var(--row); background: var(--teal); }
+#s02-where .pg-list li { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 28px; }
+#s02-where .pg-n { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 4px solid var(--tint-edge); font: 700 26px/1 var(--display); color: var(--ink-soft); }
+#s02-where .pg-list h3 { font: 700 30px/1.2 var(--display); letter-spacing: -0.012em; color: var(--ink-soft); text-wrap: balance; }
+#s02-where .pg-s1 .pg-n { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+#s02-where .pg-s1 h3 { color: var(--ink); }
+#s02-where .pg-s2 .pg-n { background: var(--pink); border-color: #FFFFFF; color: #FFFFFF; box-shadow: 0 0 0 3px var(--pink-edge); }
+#s02-where.play .pg-s2 .pg-n { animation: aiBreathe 4s ease-in-out infinite alternate; }
+#s02-where .pg-s2 h3 { color: var(--ink); }
+#s02-where .pg-here { display: inline-block; margin-left: 14px; padding: 7px 14px; border-radius: 999px; background: var(--pink-100); color: var(--pink); font: 600 18px/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.2em; }
+#s02-where .pg-d { position: relative; align-self: stretch; padding: 64px 64px 56px; border-radius: 40px; background: var(--pink-100); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+#s02-where .pg-big { position: absolute; right: 40px; top: -30px; font: 800 300px/1 var(--display); letter-spacing: -0.05em; color: var(--pink); opacity: 0.16; }
+#s02-where .pg-tag { position: relative; font: 600 22px/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); }
+#s02-where .pg-d h3 { position: relative; margin-top: 22px; font: 700 50px/1.12 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+#s02-where .pg-d h3 + p { position: relative; margin-top: 28px; font: 400 30px/1.45 var(--body); color: var(--ink); }
+
+/* 07 · Пример на файлах (#s07-example): слева куча — поиск находит три версии; справа агент уверенно берёт «финал» прошлого года.
+   Порядок с README здесь не показываем — о нём ещё не рассказывали */
+#s07-example .mid { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 30px; min-height: 0; }
+#s07-example h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s07-example .ex-ask { justify-self: start; padding: 22px 32px; border-radius: 26px; border-bottom-left-radius: 8px; background: var(--ink); color: #FFFFFF; font: 500 30px/1.35 var(--body); }
+#s07-example .ex-cols { display: grid; grid-template-columns: minmax(0, 1fr) 700px; gap: 56px; align-items: center; min-height: 0; }
+#s07-example .ex-agent { display: flex; flex-direction: column; gap: 22px; }
+#s07-example .ex-col { display: flex; flex-direction: column; gap: 22px; padding: 36px 40px; border-radius: 32px; border: 1px solid var(--line); background: var(--card); }
+#s07-example .ex-lbl { font: 600 20px/1.3 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+#s07-example .ex-files { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+#s07-example .ex-files li { position: relative; display: grid; grid-template-columns: 26px auto 1fr; align-items: center; column-gap: 18px; padding: 16px 20px; border: 2px solid var(--line); border-radius: 18px; transition: border-color 1s ease, background-color 1s ease; }
+#s07-example .ex-files b { font: 600 27px/1.2 var(--body); }
+#s07-example .ex-files small { font: 400 21px/1.2 var(--body); color: var(--ink-soft); }
+#s07-example .ex-ic { display: block; width: 26px; height: 32px; border: 3px solid var(--teal-deep); border-radius: 4px; }
+#s07-example .ex-old { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); padding: 7px 14px; border-radius: 999px; background: var(--pink); color: #FFFFFF; font: 600 18px/1 var(--body); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease; }
+/* Ошибка агента — своим нажатием (шаг 2), без задержек: подсветка «финала», метка и неверный ответ появляются вместе */
+#s07-example:is([data-at="2"], [data-at="3"], [data-at="4"]) .ex-pick { border-color: var(--pink); background: #FFF7FA; }
+#s07-example:is([data-at="2"], [data-at="3"], [data-at="4"]) .ex-old { opacity: 1; }
+#s07-example .ex-ans { align-self: flex-start; padding: 28px 34px; border-radius: 28px; border-bottom-left-radius: 8px; font: 500 34px/1.35 var(--body); }
+#s07-example .ex-bad { border: 2px solid var(--pink-edge); background: #FFF7FA; }
+#s07-example .ex-punch { font: 600 32px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s07-example .ex-punch em { font-style: normal; color: var(--pink); }
+
+/* 11 · Кабинет (#s11-unit): слева определение, примеры и три стадии роста; справа картинка обложки в окне 900×600.
+   Картинка отъезжает на каждом нажатии: стол → комната маркетинга → весь этаж. Окно 3:2, как и картинка:
+   translate — в долях ширины картинки, точка фокуса встаёт в центр окна */
+#s11-unit .mid { display: grid; grid-template-columns: minmax(0, 1fr) 900px; gap: 64px; align-items: center; min-height: 0; }
+#s11-unit h2 { font: 700 64px/1.1 var(--display); letter-spacing: -0.025em; white-space: nowrap; }
+#s11-unit h2 em { display: inline; }
+#s11-unit .un-def { margin-top: 26px; font: 400 30px/1.4 var(--body); color: var(--ink-soft); }
+#s11-unit .un-eg { list-style: none; margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+#s11-unit .un-eg li { padding: 8px 18px; border: 2px solid var(--tint-edge); border-radius: 999px; font: 500 23px/1.2 var(--body); color: var(--ink); }
+#s11-unit .un-grow { list-style: none; margin-top: 44px; display: flex; flex-direction: column; gap: 14px; }
+#s11-unit .un-grow li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0 10px 24px; border-left: 6px solid var(--teal); }
+#s11-unit .un-grow b { font: 600 30px/1.2 var(--display); letter-spacing: -0.01em; color: var(--teal-deep); }
+#s11-unit .un-grow span { font: 400 24px/1.35 var(--body); color: var(--ink); }
+#s11-unit .un-grow code { font: 600 24px/1 var(--body); color: var(--teal-deep); }
+/* Пройденная стадия приглушается, текущая — полная */
+#s11-unit .un-g0, #s11-unit .un-grow .shown { transition: opacity 1.2s ease, transform 1.5s cubic-bezier(.22, .7, .2, 1); }
+#s11-unit:is([data-at="1"], [data-at="2"]) .un-g0, #s11-unit[data-at="2"] .un-g1.shown { opacity: 0.4; }
+#s11-unit .un-zoom { position: relative; width: 900px; height: 600px; border-radius: 28px; overflow: hidden; }
+#s11-unit .un-zoom img { display: block; width: 100%; height: 100%; transform-origin: 0 0; transform: translate(-35%, -84%) scale(2.6); transition: transform 2.6s cubic-bezier(.45, 0, .2, 1); }
+#s11-unit[data-at="1"] .un-zoom img { transform: translate(0%, -25%) scale(1.6); }
+#s11-unit[data-at="2"] .un-zoom img { transform: translate(0%, 0%) scale(1); }
+
+/* 12 · Конструктор (#s12-builder): слева что делаем и ссылка, справа снимок конструктора в рамке окна браузера */
+#s12-builder .mid { display: grid; grid-template-columns: minmax(0, 1fr) 940px; gap: 64px; align-items: center; min-height: 0; }
+#s12-builder h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.025em; }
+#s12-builder h2 em { display: block; }
+#s12-builder .bd-list { list-style: none; margin-top: 44px; display: flex; flex-direction: column; gap: 24px; }
+#s12-builder .bd-list li { position: relative; padding-left: 40px; font: 400 29px/1.4 var(--body); color: var(--ink-soft); }
+#s12-builder .bd-list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 16px; height: 16px; border-radius: 50%; background: var(--teal); }
+#s12-builder .bd-list b { font-weight: 600; color: var(--ink); }
+#s12-builder .bd-list code { font: 600 29px/1 var(--body); color: var(--teal-deep); }
+#s12-builder .bd-link { display: inline-block; margin-top: 48px; padding: 18px 30px; border-radius: 999px; background: var(--pink); color: #FFFFFF; font: 600 30px/1 var(--display); letter-spacing: -0.01em; text-decoration: none; }
+#s12-builder .bd-shot { border: 2px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--card); }
+#s12-builder .bd-bar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 2px solid var(--line); background: var(--bg); }
+#s12-builder .bd-bar i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+#s12-builder .bd-bar span { margin-left: 16px; padding: 6px 18px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font: 500 19px/1.2 var(--body); color: var(--ink-soft); }
+#s12-builder .bd-shot img { display: block; width: 100%; height: auto; }
+
+/* 13 · Разделитель блока 3 с картинкой: название длинное — кегль меньше общего */
+#s13-b3 h2 { font-size: 96px; }
+#s13-b3 .art { border-radius: 32px; }
+
+/* 14 · Панель (#s14-panel): слева текст, справа окно папки кабинета. Шаг 1 — панель в рамке, знак _ розовый */
+#s14-panel .mid { display: grid; grid-template-columns: minmax(0, 1fr) 820px; gap: 72px; align-items: center; min-height: 0; }
+#s14-panel h2 { font: 700 68px/1.12 var(--display); letter-spacing: -0.025em; white-space: nowrap; }
+#s14-panel h2 em { display: inline; }
+#s14-panel .pn-sub { margin-top: 32px; font: 400 32px/1.45 var(--body); color: var(--ink-soft); }
+#s14-panel .pn-why { margin-top: 44px; padding: 22px 28px; border-left: 6px solid var(--pink); border-radius: 0 20px 20px 0; background: #FFF7FA; font: 500 30px/1.4 var(--body); color: var(--ink); }
+#s14-panel .pn-why b { display: inline-block; min-width: 44px; padding: 0 8px 8px; border-radius: 10px; background: var(--pink-100); font: 800 36px/1 var(--display); color: var(--pink); text-align: center; vertical-align: -2px; }
+#s14-panel .pn-win { padding: 34px 40px 38px; border: 2px solid var(--line); border-radius: 32px; background: var(--card); }
+#s14-panel .pn-dir { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; margin-bottom: 18px; border-bottom: 2px solid var(--line); font: 700 34px/1.2 var(--display); }
+#s14-panel .pn-fold { width: 44px; height: 34px; border-radius: 6px; background: var(--teal); }
+#s14-panel .pn-board { position: relative; padding: 10px 22px; border: 3px solid transparent; border-radius: 22px; transition: border-color 1.2s ease, background-color 1.2s ease; }
+#s14-panel[data-at="1"] .pn-board { border-color: var(--teal); background: var(--soft); }
+#s14-panel .pn-tag { position: absolute; right: 18px; top: -20px; padding: 8px 16px; border-radius: 999px; background: var(--teal); color: #FFFFFF; font: 600 18px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity 1.2s ease; }
+#s14-panel[data-at="1"] .pn-tag { opacity: 1; }
+#s14-panel .pn-f { padding: 9px 0; font: 500 30px/1.25 var(--body); color: var(--ink); }
+#s14-panel .pn-board .pn-f { font-weight: 600; }
+#s14-panel .pn-us { font-style: normal; color: var(--teal-deep); transition: color 1.2s ease; }
+#s14-panel[data-at="1"] .pn-us { color: var(--pink); font-weight: 800; }
+#s14-panel .pn-own { margin-top: 10px; padding: 10px 25px 0; border-top: 2px dashed var(--line); }
+#s14-panel .pn-own .pn-f { color: var(--ink-soft); }
+
+/* 15 · Что на доске (#s15-board): пять строк — номер, вопрос, имя и пояснение; справа скобки пар */
+#s15-board .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 36px; min-height: 0; }
+#s15-board h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s15-board .bo-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: repeat(5, 1fr); column-gap: 24px; min-height: 0; }
+#s15-board .bo-r { grid-column: 1; display: grid; grid-template-columns: 64px minmax(0, 1fr) 520px; align-items: center; column-gap: 28px; border-bottom: 2px solid var(--line); }
+#s15-board .bo-n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); font: 700 26px/1 var(--display); color: var(--teal-deep); }
+#s15-board .bo-r b { font: 600 36px/1.2 var(--display); letter-spacing: -0.015em; }
+#s15-board .bo-r p { display: flex; flex-direction: column; gap: 4px; font: 400 24px/1.3 var(--body); color: var(--ink-soft); }
+#s15-board .bo-r code { font: 600 27px/1.2 var(--body); color: var(--teal-deep); }
+#s15-board .bo-pair { grid-column: 2; display: flex; align-items: center; gap: 22px; padding: 16px 0; }
+#s15-board .bo-pair::before { content: ""; align-self: stretch; width: 34px; flex: none; border: 4px solid var(--teal); border-left: 0; border-radius: 0 24px 24px 0; }
+#s15-board .bo-pair span { font: 600 28px/1.25 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s15-board .bo-punch { font: 600 32px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s15-board .bo-punch em { font-style: normal; color: var(--pink); }
+
+
+/* 18 · Папки управления (#s18-aspects): сетка 4×2 — заголовок, шесть папок и встречи; карточки по нажатию */
+#s18-aspects .mid { display: flex; min-height: 0; }
+#s18-aspects .as-grid { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 24px; min-height: 0; }
+#s18-aspects .as-head { display: flex; flex-direction: column; justify-content: center; padding-right: 12px; }
+#s18-aspects h2 { font: 700 60px/1.1 var(--display); letter-spacing: -0.025em; }
+#s18-aspects h2 em { display: block; }
+#s18-aspects .as-head p { margin-top: 22px; font: 400 26px/1.4 var(--body); color: var(--ink-soft); }
+#s18-aspects .as-c { display: flex; flex-direction: column; gap: 16px; padding: 28px 28px 30px; border: 1px solid var(--line); border-radius: 26px; background: var(--card); }
+#s18-aspects .as-n { display: flex; align-items: center; gap: 16px; font: 700 32px/1.15 var(--display); letter-spacing: -0.015em; }
+#s18-aspects .as-ic { flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; }
+#s18-aspects .as-ic .glyph { height: 30px; }
+#s18-aspects .as-q { font: 600 28px/1.35 var(--body); color: var(--ink); }
+#s18-aspects .as-in { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font: 400 23px/1.4 var(--body); color: var(--ink-soft); }
+#s18-aspects .as-f { margin-top: -8px; font: 600 21px/1.2 var(--body); color: var(--teal-deep); }
+#s18-aspects .as-meet { border: 2px dashed var(--tint-edge); background: transparent; }
+#s18-aspects .as-meet .as-q { font-weight: 400; color: var(--ink-soft); }
+#s18-aspects .c-st { background: var(--teal-deep); } #s18-aspects .c-st .glyph { height: 22px; --g: #FFFFFF; }
+#s18-aspects .c-go { background: var(--yellow); } #s18-aspects .c-go .glyph { --g: var(--ink); }
+#s18-aspects .c-te, #s18-aspects .c-pc { background: var(--tint); }
+#s18-aspects .c-fi { background: var(--teal); } #s18-aspects .c-fi .glyph { --g: var(--ink); }
+#s18-aspects .c-pr { background: var(--ink); } #s18-aspects .c-pr .glyph { --g: var(--teal); }
+#s18-aspects .c-rh { background: var(--pink-100); } #s18-aspects .c-rh .glyph { --g: var(--pink); }
+
+/* 19 · Заводим, когда есть что положить (#s19-embed): слева правила, справа папка маркетинга; папки управления — по нажатию */
+#s19-embed .mid { display: grid; grid-template-columns: minmax(0, 1fr) 820px; gap: 72px; align-items: center; min-height: 0; }
+#s19-embed h2 { font: 700 64px/1.12 var(--display); letter-spacing: -0.025em; }
+#s19-embed h2 em { display: block; }
+#s19-embed .em-rules { list-style: none; margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+#s19-embed .em-rules li { position: relative; padding-left: 40px; font: 400 30px/1.4 var(--body); color: var(--ink-soft); }
+#s19-embed .em-rules li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 16px; height: 16px; border-radius: 50%; background: var(--teal); }
+#s19-embed .em-why { margin-top: 40px; padding: 22px 28px; border-left: 6px solid var(--pink); border-radius: 0 20px 20px 0; background: #FFF7FA; font: 500 30px/1.4 var(--body); color: var(--ink); }
+#s19-embed .em-why b { padding: 2px 10px; border-radius: 10px; background: var(--pink-100); font: 800 32px/1 var(--display); color: var(--pink); }
+#s19-embed .em-win { padding: 34px 40px 38px; border: 2px solid var(--line); border-radius: 32px; background: var(--card); }
+#s19-embed .em-dir { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; margin-bottom: 18px; border-bottom: 2px solid var(--line); font: 700 34px/1.2 var(--display); }
+#s19-embed .em-fold { width: 44px; height: 34px; border-radius: 6px; background: var(--teal); }
+#s19-embed .em-board { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 0; font: 600 24px/1.3 var(--body); color: var(--ink-soft); }
+#s19-embed .em-tag, #s19-embed .em-tag2 { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--teal); color: #FFFFFF; font: 600 17px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; }
+#s19-embed .em-asp { position: relative; margin: 16px 0 8px; padding: 14px 22px; border: 3px solid var(--teal); border-radius: 22px; background: var(--soft); }
+#s19-embed .em-tag2 { position: absolute; right: 18px; top: -18px; }
+#s19-embed .em-d { padding: 9px 0; font: 600 32px/1.25 var(--body); color: var(--ink); }
+#s19-embed .em-d i { font-style: normal; font-weight: 800; color: var(--pink); }
+#s19-embed .em-own { margin-top: 8px; padding: 8px 25px 0; border-top: 2px dashed var(--line); }
+#s19-embed .em-f { padding: 8px 0; font: 500 29px/1.25 var(--body); color: var(--ink-soft); }
+
+
+/* 21 · Служебные папки (#s21-service): слева четыре строки по нажатию — понятие, правило, мелко образ и имя; справа картинка 720×720 */
+#s21-service .mid { display: grid; grid-template-columns: minmax(0, 1fr) 720px; gap: 72px; align-items: center; min-height: 0; }
+#s21-service h2 { font: 700 68px/1.12 var(--display); letter-spacing: -0.025em; }
+#s21-service .art, #s21-service .art-slot { width: 720px; height: 720px; }
+#s21-service .art { object-fit: contain; border-radius: 32px; }
+#s21-service .sv-lead { margin-top: 24px; font: 400 29px/1.4 var(--body); color: var(--ink-soft); }
+#s21-service .sv-list { list-style: none; margin: 32px 0 0; padding: 0; }
+#s21-service .sv-list li { display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 28px; row-gap: 6px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--line); }
+#s21-service .sv-list b { grid-row: 1 / 3; font: 600 36px/1.2 var(--display); letter-spacing: -0.015em; color: var(--ink); }
+#s21-service .sv-list p { font: 400 27px/1.35 var(--body); color: var(--ink); }
+#s21-service .sv-list small { font: 400 21px/1.3 var(--body); color: var(--ink-soft); }
+#s21-service .sv-list code { font: 600 22px/1 var(--body); color: var(--teal-deep); }
+
+/* 23 · Ваши папки (#s23-yours): заголовок и строка, ниже четыре карточки 2×2 по нажатию — номер, правило, пример; внизу — что дальше */
+#s23-yours .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 44px; min-height: 0; }
+#s23-yours h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s23-yours .yp-head p { margin-top: 18px; font: 400 32px/1.4 var(--body); color: var(--ink-soft); }
+#s23-yours .yp-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 28px; min-height: 0; }
+#s23-yours .yp-cards li { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 28px; row-gap: 18px; align-content: center; padding: 30px 40px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); }
+#s23-yours .yp-n { grid-row: 1 / 3; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); font: 700 30px/1 var(--display); color: var(--teal-deep); }
+#s23-yours .yp-cards b { font: 600 38px/1.2 var(--display); letter-spacing: -0.015em; }
+#s23-yours .yp-cards b i { padding: 0 10px; border-radius: 10px; background: var(--pink-100); font-style: normal; font-weight: 800; color: var(--pink); }
+#s23-yours .yp-cards p { display: flex; align-items: center; gap: 22px; font: 400 28px/1.3 var(--body); color: var(--ink-soft); }
+#s23-yours .yp-cards code { padding: 6px 16px; border-radius: 12px; background: var(--tint); font: 600 30px/1.2 var(--body); color: var(--teal-deep); }
+#s23-yours .yp-cards s { font: 400 28px/1.2 var(--body); color: var(--ink-soft); }
+#s23-yours .yp-later { font: 600 32px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s23-yours .yp-later em { font-style: normal; color: var(--pink); }
+
+/* 24 · Большие файлы (#s24-store): слева три мысли по нажатию; справа схема — пространство, ссылка, склад */
+#s24-store .mid { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 96px; align-items: center; min-height: 0; }
+#s24-store h2 { font: 700 72px/1.12 var(--display); letter-spacing: -0.025em; }
+#s24-store .st-list { list-style: none; margin: 48px 0 0; padding: 0; display: flex; flex-direction: column; gap: 30px; }
+#s24-store .st-list li { padding-left: 28px; border-left: 6px solid var(--teal); }
+#s24-store .st-list b { display: block; font: 600 22px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-deep); }
+#s24-store .st-list p { margin-top: 8px; font: 400 32px/1.4 var(--body); color: var(--ink); }
+#s24-store .st-scheme { display: flex; flex-direction: column; align-items: stretch; }
+#s24-store .st-box { display: flex; align-items: center; gap: 32px; padding: 36px 44px; border-radius: 32px; }
+#s24-store .st-office { border: 3px solid var(--teal); background: var(--card); }
+#s24-store .st-store { border: 3px dashed var(--tint-edge); background: var(--soft); }
+#s24-store .st-ic { flex: none; width: 104px; height: 104px; fill: none; stroke: var(--teal-deep); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#s24-store .st-box b { font: 700 44px/1.1 var(--display); letter-spacing: -0.02em; }
+#s24-store .st-box p { margin-top: 8px; font: 400 28px/1.3 var(--body); color: var(--ink-soft); }
+#s24-store .st-link { height: 150px; display: flex; align-items: center; gap: 20px; padding-left: 74px; }
+#s24-store .st-link svg { width: 40px; height: 150px; overflow: visible; fill: var(--pink); stroke: var(--pink); stroke-width: 4; stroke-linecap: round; }
+#s24-store .st-dash { fill: none; stroke-dasharray: 10 12; }
+#s24-store .st-link span { font: 600 30px/1 var(--display); color: var(--pink); }
+
+
+/* 29 · Путь — почтовый адрес (#s29-path): путь на карточке-конверте; часть адреса подсвечивается своим нажатием, под ней подпись */
+#s29-path .mid { display: flex; flex-direction: column; justify-content: center; gap: 64px; min-height: 0; }
+#s29-path h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s29-path .ad-lead { margin-top: 20px; font: 400 32px/1.4 var(--body); color: var(--ink-soft); }
+#s29-path .ad-card { position: relative; align-self: flex-start; padding: 64px 150px 56px 64px; border: 2px solid var(--line); border-radius: 32px; background: var(--card); }
+#s29-path .ad-stamp { position: absolute; right: 40px; top: 36px; width: 74px; height: 90px; border: 3px dashed var(--tint-edge); border-radius: 10px; }
+#s29-path .ad-stamp::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--pink); }
+#s29-path .ad-row { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; row-gap: 28px; }
+#s29-path .ad-seg { padding: 8px 12px; border-radius: 16px; font: 700 64px/1.1 var(--display); letter-spacing: -0.02em; color: var(--bullet); transition: color 1.2s ease, background-color 1.2s ease; }
+#s29-path .ad-lbl { display: flex; flex-direction: column; gap: 6px; padding: 0 12px; }
+#s29-path .ad-lbl b { font: 600 30px/1.2 var(--display); letter-spacing: -0.01em; color: var(--teal-deep); }
+#s29-path .ad-lbl span { font: 400 24px/1.3 var(--body); color: var(--ink-soft); }
+/* Текущая часть адреса — на розовом, пройденные — тёмные, впереди — серые; на последнем шаге весь адрес тёмный */
+#s29-path:is([data-at="1"], [data-at="2"], [data-at="3"], [data-at="4"]) .ad-s1,
+#s29-path:is([data-at="2"], [data-at="3"], [data-at="4"]) .ad-s2,
+#s29-path:is([data-at="3"], [data-at="4"]) .ad-s3 { color: var(--ink); }
+#s29-path[data-at="1"] .ad-s1, #s29-path[data-at="2"] .ad-s2, #s29-path[data-at="3"] .ad-s3 { background: var(--pink-100); }
+#s29-path .ad-signs { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+#s29-path .ad-signs p { font: 600 30px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s29-path .ad-signs span { display: flex; align-items: center; gap: 12px; font: 400 26px/1.3 var(--body); color: var(--ink-soft); }
+#s29-path .ad-signs i { padding: 4px 12px; border-radius: 10px; background: var(--pink-100); font: 800 28px/1.2 var(--display); font-style: normal; color: var(--pink); }
+#s29-path .ad-signs i.ad-none { background: var(--tint); font: 600 22px/1.2 var(--body); color: var(--teal-deep); }
+
+/* 26 · README (#s26-readme): слева что такое README и что в нём, шаг 1 — карта офиса; справа картинка 720×720 */
+#s26-readme .mid { display: grid; grid-template-columns: minmax(0, 1fr) 720px; gap: 72px; align-items: center; min-height: 0; }
+#s26-readme h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.025em; }
+#s26-readme .art, #s26-readme .art-slot { width: 720px; height: 720px; }
+#s26-readme .art { object-fit: contain; border-radius: 32px; }
+#s26-readme .rd-sub { margin-top: 36px; font: 400 32px/1.4 var(--body); color: var(--ink-soft); }
+#s26-readme .rd-list { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+#s26-readme .rd-list li { position: relative; padding-left: 40px; font: 500 32px/1.35 var(--body); color: var(--ink); }
+#s26-readme .rd-list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 16px; height: 16px; border-radius: 50%; background: var(--teal); }
+#s26-readme .rd-map { margin-top: 44px; padding: 22px 28px; border-left: 6px solid var(--pink); border-radius: 0 20px 20px 0; background: #FFF7FA; font: 500 30px/1.4 var(--body); color: var(--ink); }
+#s26-readme .rd-map b { font-weight: 700; color: var(--pink); }
+
+/* 30 · Профиль (#s30-profile): слева главная мысль семинара; справа карточка профиля, на строке кабинета дышит розовая точка */
+#s30-profile .mid { display: grid; grid-template-columns: minmax(0, 1fr) 680px; gap: 96px; align-items: center; min-height: 0; }
+#s30-profile .pf-quote { font: 700 68px/1.18 var(--display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+#s30-profile .pf-quote em { font-style: normal; color: var(--pink); }
+#s30-profile .pf-card { padding: 40px 48px 44px; border: 2px solid var(--line); border-radius: 32px; background: var(--card); }
+#s30-profile .pf-head { display: flex; align-items: center; gap: 18px; padding-bottom: 22px; margin-bottom: 26px; border-bottom: 2px solid var(--line); font: 600 24px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-deep); }
+#s30-profile .pf-ic { width: 52px; height: 52px; padding: 8px; border-radius: 50%; background: var(--tint); fill: none; stroke: var(--teal-deep); stroke-width: 4; stroke-linecap: round; }
+#s30-profile .pf-name { font: 700 44px/1.15 var(--display); letter-spacing: -0.02em; }
+#s30-profile .pf-row { position: relative; display: flex; align-items: baseline; gap: 20px; margin-top: 22px; font: 400 30px/1.3 var(--body); color: var(--ink); }
+#s30-profile .pf-row span { flex: none; width: 150px; font: 600 20px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+#s30-profile .pf-row code { padding: 4px 14px; border-radius: 12px; background: var(--pink-100); font: 700 30px/1.2 var(--body); color: var(--pink); }
+#s30-profile .pf-dot { align-self: center; width: 22px; height: 22px; border-radius: 50%; background: var(--pink); transform-box: fill-box; }
+#s30-profile.play .pf-dot { animation: aiBreathe 4s ease-in-out infinite alternate; }
+#s30-profile .pf-cap { margin-top: 28px; font: 400 28px/1.4 var(--body); color: var(--ink-soft); }
+#s30-profile .pf-cap b { font-weight: 600; color: var(--ink); }
+#s23-yours .yp-cards p { flex-wrap: wrap; row-gap: 10px; }
+#s23-yours .yp-cards code, #s23-yours .yp-cards s { flex: none; white-space: nowrap; }
+
+/* 32 · Разделитель блока 9 с картинкой: название длинное — кегль меньше общего */
+#s32-b9 h2 { font-size: 88px; }
+#s32-b9 .art { border-radius: 32px; }
+
+/* 33 · Два пути (#s33-paths): две большие карточки по нажатию — значок, путь, как идёт, мелко образ */
+#s33-paths .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 52px; min-height: 0; }
+#s33-paths h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s33-paths .pt-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; min-height: 0; }
+#s33-paths .pt-cards li { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 48px 56px; border: 1px solid var(--line); border-radius: 32px; background: var(--card); }
+#s33-paths .pt-ic { width: 120px; height: 120px; padding: 26px; border-radius: 30px; background: var(--tint); fill: none; stroke: var(--teal-deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+#s33-paths .pt-cards b { font: 700 54px/1.1 var(--display); letter-spacing: -0.02em; }
+#s33-paths .pt-cards p { font: 400 34px/1.4 var(--body); color: var(--ink-soft); }
+#s33-paths .pt-cards small { font: 600 20px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-deep); }
+#s33-paths .pt-punch { font: 600 36px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s33-paths .pt-punch em { font-style: normal; color: var(--pink); }
+
+/* 34 · Было → станет (#s34-move): слева беспорядок, справа места; переехавшее слева бледнеет своим нажатием */
+#s34-move .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 40px; min-height: 0; }
+#s34-move h2 { font: 700 72px/1.1 var(--display); letter-spacing: -0.02em; }
+#s34-move .mv-cols { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1.15fr); align-items: stretch; min-height: 0; }
+#s34-move .mv-col { padding: 32px 44px; border-radius: 32px; border: 1px solid var(--line); background: var(--card); }
+#s34-move .mv-new { border-color: var(--tint-edge); background: var(--soft); }
+#s34-move .mv-lbl { margin-bottom: 14px; font: 600 20px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+#s34-move .mv-new .mv-lbl { color: var(--teal-deep); }
+#s34-move .mv-f { padding: 12px 0; border-bottom: 2px solid var(--line); font: 500 30px/1.25 var(--body); color: var(--ink); transition: opacity 1.2s ease, color 1.2s ease; }
+#s34-move:is([data-at="1"], [data-at="2"], [data-at="3"], [data-at="4"]) .mv-m1,
+#s34-move:is([data-at="2"], [data-at="3"], [data-at="4"]) .mv-m2,
+#s34-move:is([data-at="3"], [data-at="4"]) .mv-m3 { opacity: 0.3; }
+#s34-move .mv-arrow { align-self: center; justify-self: center; width: 88px; height: 60px; fill: none; stroke: var(--teal); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+#s34-move .mv-g { margin-top: 14px; }
+#s34-move .mv-g + .mv-g { margin-top: 20px; }
+#s34-move .mv-d { font: 700 30px/1.2 var(--display); color: var(--ink); }
+#s34-move .mv-why { margin-top: 4px; font: 500 22px/1.3 var(--body); color: var(--teal-deep); }
+#s34-move .mv-in { margin-top: 6px; padding-left: 28px; font: 500 26px/1.3 var(--body); color: var(--ink); }
+#s34-move .mv-punch { font: 600 34px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s34-move .mv-punch em { font-style: normal; color: var(--pink); }
+
+/* 35 · Разделитель блока 10 с картинкой */
+#s35-b10 .art { border-radius: 32px; }
+
+/* 36 · Задание 2 (#s36-task): четыре строки-задачи с пустым квадратом-отметкой — тема и что сделать */
+#s36-task .mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 44px; min-height: 0; }
+#s36-task h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s36-task .tk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 20px; min-height: 0; }
+#s36-task .tk-list li { display: grid; grid-template-columns: 52px 340px minmax(0, 1fr); align-items: center; column-gap: 32px; padding: 0 44px; border: 1px solid var(--line); border-radius: 26px; background: var(--card); }
+#s36-task .tk-box { width: 44px; height: 44px; border: 4px solid var(--teal); border-radius: 12px; }
+#s36-task .tk-list b { font: 600 38px/1.2 var(--display); letter-spacing: -0.015em; }
+#s36-task .tk-list p { font: 400 30px/1.4 var(--body); color: var(--ink-soft); }
+#s36-task .tk-list code { font: 600 30px/1 var(--body); color: var(--teal-deep); }
+#s36-task .tk-next { font: 600 34px/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+#s36-task .tk-next em { font-style: normal; color: var(--pink); }
+
+/* 37 · Что дальше (#s37-next): семь тем на горизонтальной линии — дата, номер, тема; пройденные бирюзовые, следующая розовая */
+#s37-next .mid { display: flex; flex-direction: column; justify-content: center; gap: 96px; min-height: 0; }
+#s37-next h2 { font: 700 76px/1.1 var(--display); letter-spacing: -0.02em; }
+#s37-next .nx-head p { margin-top: 20px; font: 400 30px/1.4 var(--body); color: var(--ink-soft); }
+#s37-next .nx-line { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; }
+#s37-next .nx-line::before { content: ""; position: absolute; left: 30px; right: 30px; top: 79px; height: 4px; border-radius: 2px; background: var(--tint-edge); }
+#s37-next .nx-line li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+#s37-next .nx-d { font: 700 32px/1 var(--display); letter-spacing: -0.01em; color: var(--ink-soft); }
+#s37-next .nx-n { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 4px solid var(--tint-edge); font: 700 26px/1 var(--display); color: var(--ink-soft); }
+#s37-next .nx-line b { font: 600 26px/1.25 var(--display); letter-spacing: -0.01em; color: var(--ink-soft); text-wrap: balance; }
+#s37-next .nx-line small { padding: 6px 12px; border-radius: 999px; font: 600 17px/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; }
+#s37-next .nx-done .nx-n { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+#s37-next .nx-done .nx-d, #s37-next .nx-done b { color: var(--ink); }
+#s37-next .nx-today small { background: var(--tint); color: var(--teal-deep); }
+#s37-next .nx-next .nx-n { background: var(--pink); border-color: #FFFFFF; color: #FFFFFF; box-shadow: 0 0 0 3px var(--pink-edge); }
+#s37-next.play .nx-next .nx-n { animation: aiBreathe 4s ease-in-out infinite alternate; }
+#s37-next .nx-next .nx-d { color: var(--pink); }
+#s37-next .nx-next b { color: var(--ink); }
+#s37-next .nx-next small { background: var(--pink-100); color: var(--pink); }

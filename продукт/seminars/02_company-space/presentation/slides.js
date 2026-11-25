@@ -1,0 +1,76 @@
+// Листание презентации: ← → / пробел / клик, Home / End, F — во весь экран.
+// Элемент с data-step="N" появляется на N-м нажатии: → сначала открывает шаги слайда, потом листает.
+// В адресе — слайд и шаг: #4 или #4.3. Номер открытого шага — в data-at слайда.
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  // Число шагов — по наибольшему data-step; слайд может задать его сам атрибутом data-steps
+  const steps = slides.map((s) => +s.dataset.steps || Math.max(0, ...[...s.querySelectorAll('[data-step]')].map((el) => +el.dataset.step)));
+  let idx = 0;
+  let step = 0;
+
+  function scale() {
+    deck.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080));
+  }
+  function setStep(st) {
+    step = Math.max(0, Math.min(steps[idx], st));
+    slides[idx].querySelectorAll('[data-step]').forEach((el) => el.classList.toggle('shown', +el.dataset.step <= step));
+    slides[idx].dataset.at = step; // визуал слайда может менять состояние на шаге: .x[data-at="4"]
+    history.replaceState(null, '', '#' + (idx + 1) + (step ? '.' + step : ''));
+  }
+  function show(i, st = 0) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => { s.classList.toggle('is-on', k === idx); s.classList.remove('play'); });
+    // .play — через кадр после показа: движение слайда стартует заново при каждом открытии
+    requestAnimationFrame(() => requestAnimationFrame(() => slides[idx].classList.add('play')));
+    setStep(st);
+  }
+  // Назад со слайда без открытых шагов — на предыдущий слайд целиком
+  function next() { if (step < steps[idx]) setStep(step + 1); else if (idx < slides.length - 1) show(idx + 1); }
+  function prev() { if (step > 0) setStep(step - 1); else if (idx > 0) show(idx - 1, steps[idx - 1]); }
+  function fromHash() {
+    const [n, st] = location.hash.slice(1).split('.').map((x) => parseInt(x, 10));
+    show(Number.isFinite(n) ? n - 1 : 0, Number.isFinite(st) ? st : 0);
+  }
+
+  // Заголовок с data-fit не переносится: если строка .ln шире колонки, уменьшаем кегль через --fit
+  function fitLines() {
+    slides.forEach((s) => {
+      const hidden = !s.classList.contains('is-on');
+      if (hidden) s.style.display = 'block';
+      s.querySelectorAll('[data-fit]').forEach((h) => {
+        h.style.setProperty('--fit', '1');
+        const room = h.parentElement.clientWidth;
+        const widest = Math.max(...[...h.querySelectorAll('.ln')].map((el) => el.offsetWidth));
+        if (widest > room) h.style.setProperty('--fit', (room / widest * 0.98).toFixed(3));
+      });
+      if (hidden) s.style.display = '';
+    });
+  }
+
+  addEventListener('resize', scale);
+  addEventListener('hashchange', fromHash);
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1, steps[slides.length - 1]);
+    else if (e.code === 'KeyF') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+  });
+  addEventListener('click', (e) => (e.clientX > innerWidth / 2 ? next() : prev()));
+  let awake;
+  addEventListener('pointermove', () => {
+    document.body.classList.add('awake');
+    clearTimeout(awake);
+    awake = setTimeout(() => document.body.classList.remove('awake'), 2000);
+  });
+
+  scale();
+  fromHash();
+  fitLines();
+  document.fonts?.ready.then(fitLines);
+})();

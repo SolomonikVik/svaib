@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>svaib — знак: путь и точка · скруглённый квадрат · бирюзовая версия</title>
+  <defs><clipPath id="c"><rect width="200" height="200" rx="45"/></clipPath></defs>
+  <g clip-path="url(#c)"><rect width="200" height="200" fill="#00B4A6"/>
+  <path d="M-54.95 247.67 L146.03 158.18 A37.20 37.20 0 0 0 130.90 87.00 L96.90 87.00 A29.80 29.80 0 0 1 84.78 29.98 L285.76 -59.51" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="butt" stroke-linejoin="round"/>
+  <circle cx="69.68" cy="69.33" r="35" fill="#FFFFFF"/>
+  <circle cx="69.68" cy="69.33" r="29" fill="#FF4D8D"/></g>
+</svg>

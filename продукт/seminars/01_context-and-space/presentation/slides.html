@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svaib — семинар 1 «Контекст, пространство и моё рабочее место»</title>
+<!-- Montserrat — локально, показ не зависит от сети; Inter — из сети, без неё системный шрифт -->
+<link rel="stylesheet" href="fonts/montserrat.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<!-- Появление по нажатию: data-step="N" у элемента — он появится на N-м нажатии; номер открытого шага — в data-at слайда; число шагов слайд может задать сам — data-steps. -->
+<!-- Каждый слайд — блок <section> с id «sNN-имя». Правка слайда — только внутри его блока; общий вид — в slides.css, правила — в гайде презентаций. -->
+<div class="deck" id="deck">
+
+<!-- ===== 01 · Титул ===== -->
+<section class="slide cover" id="s01-cover" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <circle class="sh sh-drift" cx="20" cy="1080" r="190" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+    <path class="sh sh-spin k-yellow" d="M905 96 L965 200 L845 200 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1850" cy="1000" r="120" fill="currentColor" opacity="0.07"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Практикум «Работаем вместе с AI»</p></header>
+    <main class="mid">
+      <div>
+        <h1 data-fit><span class="ln">Контекст,</span><span class="ln">пространство</span><span class="ln">и моё рабочее место</span></h1>
+        <p class="sub">Семинар 1</p>
+      </div>
+      <svg class="mosaic" viewBox="-20 -20 764 764" role="img" aria-label="Семь ракурсов управления собраны вместе, AI в центре">
+        <use href="#tiles-assembled"/>
+        <g class="ai-breathe"><circle class="ai-dot" cx="362" cy="362" r="58"/></g>
+      </svg>
+    </main>
+    <footer class="foot"><p>Ведёт <strong>Виктор Соломоник</strong></p></footer>
+  </div>
+</section>
+
+<!-- ===== 02 · Блок 1: разделитель ===== -->
+<section class="slide divider solo" id="s02-b1" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M300 160 L356 256 L244 256 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1700" cy="820" r="150" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">01</p>
+        <h2>Зачем собрались,<br>что получим<br>и&nbsp;как пойдём</h2>
+      </div>
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 424 40" role="img" aria-label="Блок 1 из 7"><line x1="20" y1="20" x2="404" y2="20"/><circle class="now" cx="20" cy="20" r="14"/><circle class="next" cx="84" cy="20" r="9"/><circle class="next" cx="148" cy="20" r="9"/><circle class="next" cx="212" cy="20" r="9"/><circle class="next" cx="276" cy="20" r="9"/><circle class="next" cx="340" cy="20" r="9"/><circle class="next" cx="404" cy="20" r="9"/></svg>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== 03 · Сегодня — три понятия-круга сходятся, где сошлись — встаёт точка AI; по нажатию — чем закончим ===== -->
+<section class="slide" id="s03-today" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1080 330 C1180 170 1420 120 1620 190 C1800 250 1900 420 1870 600 C1840 760 1720 860 1560 920 C1400 980 1200 960 1090 850 C980 740 960 560 1000 450 C1020 400 1050 370 1080 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M840 140 L890 226 L790 226 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Вводная</p></header>
+    <main class="mid">
+      <div class="td-text">
+        <h2><span class="ln">Сегодня</span><span class="ln"><em>выверяем</em></span><span class="ln">понятия</span></h2>
+        <p class="td-why">Чтобы все понимали, как всё устроено, куда движемся и&nbsp;как</p>
+        <div class="td-end" data-step="1">
+          <p class="td-tag">В конце</p>
+          <p>Эрик вживую ставит рабочее место — и&nbsp;выдаём задание&nbsp;1</p>
+        </div>
+      </div>
+      <svg class="td-venn" viewBox="0 0 900 820" role="img" aria-label="Три понятия — контекст, пространство и рабочее место — сходятся; там, где они встречаются, стоит точка AI">
+        <g class="td-c td-c1"><circle cx="450" cy="254" r="250"/></g>
+        <g class="td-c td-c2"><circle cx="270" cy="566" r="250"/></g>
+        <g class="td-c td-c3"><circle cx="630" cy="566" r="250"/></g>
+        <g class="td-c td-c1"><text x="450" y="160">Контекст</text></g>
+        <g class="td-c td-c2"><text x="216" y="700">Пространство</text></g>
+        <g class="td-c td-c3"><text x="684" y="668">Рабочее</text><text x="684" y="718">место</text></g>
+        <g class="ai-breathe"><circle class="td-dot" cx="450" cy="462" r="36"/></g>
+      </svg>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 04 · Разрыв — два берега: бизнес и те, кто работает с AI; при открытии AI-берег уходит выше и дальше, по нажатию — мост из нескольких компаний ===== -->
+<section class="slide" id="s04-gap" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M980 896 L1036 992 L924 992 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1800" cy="250" r="110" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Вводная</p></header>
+    <main class="mid">
+      <h2>Говорим на <em>разных</em> языках</h2>
+      <p class="gp-lead" data-step="1">Это не вопрос инструмента: <b>всё начинает работать по-другому</b></p>
+      <div class="gp-biz">
+        <p class="gp-tag">Бизнес</p>
+        <p class="gp-big">Занят своими целями</p>
+        <p class="gp-small">На это нет времени</p>
+      </div>
+      <div class="gp-ai">
+        <p class="gp-tag">Кто работает с AI</p>
+        <p class="gp-big">Уже думает иначе</p>
+        <span class="gp-dot ai-breathe" aria-hidden="true"></span>
+      </div>
+      <svg class="gp-bridge" viewBox="0 0 1728 860" data-step="2" aria-hidden="true">
+        <path pathLength="1" d="M744 504 L1024 264"/>
+        <circle cx="800" cy="456" r="18"/><circle cx="856" cy="408" r="18"/><circle cx="912" cy="360" r="18"/><circle cx="968" cy="312" r="18"/>
+      </svg>
+      <div class="gp-idea" data-step="2">
+        <p class="gp-tag">Идея</p>
+        <p>Пройти этот путь вместе, несколькими компаниями</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 05 · Почему вместе — обмен на качелях: по нажатию «Вам» качели клонятся, по нажатию «Нам» выравниваются; опора — точка AI ===== -->
+<section class="slide" id="s05-together" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1780 150 L1830 236 L1730 236 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+    <circle class="sh sh-breathe k-pink" cx="1880" cy="1030" r="110" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Вводная</p></header>
+    <main class="mid">
+      <h2>Почему вместе — это <em>обмен</em></h2>
+      <div class="tg-side tg-you">
+        <p class="tg-who"><i aria-hidden="true"></i>Вам</p>
+        <div data-step="1">
+          <p class="tg-big">Перейти на AI-рельсы сильно дешевле рынка</p>
+          <p class="tg-small">На рынке внедрение AI с обучением команды — от&nbsp;500&nbsp;тыс.&nbsp;₽ до&nbsp;1,5&nbsp;млн&nbsp;₽</p>
+          <p class="tg-mid">Такое окно — ненадолго</p>
+        </div>
+      </div>
+      <div class="tg-side tg-us">
+        <p class="tg-who"><i aria-hidden="true"></i>Нам</p>
+        <div data-step="2">
+          <p class="tg-big">Первые клиенты и&nbsp;проверка svaib в&nbsp;живой работе</p>
+          <p class="tg-small">Где вы справляетесь сами, а где нужна наша помощь</p>
+          <p class="tg-mid">Довольные клиенты и ваши отзывы приведут новых</p>
+        </div>
+      </div>
+      <svg class="tg-scale" viewBox="0 0 1728 860" aria-hidden="true">
+        <path class="tg-floor" d="M584 852 H1144"/>
+        <path class="tg-base" d="M864 700 L956 852 L772 852 Z"/>
+        <g class="tg-beam">
+          <rect class="tg-bar" x="164" y="692" width="1400" height="16" rx="8"/>
+          <rect class="tg-w1" x="376" y="604" width="88" height="88" rx="14" data-step="1"/>
+          <circle class="tg-w2" cx="1308" cy="648" r="44" data-step="2"/>
+        </g>
+        <g class="ai-breathe"><circle class="tg-pivot" cx="864" cy="700" r="22"/></g>
+      </svg>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 06 · Что получите — фундамент из четырёх итогов, по нажатию кладётся по кирпичу; последним — пунктирный дом: не под ключ, дальше — если захотите ===== -->
+<section class="slide" id="s06-outcome" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <circle class="sh sh-drift" cx="1860" cy="350" r="110" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+    <path class="sh sh-bob" d="M770 640 L820 726 L720 726 Z" fill="currentColor" opacity="0.12"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Вводная</p></header>
+    <main class="mid">
+      <h2><span class="ln">Через три месяца —</span><span class="ln"><em>база</em></span></h2>
+      <p class="oc-honest" data-step="5">Не всё под ключ — а база, с&nbsp;которой можно двигаться дальше, если захотите</p>
+      <svg class="oc-house" viewBox="0 0 1920 1080" data-step="5" aria-hidden="true">
+        <defs><mask id="oc-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="oc-pen" pathLength="1" d="M1000 776 V480 L1350 226 L1700 480 V776 M1000 480 H1700"/></mask></defs>
+        <path class="oc-line" mask="url(#oc-draw)" d="M1000 776 V480 L1350 226 L1700 480 V776 M1000 480 H1700"/>
+      </svg>
+      <div class="oc-ground">
+        <div class="oc-slot"><div class="oc-b oc-b1" data-step="1"><p>Общее пространство для людей и агентов</p></div></div>
+        <div class="oc-slot"><div class="oc-b oc-b2" data-step="2"><p>Своё рабочее место у&nbsp;каждого</p></div></div>
+        <div class="oc-slot"><div class="oc-b oc-b3" data-step="3"><p>Скиллы под ваши процессы — и&nbsp;умение делать свои</p></div></div>
+        <div class="oc-slot"><div class="oc-b oc-b4" data-step="4"><p class="oc-tag">Главное</p><p>Изменённый майндсет</p></div></div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 07 · Программа серии — семь тем по нажатию: слева путь, справа полное описание текущей темы; след пути дорастает до текущей темы ===== -->
+<section class="slide" id="s07-program" data-steps="6" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1780 120 L1830 206 L1730 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="1120" r="190" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Вводная</p></header>
+    <main class="mid">
+      <div>
+        <h2>Семь тем за три месяца</h2>
+        <p class="pg-lead">На тему — две недели: сначала тема, через неделю — семинар ответов</p>
+      </div>
+      <div class="pg-body">
+        <ol class="pg-list">
+          <span class="pg-fill" aria-hidden="true"></span>
+          <li class="pg-s1"><span class="pg-n ai-breathe">1</span><h3>Контекст, пространство и&nbsp;моё рабочее место</h3><span class="pg-here">мы здесь</span></li>
+          <li class="pg-s2"><span class="pg-n">2</span><h3>Пространство моей компании</h3></li>
+          <li class="pg-s3"><span class="pg-n">3</span><h3>Встречи</h3></li>
+          <li class="pg-s4"><span class="pg-n">4</span><h3>Мои показатели и&nbsp;данные</h3></li>
+          <li class="pg-s5"><span class="pg-n">5</span><h3>Менеджмент: команда и&nbsp;проекты</h3></li>
+          <li class="pg-s6"><span class="pg-n">6</span><h3>Скиллы</h3></li>
+          <li class="pg-s7"><span class="pg-n">7</span><h3>Целостное управление своим юнитом и&nbsp;агентами</h3></li>
+        </ol>
+        <div class="pg-cards">
+        <div class="pg-d pg-d1"><p class="pg-big" aria-hidden="true">1</p><p class="pg-tag">Тема 1</p><h3>Контекст, пространство и&nbsp;моё рабочее место</h3><p>Основные понятия — модель, контекст, пространство, рабочее место, — чтобы понимать, что происходит. Ставим рабочее место, подключаем простую папку пространства и Telegram и начинаем работать с агентом.</p></div>
+        <div class="pg-d pg-d2"><p class="pg-big" aria-hidden="true">2</p><p class="pg-tag">Тема 2</p><h3>Пространство моей компании</h3><p>Как разложить компанию в пространстве: курс и цели, устройство управления, юниты под отделы. Как вести обзор и management kit юнита и свой профиль, чтобы агент понимал организацию; как просить агента навести порядок.</p></div>
+        <div class="pg-d pg-d3"><p class="pg-big" aria-hidden="true">3</p><p class="pg-tag">Тема 3</p><h3>Встречи</h3><p>Как готовить, записывать и разбирать встречи и возвращать их результаты в управленческое пространство.</p></div>
+        <div class="pg-d pg-d4"><p class="pg-big" aria-hidden="true">4</p><p class="pg-tag">Тема 4</p><h3>Мои показатели и&nbsp;данные</h3><p>Как описывать показатели, подключать источники с реальными данными — Google Таблицы, 1С, Bitrix и другие системы, — видеть движение и разбирать отклонения.</p></div>
+        <div class="pg-d pg-d5"><p class="pg-big" aria-hidden="true">5</p><p class="pg-tag">Тема 5</p><h3>Менеджмент: команда и&nbsp;проекты</h3><p>Как работать с ответственностью, профилями сотрудников, встречами один на один и ревью; как связать проект с целью и видеть его движение, решения и блокеры.</p></div>
+        <div class="pg-d pg-d6"><p class="pg-big" aria-hidden="true">6</p><p class="pg-tag">Тема 6</p><h3>Скиллы</h3><p>Что такое скилл и как он устроен, какие скиллы уже есть и как попросить агента сделать свой под свой процесс.</p></div>
+        <div class="pg-d pg-d7"><p class="pg-big" aria-hidden="true">7</p><p class="pg-tag">Тема 7</p><h3>Целостное управление своим юнитом и&nbsp;агентами</h3><p>Как связать цели, показатели, команду, проекты и встречи в регулярную работу с AI-партнёром; как управлять контекстом и ролями, замечать ограничения агента и проверять результат.</p></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 08 · Как будем двигаться — крупно двухнедельный круг темы (×7), под ним всё время поддержка; по нажатию главное: команда сама идёт между рамками, точка svaib рядом ===== -->
+<section class="slide" id="s08-how" data-steps="2" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1800 110 L1850 196 L1750 196 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="-40" cy="620" r="130" fill="currentColor" opacity="0.07"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Вводная</p></header>
+    <main class="mid">
+      <h2>Как будем двигаться</h2>
+      <div class="hw-rhythm">
+        <p class="hw-wk hw-wk1">1-я неделя</p>
+        <p class="hw-wk hw-wk2">2-я неделя</p>
+        <ol class="hw-cycle">
+          <li class="hw-c1"><b>Семинар</b>новая тема</li>
+          <li class="hw-c2"><b>Практика</b>на своих задачах</li>
+          <li class="hw-c3"><b>Семинар ответов</b>во что упёрлись</li>
+          <li class="hw-c4"><b>Практика</b>продолжаете</li>
+        </ol>
+        <span class="hw-run" aria-hidden="true"></span>
+        <div class="hw-loop">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M96 60 A36 36 0 1 1 74 26.8"/><path class="hw-tip" d="M64 12 L80 27 L62 38"/></svg>
+          <p><b>и снова</b>следующая тема</p>
+          <p class="hw-seven"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><span>7 кругов — 7&nbsp;тем</span></p>
+        </div>
+        <p class="hw-support" data-step="1"><i aria-hidden="true"></i><span><b>Всё время рядом:</b> помогаем, встречаемся, работаем с&nbsp;вами. Вопросы — сначала агенту, потом в&nbsp;рабочий чат компании. Отвечают Виктор и&nbsp;Эрик, записи остаются.</span></p>
+      </div>
+      <div class="hw-main" data-step="2">
+        <p class="hw-big">Ответственность — <em>на&nbsp;вас</em></p>
+        <p class="hw-sub">Мы не делаем за вас и никого не тащим: помогаем меняться и задаём рамки</p>
+        <svg class="hw-road" viewBox="0 0 1728 130" role="img" aria-label="Команда сама идёт по дороге между рамками, точка svaib идёт рядом">
+          <line class="hw-rail" x1="0" y1="16" x2="1728" y2="16"/>
+          <line class="hw-rail" x1="0" y1="114" x2="1728" y2="114"/>
+          <path class="hw-chev" d="M1440 52 L1466 65 L1440 78 M1510 52 L1536 65 L1510 78 M1580 52 L1606 65 L1580 78"/>
+          <text class="hw-note" x="1728" y="-6" text-anchor="end">рамки задаём мы</text>
+          <g class="hw-walk">
+            <circle class="hw-p1" cx="50" cy="65" r="27"/>
+            <circle class="hw-p2" cx="114" cy="65" r="27"/>
+            <circle class="hw-p3" cx="178" cy="65" r="27"/>
+            <circle class="hw-dot ai-breathe" cx="204" cy="28" r="13"/>
+            <text class="hw-note" x="114" y="146" text-anchor="middle">идёте вы</text>
+          </g>
+        </svg>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 06 · Блок 2: разделитель ===== -->
+<section class="slide divider solo" id="s06-b2" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M300 160 L356 256 L244 256 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1700" cy="820" r="150" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">02</p>
+        <h2>Контекст</h2>
+      </div>
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 424 40" role="img" aria-label="Блок 2 из 7"><line x1="20" y1="20" x2="404" y2="20"/><circle class="done" cx="20" cy="20" r="9"/><circle class="now" cx="84" cy="20" r="14"/><circle class="next" cx="148" cy="20" r="9"/><circle class="next" cx="212" cy="20" r="9"/><circle class="next" cx="276" cy="20" r="9"/><circle class="next" cx="340" cy="20" r="9"/><circle class="next" cx="404" cy="20" r="9"/></svg>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== Сквозная схема · карта: вся серая — «к этому придём»; дальше части зажигаются по ходу семинара (data-base — сколько уже горит) ===== -->
+<section class="slide s-map" id="s-map-all" data-base="0" data-steps="0" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1800 150 L1850 236 L1750 236 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd" aria-hidden="true"></span>Контекст</p></header>
+    <main class="mid">
+      <h2>Как устроена работа с <em>AI-партнёром</em></h2>
+      <div class="mp-map">
+        <!-- 8 · Telegram -->
+        <div class="mp n8 bx mp-phone">
+          <svg class="mp-ico" viewBox="0 0 34 56" aria-hidden="true"><rect x="3" y="3" width="28" height="50" rx="7"/><path d="M13 44 H21"/></svg>
+          <p><b>Telegram</b><span>бот svaib с телефона</span></p>
+        </div>
+        <!-- 5 · svaib: розовая точка — партнёр; плагин включает его в харнесс и держит порядок в пространстве -->
+        <div class="mp n5 bx mp-svaib">
+          <span class="mp-dot" aria-hidden="true"></span>
+          <p><b>svaib</b><span>серверный партнёр</span></p>
+        </div>
+        <p class="mp n5 mp-wl mp-wl-plug">скиллы и связь с сервером</p>
+
+        <!-- 1 · Вы -->
+        <div class="mp n1 mp-person">
+          <svg class="mp-ico" viewBox="0 0 120 120" aria-hidden="true"><circle class="mp-halo" cx="60" cy="60" r="58"/><circle cx="60" cy="40" r="19"/><path d="M24 100 C24 72 96 72 96 100"/></svg>
+          <b>Вы</b>
+        </div>
+        <p class="mp n1 mp-wl mp-wl-task">задача</p>
+
+        <!-- 6 · Приложение — широкая рамка; внутри харнесс и модель. Крупно — роль, мелко — сменный выбор -->
+        <div class="mp n6 bx mp-app"><p class="mp-name"><b>Приложение</b><span>GetBB</span></p></div>
+        <div class="mp n6 bx mp-har">
+          <p class="mp-name"><b>Харнесс</b></p>
+          <p class="mp-sub mp-eg">Codex, Claude Code</p>
+          <p class="mp-sub">агент в приложении:</p>
+          <ul class="mp-does"><li>собирает окно</li><li>читает и пишет файлы</li><li>выполняет поручения</li></ul>
+        </div>
+        <p class="mp n5 mp-plug">плагин svaib</p>
+
+        <!-- 2 · Модель — тёмная плитка внутри приложения; 7 · сменная: имена моделей -->
+        <div class="mp n2 bx mp-model">
+          <p class="mp-mt">Модель LLM</p>
+          <p class="mp n7 mp-names">Kimi · DeepSeek · GLM · GPT</p>
+        </div>
+        <p class="mp n6 mp-wl mp-wl-in">собирает окно</p>
+        <p class="mp n6 mp-wl mp-wl-back">ответ</p>
+
+        <!-- 3 · Окно контекста — внутри модели; слой svaib розовеет, когда зажжён svaib -->
+        <div class="mp n3 bx mp-win">
+          <p class="mp-wt">Окно контекста</p>
+          <ol>
+            <li>инструкция разработчика</li>
+            <li>инструкции и память приложения</li>
+            <li class="mp-sv"><b>svaib</b></li>
+            <li>инструкция пространства и файлы</li>
+            <li>чат</li>
+            <li>вопрос</li>
+          </ol>
+        </div>
+
+        <!-- 4 · Пространство — отдельно от приложения: ваши файлы и подключённые программы -->
+        <div class="mp n4 bx mp-space">
+          <p class="mp-name"><b>Пространство</b><span>— всё вместе: ваши файлы и подключённые программы</span></p>
+          <ul>
+            <li class="mp-files">файлы: на диске, в Git, Google Диске</li>
+            <li>таблицы Google</li>
+            <li>1С</li>
+            <li>iiko</li>
+            <li>Bitrix</li>
+          </ul>
+          <!-- 5 · порядок по методологии svaib -->
+          <div class="mp n5 mp-order">
+            <svg viewBox="0 0 48 84" aria-hidden="true"><path class="mp-tr" d="M8 16 V74 M8 34 H22 M8 54 H22 M8 74 H22"/><rect x="0" y="0" width="26" height="16" rx="4"/><rect x="22" y="26" width="26" height="16" rx="4"/><rect x="22" y="46" width="26" height="16" rx="4"/><rect x="22" y="66" width="26" height="16" rx="4"/></svg>
+            <p>структура svaib,<br>а не россыпь</p>
+          </div>
+        </div>
+
+        <!-- Связи: серая основа всегда, бирюзовая линия дорастает, когда часть зажглась -->
+        <svg class="mp-wires" viewBox="0 0 1728 760" aria-hidden="true">
+          <g class="mp n1"><path class="w0" d="M140 260 H214"/><path class="w1" pathLength="1" d="M140 260 H214"/><path class="tp" d="M202 248 L216 260 L202 272"/></g>
+          <g class="mp n6"><path class="w0" d="M700 400 H1176"/><path class="w1" pathLength="1" d="M700 400 H1176"/><path class="tp" d="M1164 388 L1178 400 L1164 412"/></g>
+          <g class="mp n6 mp-back"><path class="w0" d="M1180 490 H704"/><path class="w1" pathLength="1" d="M1180 490 H704"/><path class="tp" d="M716 478 L702 490 L716 502"/></g>
+          <g class="mp n4"><path class="w0" d="M1430 640 V548"/><path class="w1" pathLength="1" d="M1430 640 V548"/><path class="tp" d="M1418 560 L1430 546 L1442 560"/></g>
+          <g class="mp n6"><path class="w0" d="M470 566 V636"/><path class="w1" pathLength="1" d="M470 566 V636"/><path class="tp" d="M458 624 L470 638 L482 624"/></g>
+          <g class="mp n5"><path class="w0" d="M590 96 V190"/><path class="w1" pathLength="1" d="M590 96 V190"/></g>
+          <g class="mp n8"><path class="w0" d="M380 48 H470"/><path class="w1" pathLength="1" d="M380 48 H470"/></g>
+        </svg>
+        <p class="mp n4 mp-wl mp-wl-read">читает</p>
+        <p class="mp n6 mp-wl mp-wl-write">пишет</p>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 07 · Модель продолжает текст — вы даёте начало, модель дописывает; про вас она угадывает ===== -->
+<section class="slide" id="s07-model" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1820 900 L1870 986 L1770 986 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1100" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd" aria-hidden="true"></span>Контекст</p></header>
+    <main class="mid">
+      <div class="md-text">
+        <h2>Модель продолжает то, что ей&nbsp;подали</h2>
+        <p class="md-lead">Обучена на текстах из интернета: знает мир, но не знает вас.</p>
+        <ul class="md-notes">
+          <li>Хранит связи, а не тексты: «не запоминает Пушкина, а запоминает связи»</li>
+          <li>Знает мир до даты среза — новое ей нужно дать</li>
+        </ul>
+      </div>
+      <div class="md-demo">
+        <div class="md-row md-r1">
+          <p class="md-lbl">Вы пишете начало <span>модель продолжает</span></p>
+          <p class="md-line"><span class="md-in">Мама мыла</span> <span class="md-out"><span>раму</span></span><i class="md-caret"></i></p>
+          <p class="md-tag">знает мир</p>
+        </div>
+        <div class="md-row md-r2" data-step="1">
+          <p class="md-line"><span class="md-in">Выручка нашей компании в&nbsp;октябре</span> <span class="md-out"><span>выросла на&nbsp;12%</span></span><i class="md-caret"></i></p>
+          <p class="md-tag md-guess">угадывает: про вас она не знает</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 08 · Контекст меняет ответ — один запрос, две картинки: без файлов и с файлами пространства svaib ===== -->
+<section class="slide" id="s08-matters" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="-40" cy="980" r="140" fill="currentColor" opacity="0.07"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd" aria-hidden="true"></span>Контекст</p></header>
+    <main class="mid">
+      <div class="cx-head">
+        <h2>Контекст меняет ответ</h2>
+        <p class="cx-q">Один и тот же запрос: <b>«Нарисуй, что Виктор делает на этой неделе»</b></p>
+      </div>
+      <div class="cx-pair">
+        <figure class="cx-card" data-step="1">
+          <figcaption class="cx-cap">Без файлов</figcaption>
+          <img src="img/week-without-files.webp" alt="Без файлов: вольная фантазия — человек читает, гуляет, пьёт чай под пледом">
+        </figure>
+        <figure class="cx-card cx-files" data-step="2">
+          <figcaption class="cx-cap"><i aria-hidden="true"></i>Читает файлы пространства svaib</figcaption>
+          <img src="img/week-with-files.webp" alt="С файлами: неделя Виктора — первый семинар 5 ноября, первый шаг каждого участника, помочь заполнить пространство">
+        </figure>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 09 · Контекст меняет ответ — тот же опыт с текстом: общий совет и конкретный план ===== -->
+<section class="slide" id="s09-texts" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 900 L1880 986 L1780 986 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1980" cy="-40" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd" aria-hidden="true"></span>Контекст</p></header>
+    <main class="mid">
+      <div class="ct-head">
+        <h2>С текстом — так&nbsp;же</h2>
+        <p class="ct-q">Вопрос: <b>«Что мне сделать в первую очередь на этой неделе?»</b></p>
+      </div>
+      <div class="ct-pair">
+        <div class="ct-card" data-step="1">
+          <p class="ct-cap">Без файлов</p>
+          <p class="ct-ans">«Выбери один результат, без которого неделя будет потрачена зря, и выдели на него первый рабочий блок. Спроси про каждый пункт: что случится, если я отложу это на неделю?»</p>
+          <p class="ct-verdict">Общий совет — подходит любому</p>
+        </div>
+        <div class="ct-card ct-files" data-step="2">
+          <p class="ct-cap"><i aria-hidden="true"></i>Читает файлы пространства svaib</p>
+          <p class="ct-ans">«Виктор, первым делом — вместе с Эриком проверить первый шаг участника перед завтрашним семинаром. Главное недели — чтобы первая группа начала работать, а не только посмотрела презентацию.»</p>
+          <ul class="ct-list"><li>Согласовать первое задание</li><li>Посмотреть прогон Эрика</li><li>Довести рассказ и слайды</li></ul>
+          <p class="ct-verdict">Конкретно — про эту неделю</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 10 · Окно не резиновое — модель заново читает всё окно; борщ из начала окрашивает весь чат; чат растёт, начало теряется; дилемма ===== -->
+<section class="slide" id="s10-window" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M260 900 L310 986 L210 986 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1960" cy="160" r="170" fill="currentColor" opacity="0.07"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd" aria-hidden="true"></span>Контекст</p></header>
+    <main class="mid">
+      <div class="wn-text">
+        <h2>Но окно не&nbsp;резиновое</h2>
+        <p class="wn-lead">Хочется рассказать всё и работать в одном чате. Но у модели есть предел — окно.</p>
+        <ul class="wn-pts">
+          <li data-step="1"><b>Перед каждым ответом модель заново читает всё окно</b> — весь чат с самого начала</li>
+          <li data-step="2"><b>Сказанное остаётся до конца.</b> Заговорили про борщ — он примешивается ко всем следующим ответам, и «забудь» не помогает</li>
+          <li data-step="3"><b>Чем длиннее окно, тем хуже внимание</b> — начало теряется, лишнее мешает</li>
+        </ul>
+        <p class="wn-verdict" data-step="4"><span class="wn-dl">Дилемма:</span> контекст <span class="up">усиливает</span>, окно <span class="down">ослабляет</span></p>
+      </div>
+      <div class="wn-vis">
+        <p class="wn-lbl">контекстное окно модели</p>
+        <div class="wn-win">
+          <ol class="wn-chat">
+            <li class="wn-b wn-me" style="--w:62%"></li>
+            <li class="wn-b wn-borsch" style="--w:80%"><span>борщ</span></li>
+            <li class="wn-b wn-stain wn-me" style="--w:48%"><i></i></li>
+            <li class="wn-b wn-stain" style="--w:74%"><i></i></li>
+            <li class="wn-b wn-stain wn-me" style="--w:56%"><i></i></li>
+            <li class="wn-b wn-stain" style="--w:84%"><i></i></li>
+            <li class="wn-b wn-more wn-stain wn-me" data-step="3" style="--w:70%"><i></i></li>
+            <li class="wn-b wn-more wn-stain" data-step="3" style="--w:52%"><i></i></li>
+            <li class="wn-b wn-more wn-stain wn-me" data-step="3" style="--w:78%"><i></i></li>
+            <li class="wn-b wn-more wn-stain" data-step="3" style="--w:60%"><i></i></li>
+          </ol>
+          <span class="wn-beam" aria-hidden="true"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 11 · Как решить дилемму — чат расходник: важное переносим в файл, лист чата выбрасываем; мостик к пространству ===== -->
+<section class="slide" id="s11-chat" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1100" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd" aria-hidden="true"></span>Контекст</p></header>
+    <main class="mid">
+      <div class="ch-text">
+        <p class="ch-q">Как решить <em>дилемму?</em></p>
+        <h2 class="ch-ans" data-step="1">Чат — расходник. Контекст — в&nbsp;файлах</h2>
+        <ul class="ch-pts">
+          <li data-step="2"><b>Один чат — одна задача.</b> Новая тема — новый чат: про борщ — в&nbsp;отдельный чат</li>
+          <li data-step="3"><b>Важное — в файл.</b> Как лист флипчарта: главное переписал, лист выбросил</li>
+        </ul>
+      </div>
+      <div class="ch-vis" data-step="3">
+        <div class="ch-sheet" aria-hidden="true">
+          <span style="--w:72%"></span><span style="--w:54%"></span><span class="ch-key" style="--w:66%"></span><span style="--w:80%"></span><span style="--w:46%"></span><span style="--w:70%"></span><span style="--w:58%"></span>
+        </div>
+        <span class="ch-fly" aria-hidden="true"></span>
+        <div class="ch-file"><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M10 30 Q10 16 24 16 H78 L96 36 H176 Q190 36 190 50 V136 Q190 150 176 150 H24 Q10 150 10 136 Z"/></svg><p>файл</p></div>
+      </div>
+      <p class="ch-bridge" data-step="4">А где живут эти файлы? <b>В пространстве</b></p>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Сквозная схема · итог блока 2: что уже раскрыли — «вы» → модель → окно контекста со слоями ===== -->
+<section class="slide s-map" id="s-map-b2" data-base="0" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1800 150 L1850 236 L1750 236 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd" aria-hidden="true"></span>Контекст</p></header>
+    <main class="mid">
+      <h2>Как устроена работа с <em>AI-партнёром</em></h2>
+      <div class="mp-map">
+        <!-- 8 · Telegram -->
+        <div class="mp n8 bx mp-phone">
+          <svg class="mp-ico" viewBox="0 0 34 56" aria-hidden="true"><rect x="3" y="3" width="28" height="50" rx="7"/><path d="M13 44 H21"/></svg>
+          <p><b>Telegram</b><span>бот svaib с телефона</span></p>
+        </div>
+        <!-- 5 · svaib: розовая точка — партнёр; плагин включает его в харнесс и держит порядок в пространстве -->
+        <div class="mp n5 bx mp-svaib">
+          <span class="mp-dot" aria-hidden="true"></span>
+          <p><b>svaib</b><span>серверный партнёр</span></p>
+        </div>
+        <p class="mp n5 mp-wl mp-wl-plug">скиллы и связь с сервером</p>
+
+        <!-- 1 · Вы -->
+        <div class="mp n1 mp-person">
+          <svg class="mp-ico" viewBox="0 0 120 120" aria-hidden="true"><circle class="mp-halo" cx="60" cy="60" r="58"/><circle cx="60" cy="40" r="19"/><path d="M24 100 C24 72 96 72 96 100"/></svg>
+          <b>Вы</b>
+        </div>
+        <p class="mp n1 mp-wl mp-wl-task">задача</p>
+
+        <!-- 6 · Приложение — широкая рамка; внутри харнесс и модель. Крупно — роль, мелко — сменный выбор -->
+        <div class="mp n6 bx mp-app"><p class="mp-name"><b>Приложение</b><span>GetBB</span></p></div>
+        <div class="mp n6 bx mp-har">
+          <p class="mp-name"><b>Харнесс</b></p>
+          <p class="mp-sub mp-eg">Codex, Claude Code</p>
+          <p class="mp-sub">агент в приложении:</p>
+          <ul class="mp-does"><li>собирает окно</li><li>читает и пишет файлы</li><li>выполняет поручения</li></ul>
+        </div>
+        <p class="mp n5 mp-plug">плагин svaib</p>
+
+        <!-- 2 · Модель — тёмная плитка внутри приложения; 7 · сменная: имена моделей -->
+        <div class="mp n2 bx mp-model">
+          <p class="mp-mt">Модель LLM</p>
+          <p class="mp n7 mp-names">Kimi · DeepSeek · GLM · GPT</p>
+        </div>
+        <p class="mp n6 mp-wl mp-wl-in">собирает окно</p>
+        <p class="mp n6 mp-wl mp-wl-back">ответ</p>
+
+        <!-- 3 · Окно контекста — внутри модели; слой svaib розовеет, когда зажжён svaib -->
+        <div class="mp n3 bx mp-win">
+          <p class="mp-wt">Окно контекста</p>
+          <ol>
+            <li>инструкция разработчика</li>
+            <li>инструкции и память приложения</li>
+            <li class="mp-sv"><b>svaib</b></li>
+            <li>инструкция пространства и файлы</li>
+            <li>чат</li>
+            <li>вопрос</li>
+          </ol>
+        </div>
+
+        <!-- 4 · Пространство — отдельно от приложения: ваши файлы и подключённые программы -->
+        <div class="mp n4 bx mp-space">
+          <p class="mp-name"><b>Пространство</b><span>— всё вместе: ваши файлы и подключённые программы</span></p>
+          <ul>
+            <li class="mp-files">файлы: на диске, в Git, Google Диске</li>
+            <li>таблицы Google</li>
+            <li>1С</li>
+            <li>iiko</li>
+            <li>Bitrix</li>
+          </ul>
+          <!-- 5 · порядок по методологии svaib -->
+          <div class="mp n5 mp-order">
+            <svg viewBox="0 0 48 84" aria-hidden="true"><path class="mp-tr" d="M8 16 V74 M8 34 H22 M8 54 H22 M8 74 H22"/><rect x="0" y="0" width="26" height="16" rx="4"/><rect x="22" y="26" width="26" height="16" rx="4"/><rect x="22" y="46" width="26" height="16" rx="4"/><rect x="22" y="66" width="26" height="16" rx="4"/></svg>
+            <p>структура svaib,<br>а не россыпь</p>
+          </div>
+        </div>
+
+        <!-- Связи: серая основа всегда, бирюзовая линия дорастает, когда часть зажглась -->
+        <svg class="mp-wires" viewBox="0 0 1728 760" aria-hidden="true">
+          <g class="mp n1"><path class="w0" d="M140 260 H214"/><path class="w1" pathLength="1" d="M140 260 H214"/><path class="tp" d="M202 248 L216 260 L202 272"/></g>
+          <g class="mp n6"><path class="w0" d="M700 400 H1176"/><path class="w1" pathLength="1" d="M700 400 H1176"/><path class="tp" d="M1164 388 L1178 400 L1164 412"/></g>
+          <g class="mp n6 mp-back"><path class="w0" d="M1180 490 H704"/><path class="w1" pathLength="1" d="M1180 490 H704"/><path class="tp" d="M716 478 L702 490 L716 502"/></g>
+          <g class="mp n4"><path class="w0" d="M1430 640 V548"/><path class="w1" pathLength="1" d="M1430 640 V548"/><path class="tp" d="M1418 560 L1430 546 L1442 560"/></g>
+          <g class="mp n6"><path class="w0" d="M470 566 V636"/><path class="w1" pathLength="1" d="M470 566 V636"/><path class="tp" d="M458 624 L470 638 L482 624"/></g>
+          <g class="mp n5"><path class="w0" d="M590 96 V190"/><path class="w1" pathLength="1" d="M590 96 V190"/></g>
+          <g class="mp n8"><path class="w0" d="M380 48 H470"/><path class="w1" pathLength="1" d="M380 48 H470"/></g>
+        </svg>
+        <p class="mp n4 mp-wl mp-wl-read">читает</p>
+        <p class="mp n6 mp-wl mp-wl-write">пишет</p>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 11 · Блок 3: разделитель ===== -->
+<section class="slide divider solo" id="s11-b3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M300 160 L356 256 L244 256 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1700" cy="820" r="150" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">03</p>
+        <h2>Пространство</h2>
+      </div>
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 424 40" role="img" aria-label="Блок 3 из 7"><line x1="20" y1="20" x2="404" y2="20"/><circle class="done" cx="20" cy="20" r="9"/><circle class="done" cx="84" cy="20" r="9"/><circle class="now" cx="148" cy="20" r="14"/><circle class="next" cx="212" cy="20" r="9"/><circle class="next" cx="276" cy="20" r="9"/><circle class="next" cx="340" cy="20" r="9"/><circle class="next" cx="404" cy="20" r="9"/></svg>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== 12 · Всё важное — в пространстве: из чатов важное уходит в файлы, файлы встают по местам; в чате — только задача ===== -->
+<section class="slide" id="s12-files" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 900 L1880 986 L1780 986 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1100" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd" aria-hidden="true"></span>Пространство</p></header>
+    <main class="mid">
+      <h2>Всё важное — в&nbsp;пространстве, остальное — в&nbsp;чатах</h2>
+      <div class="sp-flow">
+        <div class="sp-col sp-chats">
+          <p class="sp-lbl">Чаты</p>
+          <ul class="sp-bubbles"><li></li><li class="k"></li><li></li><li class="k"></li><li></li></ul>
+        </div>
+        <span class="sp-arrow" data-step="1" aria-hidden="true"></span>
+        <div class="sp-col sp-space" data-step="1">
+          <p class="sp-lbl">Файлы → по местам</p>
+          <ul class="sp-files"><li class="sp-f sp-f1"><span>цели</span></li><li class="sp-f sp-f2"><span>встречи</span></li><li class="sp-f sp-f3"><span>решения</span></li><li class="sp-f sp-f4"><span>профиль</span></li><li class="sp-f sp-f5"><span>метрики</span></li><li class="sp-f sp-f6"><span>задачи</span></li></ul>
+          <p class="sp-cap">единое пространство — для вас и для агента</p>
+        </div>
+      </div>
+      <p class="sp-verdict" data-step="3">В чате — только задача. Всё важное агент берёт из&nbsp;пространства сам</p>
+    </main>
+  </div>
+</section>
+<!-- ===== 13 · Что такое пространство — раньше автоматизация шла вокруг цифр; теперь сводим воедино буквы и цифры; где лежит и чьё ===== -->
+<section class="slide" id="s14-space" data-steps="2" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1980" cy="-40" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd" aria-hidden="true"></span>Пространство</p></header>
+    <main class="mid">
+      <div class="ps-head">
+        <h2>Что такое пространство</h2>
+        <p class="ps-was">Раньше автоматизация шла вокруг <b>цифр</b>. Смыслы жили в головах, чатах и презентациях.</p>
+        <p class="ps-now" data-step="1">Теперь сводим воедино: <em>и буквы, и цифры</em></p>
+      </div>
+      <div class="ps-box">
+        <span class="ps-dot ai-breathe" aria-hidden="true"></span>
+        <div class="ps-zone ps-nums"><p class="ps-lbl">Цифры</p><ul class="ps-chips"><li>таблицы Google</li><li>1С</li><li>iiko</li><li>Bitrix</li></ul><p class="ps-more">таблицы и учётные системы</p></div>
+        <div class="ps-zone ps-words"><p class="ps-lbl">Буквы — смыслы</p><p class="ps-empty">в головах, чатах, презентациях</p><ul class="ps-docs"><li><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 4 H26 L36 14 V44 H4 Z"/><path d="M26 4 V14 H36"/></svg><span>цели</span></li><li><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 4 H26 L36 14 V44 H4 Z"/><path d="M26 4 V14 H36"/></svg><span>встречи</span></li><li><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 4 H26 L36 14 V44 H4 Z"/><path d="M26 4 V14 H36"/></svg><span>решения</span></li><li><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 4 H26 L36 14 V44 H4 Z"/><path d="M26 4 V14 H36"/></svg><span>профили</span></li><li><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 4 H26 L36 14 V44 H4 Z"/><path d="M26 4 V14 H36"/></svg><span>задачи</span></li></ul><p class="ps-more">файлы Markdown</p></div>
+      </div>
+      <div class="ps-foot" data-step="2">
+        <p><b>Где лежит:</b> Git · Google Диск · свои серверы</p>
+        <p class="ps-own">Файлы ваши, а не вендора: сменили модель или приложение — всё осталось</p>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== 14 · Агент сам достаёт нужное — три примера из скиллов: просишь → агент сам берёт из пространства → получаешь ===== -->
+<section class="slide" id="s13-pull" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="-40" cy="980" r="140" fill="currentColor" opacity="0.07"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd" aria-hidden="true"></span>Пространство</p></header>
+    <main class="mid">
+      <div class="pl-head">
+        <h2>Агент сам достаёт нужное</h2>
+        <div class="pl-legend"><span>Просишь в чате</span><span>Агент сам берёт из пространства</span><span>Получаешь</span></div>
+      </div>
+      <ol class="pl-rows">
+        <li class="pl-row" data-step="1">
+          <p class="pl-ask">«Подготовь повестку к встрече с финансистом»</p>
+          <ul class="pl-chips"><li style="--d:0.00s">цель компании</li><li style="--d:0.25s">задачи обоих</li><li style="--d:0.50s">две прошлые встречи</li><li style="--d:0.75s">план-факт из таблиц</li></ul>
+          <p class="pl-res">повестка: где мы относительно цели, что решить</p>
+        </li>
+        <li class="pl-row" data-step="2">
+          <p class="pl-ask">«Как идём по марже в этом году?»</p>
+          <ul class="pl-chips"><li style="--d:0.00s">описание метрики</li><li style="--d:0.25s">факт и план из Google Таблиц</li><li style="--d:0.50s">прошлый год</li></ul>
+          <p class="pl-res">число рядом с планом и прошлым годом</p>
+        </li>
+        <li class="pl-row" data-step="3">
+          <p class="pl-ask">«Проект живой или пора закрыть?»</p>
+          <ul class="pl-chips"><li style="--d:0.00s">обзор проекта</li><li style="--d:0.25s">решения</li><li style="--d:0.50s">прогресс</li><li style="--d:0.75s">встречи</li></ul>
+          <p class="pl-res">ревью: движется ли к цели и что решить</p>
+        </li>
+      </ol>
+    </main>
+  </div>
+</section>
+<!-- ===== 15 · Зачем единое пространство — четыре довода: одни цифры, видны связи, знание не уходит, вывод проверяем ===== -->
+<section class="slide" id="s15-why" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1100" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd" aria-hidden="true"></span>Пространство</p></header>
+    <main class="mid">
+      <h2>Зачем <em>единое</em> пространство</h2>
+      <ul class="pw-grid">
+        <li data-step="1"><div class="pw-art" aria-hidden="true"><svg viewBox="0 0 200 120"><circle class="a" cx="40" cy="40" r="22"/><circle class="a" cx="160" cy="40" r="22"/><rect class="m" x="62" y="80" width="76" height="30" rx="10"/><path class="l" d="M52 60 L82 80 M148 60 L118 80"/></svg></div><div><h3>У всех одни цифры</h3><p>Не у каждого AI своя «выручка»: продажи и финансы спорят о решении, а не о цифре</p></div></li>
+        <li data-step="2"><div class="pw-art" aria-hidden="true"><svg viewBox="0 0 200 120"><rect class="a" x="12" y="14" width="80" height="18" rx="9"/><rect class="a" x="12" y="51" width="80" height="18" rx="9"/><rect class="a" x="12" y="88" width="80" height="18" rx="9"/><path class="l" d="M92 23 L150 60 M92 60 L150 60 M92 97 L150 60"/><circle class="p" cx="164" cy="60" r="18"/></svg></div><div><h3>Видны связи</h3><p>Которых не видит никто: три ключевых проекта держатся на одном перегруженном человеке</p></div></li>
+        <li data-step="3"><div class="pw-art" aria-hidden="true"><svg viewBox="0 0 200 120"><circle class="g" cx="44" cy="38" r="20"/><path class="g" d="M14 100 Q44 62 74 100 Z"/><path class="f" d="M108 40 Q108 32 116 32 H140 L150 42 H182 Q190 42 190 50 V100 Q190 108 182 108 H116 Q108 108 108 100 Z"/></svg></div><div><h3>Знание не уходит</h3><p>Ушёл коммерческий директор — история переговоров осталась в папке, а не в его Telegram</p></div></li>
+        <li data-step="4"><div class="pw-art" aria-hidden="true"><svg viewBox="0 0 200 120"><rect class="m" x="10" y="20" width="120" height="34" rx="12"/><path class="l" d="M70 54 L110 82"/><rect class="a" x="96" y="78" width="94" height="34" rx="8"/><path class="w" d="M110 95 H176"/></svg></div><div><h3>Вывод можно проверить</h3><p>«Маржа просела» приходит со ссылкой на таблицу за октябрь, а не «AI так сказал»</p></div></li>
+      </ul>
+    </main>
+  </div>
+</section>
+<!-- ===== 16 · Файл Markdown — обычный текст с простой разметкой: человек и агент видят его одинаково ===== -->
+<section class="slide" id="s16-markdown" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M260 900 L310 986 L210 986 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1960" cy="160" r="170" fill="currentColor" opacity="0.07"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd" aria-hidden="true"></span>Пространство</p></header>
+    <main class="mid">
+      <div class="mk-text">
+        <h2>Для букв — Markdown</h2>
+        <p class="mk-lead">Обычный текст: <b>#</b> — заголовок, <b>##</b> — подзаголовок. На таком тексте модель училась — поэтому понимает его. Человек и агент видят его одинаково.</p>
+        <div class="mk-size" data-step="2">
+          <p>Те же слова:</p>
+          <p class="mk-bar mk-md"><span></span><b>110 байт</b> в .md</p>
+          <p class="mk-bar mk-doc"><span></span><b>7 КБ</b> в Word</p>
+        </div>
+        <p class="mk-love" data-step="3">HTML понимаем, Word терпим, <em>Markdown любим</em></p>
+        <p class="mk-tools" data-step="3">Смотреть и править — Obsidian или Google Docs</p>
+      </div>
+      <div class="mk-pair">
+        <div class="mk-card mk-raw"><p class="mk-cap">как видит агент</p><p class="mk-src"># Цель на квартал<br><br>## Что хотим<br>Запустить второй канал продаж<br><br>## Кто отвечает<br>Коммерческий директор</p></div>
+        <div class="mk-card mk-nice" data-step="1"><p class="mk-cap">как видите вы</p><p class="mk-h1">Цель на квартал</p><p class="mk-h2">Что хотим</p><p>Запустить второй канал продаж</p><p class="mk-h2">Кто отвечает</p><p>Коммерческий директор</p></div>
+      </div>
+    </main>
+  </div>
+</section>
+<!-- ===== Сквозная схема · итог блока 3: горят вы, модель, окно; по нажатию зажигается пространство ===== -->
+<section class="slide s-map" id="s-map-b3" data-base="3" data-steps="1" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1800 150 L1850 236 L1750 236 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd" aria-hidden="true"></span>Пространство</p></header>
+    <main class="mid">
+      <h2>Как устроена работа с <em>AI-партнёром</em></h2>
+      <div class="mp-map">
+        <!-- 8 · Telegram -->
+        <div class="mp n8 bx mp-phone">
+          <svg class="mp-ico" viewBox="0 0 34 56" aria-hidden="true"><rect x="3" y="3" width="28" height="50" rx="7"/><path d="M13 44 H21"/></svg>
+          <p><b>Telegram</b><span>бот svaib с телефона</span></p>
+        </div>
+        <!-- 5 · svaib: розовая точка — партнёр; плагин включает его в харнесс и держит порядок в пространстве -->
+        <div class="mp n5 bx mp-svaib">
+          <span class="mp-dot" aria-hidden="true"></span>
+          <p><b>svaib</b><span>серверный партнёр</span></p>
+        </div>
+        <p class="mp n5 mp-wl mp-wl-plug">скиллы и связь с сервером</p>
+
+        <!-- 1 · Вы -->
+        <div class="mp n1 mp-person">
+          <svg class="mp-ico" viewBox="0 0 120 120" aria-hidden="true"><circle class="mp-halo" cx="60" cy="60" r="58"/><circle cx="60" cy="40" r="19"/><path d="M24 100 C24 72 96 72 96 100"/></svg>
+          <b>Вы</b>
+        </div>
+        <p class="mp n1 mp-wl mp-wl-task">задача</p>
+
+        <!-- 6 · Приложение — широкая рамка; внутри харнесс и модель. Крупно — роль, мелко — сменный выбор -->
+        <div class="mp n6 bx mp-app"><p class="mp-name"><b>Приложение</b><span>GetBB</span></p></div>
+        <div class="mp n6 bx mp-har">
+          <p class="mp-name"><b>Харнесс</b></p>
+          <p class="mp-sub mp-eg">Codex, Claude Code</p>
+          <p class="mp-sub">агент в приложении:</p>
+          <ul class="mp-does"><li>собирает окно</li><li>читает и пишет файлы</li><li>выполняет поручения</li></ul>
+        </div>
+        <p class="mp n5 mp-plug">плагин svaib</p>
+
+        <!-- 2 · Модель — тёмная плитка внутри приложения; 7 · сменная: имена моделей -->
+        <div class="mp n2 bx mp-model">
+          <p class="mp-mt">Модель LLM</p>
+          <p class="mp n7 mp-names">Kimi · DeepSeek · GLM · GPT</p>
+        </div>
+        <p class="mp n6 mp-wl mp-wl-in">собирает окно</p>
+        <p class="mp n6 mp-wl mp-wl-back">ответ</p>
+
+        <!-- 3 · Окно контекста — внутри модели; слой svaib розовеет, когда зажжён svaib -->
+        <div class="mp n3 bx mp-win">
+          <p class="mp-wt">Окно контекста</p>
+          <ol>
+            <li>инструкция разработчика</li>
+            <li>инструкции и память приложения</li>
+            <li class="mp-sv"><b>svaib</b></li>
+            <li>инструкция пространства и файлы</li>
+            <li>чат</li>
+            <li>вопрос</li>
+          </ol>
+        </div>
+
+        <!-- 4 · Пространство — отдельно от приложения: ваши файлы и подключённые программы -->
+        <div class="mp n4 bx mp-space">
+          <p class="mp-name"><b>Пространство</b><span>— всё вместе: ваши файлы и подключённые программы</span></p>
+          <ul>
+            <li class="mp-files">файлы: на диске, в Git, Google Диске</li>
+            <li>таблицы Google</li>
+            <li>1С</li>
+            <li>iiko</li>
+            <li>Bitrix</li>
+          </ul>
+          <!-- 5 · порядок по методологии svaib -->
+          <div class="mp n5 mp-order">
+            <svg viewBox="0 0 48 84" aria-hidden="true"><path class="mp-tr" d="M8 16 V74 M8 34 H22 M8 54 H22 M8 74 H22"/><rect x="0" y="0" width="26" height="16" rx="4"/><rect x="22" y="26" width="26" height="16" rx="4"/><rect x="22" y="46" width="26" height="16" rx="4"/><rect x="22" y="66" width="26" height="16" rx="4"/></svg>
+            <p>структура svaib,<br>а не россыпь</p>
+          </div>
+        </div>
+
+        <!-- Связи: серая основа всегда, бирюзовая линия дорастает, когда часть зажглась -->
+        <svg class="mp-wires" viewBox="0 0 1728 760" aria-hidden="true">
+          <g class="mp n1"><path class="w0" d="M140 260 H214"/><path class="w1" pathLength="1" d="M140 260 H214"/><path class="tp" d="M202 248 L216 260 L202 272"/></g>
+          <g class="mp n6"><path class="w0" d="M700 400 H1176"/><path class="w1" pathLength="1" d="M700 400 H1176"/><path class="tp" d="M1164 388 L1178 400 L1164 412"/></g>
+          <g class="mp n6 mp-back"><path class="w0" d="M1180 490 H704"/><path class="w1" pathLength="1" d="M1180 490 H704"/><path class="tp" d="M716 478 L702 490 L716 502"/></g>
+          <g class="mp n4"><path class="w0" d="M1430 640 V548"/><path class="w1" pathLength="1" d="M1430 640 V548"/><path class="tp" d="M1418 560 L1430 546 L1442 560"/></g>
+          <g class="mp n6"><path class="w0" d="M470 566 V636"/><path class="w1" pathLength="1" d="M470 566 V636"/><path class="tp" d="M458 624 L470 638 L482 624"/></g>
+          <g class="mp n5"><path class="w0" d="M590 96 V190"/><path class="w1" pathLength="1" d="M590 96 V190"/></g>
+          <g class="mp n8"><path class="w0" d="M380 48 H470"/><path class="w1" pathLength="1" d="M380 48 H470"/></g>
+        </svg>
+        <p class="mp n4 mp-wl mp-wl-read">читает</p>
+        <p class="mp n6 mp-wl mp-wl-write">пишет</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 15 · Блок 4: разделитель ===== -->
+<section class="slide divider solo" id="s15-b4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M300 160 L356 256 L244 256 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1700" cy="820" r="150" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">04</p>
+        <h2>Как устроено пространство svaib</h2>
+      </div>
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 424 40" role="img" aria-label="Блок 4 из 7"><line x1="20" y1="20" x2="404" y2="20"/><circle class="done" cx="20" cy="20" r="9"/><circle class="done" cx="84" cy="20" r="9"/><circle class="done" cx="148" cy="20" r="9"/><circle class="now" cx="212" cy="20" r="14"/><circle class="next" cx="276" cy="20" r="9"/><circle class="next" cx="340" cy="20" r="9"/><circle class="next" cx="404" cy="20" r="9"/></svg>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Куча файлов ничего не решает (#b4-pile): справа россыпь файлов, агент видит одни имена.
+     Шаг 2 — читает всё подряд: файлы по очереди розовеют, как борщ; шаг 3 — угадывает адрес: пунктиром файл, которого нет ===== -->
+<section class="slide" id="b4-pile" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 930 L1880 1016 L1780 1016 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-90" cy="1190" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <div class="kf-text">
+        <h2>Куча файлов<br><em>ничего не решает</em></h2>
+        <p class="kf-ask">«Подключил агента к папке — теперь он всё читает?»</p>
+        <p class="kf-no" data-step="1"><b>Нет.</b> Он видит только имена файлов — и на «иди сделай» не знает, что открыть</p>
+        <ol class="kf-ways">
+          <li data-step="2"><b>Читает всё подряд</b><span>окно забивается «борщом»</span></li>
+          <li data-step="3"><b>Угадывает адрес</b><span>не нашёл — отвечает «этого нет»</span></li>
+        </ol>
+        <p class="kf-note" data-step="3">А сырой транскрипт или черновик — ещё не память</p>
+      </div>
+      <div class="kf-pile" aria-hidden="true">
+        <span class="kf-f" style="--x:20px;--y:30px;--r:-6deg;--d:0s">итог_final_v3.docx</span>
+        <span class="kf-f" style="--x:350px;--y:6px;--r:4deg;--d:.1s">Новый документ (2).md</span>
+        <span class="kf-f" style="--x:640px;--y:56px;--r:-3deg;--d:.2s">встреча_12.10.txt</span>
+        <span class="kf-f" style="--x:70px;--y:150px;--r:5deg;--d:.3s">план_new.xlsx</span>
+        <span class="kf-f" style="--x:380px;--y:132px;--r:-8deg;--d:.4s">бюджет_ФИНАЛ_2.xlsx</span>
+        <span class="kf-f" style="--x:650px;--y:176px;--r:7deg;--d:.5s">скрин_0412.png</span>
+        <span class="kf-f" style="--x:10px;--y:268px;--r:-4deg;--d:.6s">заметки.md</span>
+        <span class="kf-f" style="--x:290px;--y:256px;--r:6deg;--d:.7s">транскрипт.txt</span>
+        <span class="kf-f" style="--x:570px;--y:286px;--r:-5deg;--d:.8s">КП_правки.docx</span>
+        <span class="kf-f" style="--x:100px;--y:384px;--r:3deg;--d:.9s">копия копии.docx</span>
+        <span class="kf-f" style="--x:420px;--y:372px;--r:-7deg;--d:1s">стратегия?.md</span>
+        <span class="kf-f" style="--x:680px;--y:404px;--r:8deg;--d:1.1s">todo.md</span>
+        <span class="kf-f" style="--x:24px;--y:502px;--r:-2deg;--d:1.2s">отчёт_сентябрь.pdf</span>
+        <span class="kf-f" style="--x:350px;--y:492px;--r:5deg;--d:1.3s">договор_проект.pdf</span>
+        <span class="kf-f" style="--x:640px;--y:522px;--r:-6deg;--d:1.4s">идеи.md</span>
+        <span class="kf-f" style="--x:120px;--y:612px;--r:4deg;--d:1.5s">черновик_старый.md</span>
+        <span class="kf-f" style="--x:470px;--y:604px;--r:-3deg;--d:1.6s">список.xlsx</span>
+        <span class="kf-f" style="--x:610px;--y:632px;--r:6deg;--d:1.7s">презентация_v7.pptx</span>
+        <span class="kf-ghost">цели_2027.md ?</span>
+        <div class="kf-agent"><span class="kf-dot ai-breathe"></span><p>что открыть?</p></div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Вечная дилемма (#b4-dims): как упорядочить файлы в одну структуру — три развилки «или — или» по нажатию;
+     последним нажатием — дилемма нерешаемая, нужно правило, которое знает агент ===== -->
+<section class="slide" id="b4-dims" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-80" cy="1180" r="230" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <div>
+        <h2>Как упорядочить файлы <em>в одну структуру?</em></h2>
+        <p class="bm-sub">Понятную и человеку, и агенту</p>
+      </div>
+      <ul class="bm-forks">
+        <li data-step="1">
+          <h3>Всё в одну папку — или по отделам?</h3>
+          <div class="bm-alt" aria-hidden="true">
+            <div class="bm-t"><p class="d">Всё/</p><p class="f in">цели.md</p><p class="f in">команда.md</p><p class="f in">планы.md</p></div>
+            <span class="bm-or">или</span>
+            <div class="bm-t"><p class="d">Маркетинг/</p><p class="d">Продажи/</p><p class="d">Финансы/</p></div>
+          </div>
+        </li>
+        <li data-step="2">
+          <h3>Цели — все вместе или у каждого отдела свои?</h3>
+          <div class="bm-alt" aria-hidden="true">
+            <div class="bm-t"><p class="d">Цели/</p><p class="f in">маркетинг.md</p><p class="f in">продажи.md</p></div>
+            <span class="bm-or">или</span>
+            <div class="bm-t"><p class="d">Маркетинг/</p><p class="f in">цели.md</p><p class="d">Продажи/</p><p class="f in">цели.md</p></div>
+          </div>
+        </li>
+        <li data-step="3">
+          <h3>Команда — в папку «Команда» или по отделам?</h3>
+          <div class="bm-alt" aria-hidden="true">
+            <div class="bm-t"><p class="d">Команда/</p><p class="f in">маркетолог.md</p><p class="f in">РОП.md</p></div>
+            <span class="bm-or">или</span>
+            <div class="bm-t"><p class="d">Маркетинг/</p><p class="d in">команда/</p><p class="d">Продажи/</p><p class="d in">команда/</p></div>
+          </div>
+        </li>
+      </ul>
+      <div class="bm-end" data-step="4">
+        <p class="bm-dl"><b>Вечная дилемма — нерешаемая.</b> Каждый соберёт по-своему и будет прав</p>
+        <p class="bm-rule">Главное — <b>единые</b> правила, которых придерживаются люди и которые знает агент</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Система менеджмента svaib (#b4-sms): четыре части через «×» — объекты, ракурсы, management kit, сущности; по нажатию по одной ===== -->
+<section class="slide" id="b4-sms" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 900 L1880 986 L1780 986 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="-40" cy="1080" r="200" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <div>
+        <h2>Мы собрали это <em>в одну систему</em></h2>
+        <p class="ms-sub">Система менеджмента svaib</p>
+      </div>
+      <ol class="ms-row">
+        <li class="ms-c" data-step="1">
+          <div class="ms-art"><svg class="ms-tree" viewBox="0 0 150 110" aria-hidden="true"><path class="t" d="M30 34 V96 M30 54 H70 M30 96 H70"/><rect x="6" y="6" width="70" height="28" rx="7"/><rect x="70" y="40" width="70" height="28" rx="7"/><rect x="70" y="82" width="70" height="28" rx="7"/></svg></div>
+          <h3>Объекты управления</h3>
+          <p>чем управляем: компания, направление, отдел, продукт, проект</p>
+        </li>
+        <li class="ms-x" data-step="2" aria-hidden="true">×</li>
+        <li class="ms-c" data-step="2">
+          <div class="ms-art ms-gl" aria-hidden="true">
+            <svg class="glyph g-st" viewBox="14 8 284 116"><use href="#gl-strategy"/></svg>
+            <svg class="glyph g-go" viewBox="14 28 152 100"><use href="#gl-goals"/></svg>
+            <svg class="glyph g-te" viewBox="14 28 152 100"><use href="#gl-team"/></svg>
+            <svg class="glyph g-fi" viewBox="14 28 152 100"><use href="#gl-finance"/></svg>
+            <svg class="glyph g-pr" viewBox="14 28 152 100"><use href="#gl-projects"/></svg>
+            <svg class="glyph g-pc" viewBox="14 28 152 100"><use href="#gl-process"/></svg>
+            <svg class="glyph g-rh" viewBox="14 28 152 100"><use href="#gl-rhythm"/></svg>
+          </div>
+          <h3>Семь ракурсов</h3>
+          <p>с каких сторон управляем: стратегия, цели, команда, финансы, проекты, процессы, ритм</p>
+        </li>
+        <li class="ms-x" data-step="3" aria-hidden="true">×</li>
+        <li class="ms-c" data-step="3">
+          <ul class="ms-art ms-kit" aria-hidden="true"><li>обзор</li><li>текущая работа</li><li>будущее</li><li>прогресс</li><li>решения</li></ul>
+          <h3>Management kit</h3>
+          <p>управление задачами и состоянием: что сейчас, что потом, как двигались, что решили</p>
+        </li>
+        <li class="ms-x" data-step="4" aria-hidden="true">×</li>
+        <li class="ms-c" data-step="4">
+          <ul class="ms-art ms-tags" aria-hidden="true"><li>цель</li><li>задача</li><li>решение</li><li>показатель</li><li>проект</li><li>человек</li></ul>
+          <h3>Управленческие сущности</h3>
+          <p>из чего состоит информация — у каждой записи свой тип</p>
+        </li>
+      </ol>
+      <p class="ms-foot" data-step="4">Система универсальна: верна и без svaib — от соло-фаундера до компании на 300+ человек</p>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Пространство — проекция системы на папки (#b4-tree): дерево пространства, раскрыт маркетинг.
+     По нажатию подсвечивается и подписывается группа: объекты управления · management kit · ракурсы; последним — от метрик коннектор к данным ===== -->
+<section class="slide" id="b4-tree" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 560 L1880 646 L1780 646 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="2000" cy="1110" r="230" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <h2>Пространство — <em>проекция</em> системы на папки</h2>
+      <div class="pk-body">
+        <div class="pk-grp pk-g1">
+          <ul class="pk-rows"><li class="pk-d"><b>01_company/</b></li><li class="pk-d pk-open"><b>marketing/</b></li></ul>
+          <p class="pk-tag" data-step="1"><b>Объекты управления — папки</b><span>Компания — тоже объект, рядом с маркетингом и продажами</span></p>
+        </div>
+        <div class="pk-grp">
+          <ul class="pk-rows pk-in"><li class="pk-f">README.md<em>карта папки</em></li></ul>
+        </div>
+        <div class="pk-grp pk-g2">
+          <ul class="pk-rows pk-in">
+            <li class="pk-f">01_overview.md<em>обзор</em></li>
+            <li class="pk-f">02_active.md<em>текущая работа</em></li>
+            <li class="pk-f">03_backlog.md<em>будущее</em></li>
+            <li class="pk-f">04_progress.md<em>прогресс</em></li>
+            <li class="pk-f">05_decisions.md<em>решения</em></li>
+          </ul>
+          <p class="pk-tag" data-step="2"><b>Management kit</b><span>что с объектом сейчас</span></p>
+        </div>
+        <div class="pk-grp pk-g3">
+          <ul class="pk-rows pk-in">
+            <li class="pk-d">01_strategic/<em>стратегия</em></li>
+            <li class="pk-d">02_team/<em>команда</em></li>
+            <li class="pk-d pk-m">03_metrics/<em>цели и показатели</em><span class="pk-conn" data-step="4"><i aria-hidden="true"></i><b>1С</b><b>iiko</b><small>данные — через коннектор</small></span></li>
+            <li class="pk-d">projects/<em>проекты</em></li>
+          </ul>
+          <p class="pk-tag" data-step="3"><b>Ракурсы</b><span>появляются, когда по ним идёт работа</span></p>
+        </div>
+        <div class="pk-grp pk-g1">
+          <ul class="pk-rows"><li class="pk-d"><b>sales/</b></li></ul>
+        </div>
+      </div>
+      <p class="pk-link">Посмотреть самим — конструктор пространства <b>svaib.com/tools/scaffold</b></p>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Объект управления с семи сторон (#b4-unit): слева — что такое объект; справа — объект в центре,
+     по нажатию вокруг встают семь ракурсов системы менеджмента и к ним дорастают связи ===== -->
+<section class="slide" id="b4-unit" data-steps="1" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M90 140 L140 226 L40 226 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="2000" cy="1120" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <div class="ou-text">
+        <h2>Объект управления —<br><em>с семи сторон</em></h2>
+        <p class="ou-def"><b>Объект управления</b> — то, чем управляют как отдельным целым: у него свой ответственный и свои цели</p>
+        <ul class="ou-eg"><li>компания</li><li>направление</li><li>отдел</li><li>филиал</li><li>продукт</li><li>проект</li></ul>
+        <p class="ou-asp" data-step="1"><b>Ракурсы</b> — стороны, с которых его ведут. Один и тот же объект видно с каждой</p>
+      </div>
+      <div class="ou-ring">
+        <svg class="ou-lines" viewBox="0 0 1060 800" aria-hidden="true">
+          <path pathLength="1" style="--d:0s" d="M530 400 L530 80"/>
+          <path pathLength="1" style="--d:.15s" d="M530 400 L827 200"/>
+          <path pathLength="1" style="--d:.3s" d="M530 400 L900 471"/>
+          <path pathLength="1" style="--d:.45s" d="M530 400 L695 688"/>
+          <path pathLength="1" style="--d:.6s" d="M530 400 L365 688"/>
+          <path pathLength="1" style="--d:.75s" d="M530 400 L160 471"/>
+          <path pathLength="1" style="--d:.9s" d="M530 400 L233 200"/>
+        </svg>
+        <div class="ou-core"><span>объект управления</span><b>Маркетинг</b></div>
+        <div class="ou-a" style="--x:530px;--y:80px;--d:0s"><span class="ou-ic c-st"><svg class="glyph" viewBox="14 8 284 116"><use href="#gl-strategy"/></svg></span><p><b>Стратегия</b>куда и как идём</p></div>
+        <div class="ou-a" style="--x:827px;--y:200px;--d:.15s"><span class="ou-ic c-go"><svg class="glyph" viewBox="14 28 152 100"><use href="#gl-goals"/></svg></span><p><b>Цели и показатели</b>как измеряем движение</p></div>
+        <div class="ou-a" style="--x:900px;--y:471px;--d:.3s"><span class="ou-ic c-te"><svg class="glyph" viewBox="14 28 152 100"><use href="#gl-team"/></svg></span><p><b>Команда</b>кто за что отвечает</p></div>
+        <div class="ou-a" style="--x:695px;--y:688px;--d:.45s"><span class="ou-ic c-fi"><svg class="glyph" viewBox="14 28 152 100"><use href="#gl-finance"/></svg></span><p><b>Финансы</b>как зарабатываем</p></div>
+        <div class="ou-a" style="--x:365px;--y:688px;--d:.6s"><span class="ou-ic c-pr"><svg class="glyph" viewBox="14 28 152 100"><use href="#gl-projects"/></svg></span><p><b>Проекты</b>что меняем</p></div>
+        <div class="ou-a" style="--x:160px;--y:471px;--d:.75s"><span class="ou-ic c-pc"><svg class="glyph" viewBox="14 28 152 100"><use href="#gl-process"/></svg></span><p><b>Процессы</b>что делаем регулярно</p></div>
+        <div class="ou-a" style="--x:233px;--y:200px;--d:.9s"><span class="ou-ic c-rh"><svg class="glyph" viewBox="14 28 152 100"><use href="#gl-rhythm"/></svg></span><p><b>Ритм управления</b>как встречаемся и решаем</p></div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Агент находит сам (#b4-find): путь читается как предложение; вопрос → адрес; три правила, на которых это держится ===== -->
+<section class="slide" id="b4-find" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 900 L1880 986 L1780 986 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-70" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <h2>Агент <em>находит сам</em></h2>
+      <div class="af-path">
+        <p class="af-lbl">Путь читается как предложение</p>
+        <div class="af-segs">
+          <div class="af-s"><code>01_company</code><span data-step="1">чем управляем — компания</span></div>
+          <i aria-hidden="true">/</i>
+          <div class="af-s"><code>01_strategic</code><span data-step="1">с какой стороны — стратегия</span></div>
+          <i aria-hidden="true">/</i>
+          <div class="af-s"><code>goal.md</code><span data-step="1">что за файл — цель</span></div>
+        </div>
+      </div>
+      <ul class="af-rows" data-step="2">
+        <li><p class="af-q">«Кто у нас за что отвечает?»</p><span class="af-to" aria-hidden="true"></span><code>01_company/02_team/01_org-structure.md</code></li>
+        <li><p class="af-q">«Что в работе у маркетинга?»</p><span class="af-to" aria-hidden="true"></span><code>marketing/02_active.md</code></li>
+        <li><p class="af-q">«Что решили по цене?»</p><span class="af-to" aria-hidden="true"></span><code>sales/05_decisions.md</code></li>
+      </ul>
+      <ul class="af-rules" data-step="3">
+        <li><b>README — карта папки</b>агент читает карту, а не всё подряд</li>
+        <li><b>Одна роль — одно имя</b>решения в любой папке — <code>05_decisions</code></li>
+        <li><b>Каждый факт — в одном месте</b>остальные на него ссылаются</li>
+      </ul>
+    </main>
+    <footer class="foot"><p class="af-punch" data-step="3">Вам не нужно думать, где лежит файл</p></footer>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Не парьтесь (#b4-relax): три карточки по нажатию — методологию знает агент, кладёт на место сам и спрашивает, структура растёт с работой ===== -->
+<section class="slide" id="b4-relax" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1820 120 L1870 206 L1770 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1960" cy="1060" r="220" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <h2>Не парьтесь: <em>порядок держит агент</em></h2>
+      <ul class="np-cards">
+        <li data-step="1">
+          <div class="np-art np-doc" aria-hidden="true"><p class="np-dh">Инструкция агента</p><span></span><span></span><p class="np-hl">Карта пространства</p><span></span><span class="s"></span></div>
+          <h3>Методологию знает агент</h3>
+          <p>Она записана в его инструкции: как устроено пространство и куда идти за каждым вопросом</p>
+        </li>
+        <li data-step="2">
+          <div class="np-art np-chat" aria-hidden="true"><p class="np-b1">Завести папку для встреч маркетинга?</p><p class="np-b2">Да</p></div>
+          <h3>Кладёт на место сам</h3>
+          <p>А перенести, объединить или завести папку — сначала спросит. Это покажет Эрик</p>
+        </li>
+        <li data-step="3">
+          <div class="np-art np-grow" aria-hidden="true"><span class="f">marketing.md</span><i></i><span class="d">marketing/</span><i></i><span class="d">marketing/<em>meetings/</em></span></div>
+          <h3>Растёт вместе с работой</h3>
+          <p>Начните с простой папки. Сначала файл, потом папка — пустых веток не заводим</p>
+        </li>
+      </ul>
+    </main>
+    <footer class="foot"><p class="np-next" data-step="3">Подробно — на теме 2 «Пространство моей компании»</p></footer>
+  </div>
+</section>
+
+<!-- ===== Блок 4 · Схема: итог блока — загорается svaib: плагин в харнессе и «структура svaib, а не россыпь» в пространстве ===== -->
+<section class="slide s-map" id="s-map-b4" data-base="4" data-steps="1" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1800 150 L1850 236 L1750 236 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd" aria-hidden="true"></span>Как устроено пространство</p></header>
+    <main class="mid">
+      <h2>Как устроена работа с <em>AI-партнёром</em></h2>
+      <div class="mp-map">
+        <!-- 8 · Telegram -->
+        <div class="mp n8 bx mp-phone">
+          <svg class="mp-ico" viewBox="0 0 34 56" aria-hidden="true"><rect x="3" y="3" width="28" height="50" rx="7"/><path d="M13 44 H21"/></svg>
+          <p><b>Telegram</b><span>бот svaib с телефона</span></p>
+        </div>
+        <!-- 5 · svaib: розовая точка — партнёр; плагин включает его в харнесс и держит порядок в пространстве -->
+        <div class="mp n5 bx mp-svaib">
+          <span class="mp-dot" aria-hidden="true"></span>
+          <p><b>svaib</b><span>серверный партнёр</span></p>
+        </div>
+        <p class="mp n5 mp-wl mp-wl-plug">скиллы и связь с сервером</p>
+
+        <!-- 1 · Вы -->
+        <div class="mp n1 mp-person">
+          <svg class="mp-ico" viewBox="0 0 120 120" aria-hidden="true"><circle class="mp-halo" cx="60" cy="60" r="58"/><circle cx="60" cy="40" r="19"/><path d="M24 100 C24 72 96 72 96 100"/></svg>
+          <b>Вы</b>
+        </div>
+        <p class="mp n1 mp-wl mp-wl-task">задача</p>
+
+        <!-- 6 · Приложение — широкая рамка; внутри харнесс и модель. Крупно — роль, мелко — сменный выбор -->
+        <div class="mp n6 bx mp-app"><p class="mp-name"><b>Приложение</b><span>GetBB</span></p></div>
+        <div class="mp n6 bx mp-har">
+          <p class="mp-name"><b>Харнесс</b></p>
+          <p class="mp-sub mp-eg">Codex, Claude Code</p>
+          <p class="mp-sub">агент в приложении:</p>
+          <ul class="mp-does"><li>собирает окно</li><li>читает и пишет файлы</li><li>выполняет поручения</li></ul>
+        </div>
+        <p class="mp n5 mp-plug">плагин svaib</p>
+
+        <!-- 2 · Модель — тёмная плитка внутри приложения; 7 · сменная: имена моделей -->
+        <div class="mp n2 bx mp-model">
+          <p class="mp-mt">Модель LLM</p>
+          <p class="mp n7 mp-names">Kimi · DeepSeek · GLM · GPT</p>
+        </div>
+        <p class="mp n6 mp-wl mp-wl-in">собирает окно</p>
+        <p class="mp n6 mp-wl mp-wl-back">ответ</p>
+
+        <!-- 3 · Окно контекста — внутри модели; слой svaib розовеет, когда зажжён svaib -->
+        <div class="mp n3 bx mp-win">
+          <p class="mp-wt">Окно контекста</p>
+          <ol>
+            <li>инструкция разработчика</li>
+            <li>инструкции и память приложения</li>
+            <li class="mp-sv"><b>svaib</b></li>
+            <li>инструкция пространства и файлы</li>
+            <li>чат</li>
+            <li>вопрос</li>
+          </ol>
+        </div>
+
+        <!-- 4 · Пространство — отдельно от приложения: ваши файлы и подключённые программы -->
+        <div class="mp n4 bx mp-space">
+          <p class="mp-name"><b>Пространство</b><span>— всё вместе: ваши файлы и подключённые программы</span></p>
+          <ul>
+            <li class="mp-files">файлы: на диске, в Git, Google Диске</li>
+            <li>таблицы Google</li>
+            <li>1С</li>
+            <li>iiko</li>
+            <li>Bitrix</li>
+          </ul>
+          <!-- 5 · порядок по методологии svaib -->
+          <div class="mp n5 mp-order">
+            <svg viewBox="0 0 48 84" aria-hidden="true"><path class="mp-tr" d="M8 16 V74 M8 34 H22 M8 54 H22 M8 74 H22"/><rect x="0" y="0" width="26" height="16" rx="4"/><rect x="22" y="26" width="26" height="16" rx="4"/><rect x="22" y="46" width="26" height="16" rx="4"/><rect x="22" y="66" width="26" height="16" rx="4"/></svg>
+            <p>структура svaib,<br>а не россыпь</p>
+          </div>
+        </div>
+
+        <!-- Связи: серая основа всегда, бирюзовая линия дорастает, когда часть зажглась -->
+        <svg class="mp-wires" viewBox="0 0 1728 760" aria-hidden="true">
+          <g class="mp n1"><path class="w0" d="M140 260 H214"/><path class="w1" pathLength="1" d="M140 260 H214"/><path class="tp" d="M202 248 L216 260 L202 272"/></g>
+          <g class="mp n6"><path class="w0" d="M700 400 H1176"/><path class="w1" pathLength="1" d="M700 400 H1176"/><path class="tp" d="M1164 388 L1178 400 L1164 412"/></g>
+          <g class="mp n6 mp-back"><path class="w0" d="M1180 490 H704"/><path class="w1" pathLength="1" d="M1180 490 H704"/><path class="tp" d="M716 478 L702 490 L716 502"/></g>
+          <g class="mp n4"><path class="w0" d="M1430 640 V548"/><path class="w1" pathLength="1" d="M1430 640 V548"/><path class="tp" d="M1418 560 L1430 546 L1442 560"/></g>
+          <g class="mp n6"><path class="w0" d="M470 566 V636"/><path class="w1" pathLength="1" d="M470 566 V636"/><path class="tp" d="M458 624 L470 638 L482 624"/></g>
+          <g class="mp n5"><path class="w0" d="M590 96 V190"/><path class="w1" pathLength="1" d="M590 96 V190"/></g>
+          <g class="mp n8"><path class="w0" d="M380 48 H470"/><path class="w1" pathLength="1" d="M380 48 H470"/></g>
+        </svg>
+        <p class="mp n4 mp-wl mp-wl-read">читает</p>
+        <p class="mp n6 mp-wl mp-wl-write">пишет</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 18 · Блок 5: разделитель ===== -->
+<section class="slide divider solo" id="s18-b5" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M300 160 L356 256 L244 256 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1700" cy="820" r="150" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">05</p>
+        <h2>Рабочее место</h2>
+      </div>
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 424 40" role="img" aria-label="Блок 5 из 7"><line x1="20" y1="20" x2="404" y2="20"/><circle class="done" cx="20" cy="20" r="9"/><circle class="done" cx="84" cy="20" r="9"/><circle class="done" cx="148" cy="20" r="9"/><circle class="done" cx="212" cy="20" r="9"/><circle class="now" cx="276" cy="20" r="14"/><circle class="next" cx="340" cy="20" r="9"/><circle class="next" cx="404" cy="20" r="9"/></svg>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== Блок 5 · Что такое рабочее место (#b5-place): определение; по нажатию три карточки — мест много, рекомендуем BB, начать можно с двух сторон ===== -->
+<section class="slide" id="b5-place" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-80" cy="1170" r="230" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>05</b><span class="kd" aria-hidden="true"></span>Рабочее место</p></header>
+    <main class="mid">
+      <div>
+        <h2>Что такое <em>рабочее место</em></h2>
+        <p class="wp-def">Место, где вы подключаете <b>модель</b> и даёте ей <b>доступ к пространству</b>. Всё</p>
+      </div>
+      <ul class="wp-cards">
+        <li data-step="1">
+          <ul class="wp-art wp-apps" aria-hidden="true"><li>GetBB</li><li>Codex</li><li>Claude Code</li><li>Claude Desktop</li><li class="more">и другие</li></ul>
+          <h3>Таких мест много</h3>
+          <p>А модели работают по-разному, есть фронтирные</p>
+        </li>
+        <li data-step="2">
+          <div class="wp-art wp-bb" aria-hidden="true"><b>GetBB</b><i></i><ul><li>Kimi</li><li>DeepSeek</li><li>GLM</li><li>GPT</li></ul></div>
+          <h3>Мы рекомендуем BB</h3>
+          <p>Универсальный и открытый: подключаете нужные модели — в том числе по юрисдикции своей страны</p>
+        </li>
+        <li data-step="3">
+          <div class="wp-art wp-two" aria-hidden="true"><span>Поставить BB самому</span><span>Бот svaib в Telegram</span><i></i><b>Рабочее место</b></div>
+          <h3>Начать можно с двух сторон</h3>
+          <p>Поставить BB самому или начать с бота в Telegram — он поможет с остальным. Как — покажет Эрик</p>
+        </li>
+      </ul>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 5 · Схема: по нажатию загораются приложение и харнесс, сменная модель, Telegram ===== -->
+<section class="slide s-map" id="s-map-b5" data-base="5" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1800 150 L1850 236 L1750 236 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>05</b><span class="kd" aria-hidden="true"></span>Рабочее место</p></header>
+    <main class="mid">
+      <h2>Как устроена работа с <em>AI-партнёром</em></h2>
+      <div class="mp-map">
+        <!-- 8 · Telegram -->
+        <div class="mp n8 bx mp-phone">
+          <svg class="mp-ico" viewBox="0 0 34 56" aria-hidden="true"><rect x="3" y="3" width="28" height="50" rx="7"/><path d="M13 44 H21"/></svg>
+          <p><b>Telegram</b><span>бот svaib с телефона</span></p>
+        </div>
+        <!-- 5 · svaib: розовая точка — партнёр; плагин включает его в харнесс и держит порядок в пространстве -->
+        <div class="mp n5 bx mp-svaib">
+          <span class="mp-dot" aria-hidden="true"></span>
+          <p><b>svaib</b><span>серверный партнёр</span></p>
+        </div>
+        <p class="mp n5 mp-wl mp-wl-plug">скиллы и связь с сервером</p>
+
+        <!-- 1 · Вы -->
+        <div class="mp n1 mp-person">
+          <svg class="mp-ico" viewBox="0 0 120 120" aria-hidden="true"><circle class="mp-halo" cx="60" cy="60" r="58"/><circle cx="60" cy="40" r="19"/><path d="M24 100 C24 72 96 72 96 100"/></svg>
+          <b>Вы</b>
+        </div>
+        <p class="mp n1 mp-wl mp-wl-task">задача</p>
+
+        <!-- 6 · Приложение — широкая рамка; внутри харнесс и модель. Крупно — роль, мелко — сменный выбор -->
+        <div class="mp n6 bx mp-app"><p class="mp-name"><b>Приложение</b><span>GetBB</span></p></div>
+        <div class="mp n6 bx mp-har">
+          <p class="mp-name"><b>Харнесс</b></p>
+          <p class="mp-sub mp-eg">Codex, Claude Code</p>
+          <p class="mp-sub">агент в приложении:</p>
+          <ul class="mp-does"><li>собирает окно</li><li>читает и пишет файлы</li><li>выполняет поручения</li></ul>
+        </div>
+        <p class="mp n5 mp-plug">плагин svaib</p>
+
+        <!-- 2 · Модель — тёмная плитка внутри приложения; 7 · сменная: имена моделей -->
+        <div class="mp n2 bx mp-model">
+          <p class="mp-mt">Модель LLM</p>
+          <p class="mp n7 mp-names">Kimi · DeepSeek · GLM · GPT</p>
+        </div>
+        <p class="mp n6 mp-wl mp-wl-in">собирает окно</p>
+        <p class="mp n6 mp-wl mp-wl-back">ответ</p>
+
+        <!-- 3 · Окно контекста — внутри модели; слой svaib розовеет, когда зажжён svaib -->
+        <div class="mp n3 bx mp-win">
+          <p class="mp-wt">Окно контекста</p>
+          <ol>
+            <li>инструкция разработчика</li>
+            <li>инструкции и память приложения</li>
+            <li class="mp-sv"><b>svaib</b></li>
+            <li>инструкция пространства и файлы</li>
+            <li>чат</li>
+            <li>вопрос</li>
+          </ol>
+        </div>
+
+        <!-- 4 · Пространство — отдельно от приложения: ваши файлы и подключённые программы -->
+        <div class="mp n4 bx mp-space">
+          <p class="mp-name"><b>Пространство</b><span>— всё вместе: ваши файлы и подключённые программы</span></p>
+          <ul>
+            <li class="mp-files">файлы: на диске, в Git, Google Диске</li>
+            <li>таблицы Google</li>
+            <li>1С</li>
+            <li>iiko</li>
+            <li>Bitrix</li>
+          </ul>
+          <!-- 5 · порядок по методологии svaib -->
+          <div class="mp n5 mp-order">
+            <svg viewBox="0 0 48 84" aria-hidden="true"><path class="mp-tr" d="M8 16 V74 M8 34 H22 M8 54 H22 M8 74 H22"/><rect x="0" y="0" width="26" height="16" rx="4"/><rect x="22" y="26" width="26" height="16" rx="4"/><rect x="22" y="46" width="26" height="16" rx="4"/><rect x="22" y="66" width="26" height="16" rx="4"/></svg>
+            <p>структура svaib,<br>а не россыпь</p>
+          </div>
+        </div>
+
+        <!-- Связи: серая основа всегда, бирюзовая линия дорастает, когда часть зажглась -->
+        <svg class="mp-wires" viewBox="0 0 1728 760" aria-hidden="true">
+          <g class="mp n1"><path class="w0" d="M140 260 H214"/><path class="w1" pathLength="1" d="M140 260 H214"/><path class="tp" d="M202 248 L216 260 L202 272"/></g>
+          <g class="mp n6"><path class="w0" d="M700 400 H1176"/><path class="w1" pathLength="1" d="M700 400 H1176"/><path class="tp" d="M1164 388 L1178 400 L1164 412"/></g>
+          <g class="mp n6 mp-back"><path class="w0" d="M1180 490 H704"/><path class="w1" pathLength="1" d="M1180 490 H704"/><path class="tp" d="M716 478 L702 490 L716 502"/></g>
+          <g class="mp n4"><path class="w0" d="M1430 640 V548"/><path class="w1" pathLength="1" d="M1430 640 V548"/><path class="tp" d="M1418 560 L1430 546 L1442 560"/></g>
+          <g class="mp n6"><path class="w0" d="M470 566 V636"/><path class="w1" pathLength="1" d="M470 566 V636"/><path class="tp" d="M458 624 L470 638 L482 624"/></g>
+          <g class="mp n5"><path class="w0" d="M590 96 V190"/><path class="w1" pathLength="1" d="M590 96 V190"/></g>
+          <g class="mp n8"><path class="w0" d="M380 48 H470"/><path class="w1" pathLength="1" d="M380 48 H470"/></g>
+        </svg>
+        <p class="mp n4 mp-wl mp-wl-read">читает</p>
+        <p class="mp n6 mp-wl mp-wl-write">пишет</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 5 · Сколько стоят модели (#b5-price), в конце блока после схемы: по нажатию три дороги — откуда вы → модели, у каждой два тарифа;
+     на четвёртое — расчётный листок: в него под окладом и премией встаёт строка «модель» ===== -->
+<section class="slide" id="b5-price" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1790 880 L1840 966 L1740 966 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1990" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>05</b><span class="kd" aria-hidden="true"></span>Рабочее место</p></header>
+    <main class="mid">
+      <div class="pr-left">
+        <h2>Сколько стоят <em>модели</em></h2>
+        <ul class="pr-routes">
+          <li data-step="1">
+            <p class="pr-where"><b>Из России</b><span>карта Мир, без VPN</span></p>
+            <i class="pr-arrow" aria-hidden="true"></i>
+            <div class="pr-models">
+              <div class="pr-model"><p class="pr-name"><b>Kimi</b><span>Plus ≈ 1 650 ₽</span></p><p class="pr-tier"><small>Plus</small>$19</p><p class="pr-tier"><small>Pro</small>$39</p></div>
+            </div>
+          </li>
+          <li data-step="2">
+            <p class="pr-where"><b>В России без VPN</b><span>нужна зарубежная карта</span></p>
+            <i class="pr-arrow" aria-hidden="true"></i>
+            <div class="pr-models">
+              <div class="pr-model"><p class="pr-name"><b>GLM</b></p><p class="pr-tier"><small>Lite</small>$18</p><p class="pr-tier"><small>Pro</small>$80</p></div>
+              <div class="pr-model pr-off"><p class="pr-name"><b>Grok</b><span class="pr-note">со 2 ноября закрыт — изучаем</span></p><p class="pr-tier"><small>Plus</small>$8</p><p class="pr-tier"><small>Premium</small>$30</p></div>
+            </div>
+          </li>
+          <li data-step="3">
+            <p class="pr-where"><b>Не из России</b><span>подписка напрямую</span></p>
+            <i class="pr-arrow" aria-hidden="true"></i>
+            <div class="pr-models">
+              <div class="pr-model"><p class="pr-name"><b>Claude</b></p><p class="pr-tier"><small>Pro</small>$20</p><p class="pr-tier"><small>Max</small>$100</p></div>
+              <div class="pr-model"><p class="pr-name"><b>ChatGPT</b><span>с Codex</span></p><p class="pr-tier"><small>Plus</small>$20</p><p class="pr-tier"><small>Pro</small>$100</p></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="pr-right" data-step="4">
+        <div class="pr-sheet" aria-hidden="true">
+          <p class="pr-sheet-h">Расчётный листок</p>
+          <p class="pr-line"><span>Оклад</span><i></i></p>
+          <p class="pr-line"><span>Премия</span><i></i></p>
+          <p class="pr-line pr-ai"><span>Модель</span><i></i></p>
+        </div>
+        <h3>Модель — часть зарплаты</h3>
+        <p class="pr-why">Чем больше человек отдаёт нейросети, тем лучше: он работает в разы эффективнее, а не на проценты</p>
+      </div>
+    </main>
+    <footer class="foot"><p>Цены на 5 ноября, в месяц за человека. Всё быстро меняется: цены, модели, доступ из России</p></footer>
+  </div>
+</section>
+
+<!-- ===== 21 · Блок 6: разделитель ===== -->
+<section class="slide divider solo" id="s21-b6" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M300 160 L356 256 L244 256 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1700" cy="820" r="150" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">06</p>
+        <h2>Живой показ: ставим и&nbsp;разворачиваем</h2>
+      </div>
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 424 40" role="img" aria-label="Блок 6 из 7"><line x1="20" y1="20" x2="404" y2="20"/><circle class="done" cx="20" cy="20" r="9"/><circle class="done" cx="84" cy="20" r="9"/><circle class="done" cx="148" cy="20" r="9"/><circle class="done" cx="212" cy="20" r="9"/><circle class="done" cx="276" cy="20" r="9"/><circle class="now" cx="340" cy="20" r="14"/><circle class="next" cx="404" cy="20" r="9"/></svg>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== 22 · Блок 7: разделитель ===== -->
+<section class="slide divider solo" id="s22-b7" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M300 160 L356 256 L244 256 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="1700" cy="820" r="150" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">07</p>
+        <h2>Задание 1</h2>
+      </div>
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 424 40" role="img" aria-label="Блок 7 из 7"><line x1="20" y1="20" x2="404" y2="20"/><circle class="done" cx="20" cy="20" r="9"/><circle class="done" cx="84" cy="20" r="9"/><circle class="done" cx="148" cy="20" r="9"/><circle class="done" cx="212" cy="20" r="9"/><circle class="done" cx="276" cy="20" r="9"/><circle class="done" cx="340" cy="20" r="9"/><circle class="now" cx="404" cy="20" r="14"/></svg>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== Блок 7 · Схема перед заданием — через две недели это ваша реальность: при открытии собирается сама, части загораются по очереди 1→8; потом вокруг мерцает розовая рамка ===== -->
+<section class="slide s-map" id="s-map-b7" data-base="0" data-steps="0" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1800 150 L1850 236 L1750 236 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>07</b><span class="kd" aria-hidden="true"></span>Задание 1</p></header>
+    <main class="mid">
+      <h2>Через две недели это — <em>ваша реальность</em></h2>
+      <div class="mp-map">
+        <!-- 8 · Telegram -->
+        <div class="mp n8 bx mp-phone">
+          <svg class="mp-ico" viewBox="0 0 34 56" aria-hidden="true"><rect x="3" y="3" width="28" height="50" rx="7"/><path d="M13 44 H21"/></svg>
+          <p><b>Telegram</b><span>бот svaib с телефона</span></p>
+        </div>
+        <!-- 5 · svaib: розовая точка — партнёр; плагин включает его в харнесс и держит порядок в пространстве -->
+        <div class="mp n5 bx mp-svaib">
+          <span class="mp-dot" aria-hidden="true"></span>
+          <p><b>svaib</b><span>серверный партнёр</span></p>
+        </div>
+        <p class="mp n5 mp-wl mp-wl-plug">скиллы и связь с сервером</p>
+
+        <!-- 1 · Вы -->
+        <div class="mp n1 mp-person">
+          <svg class="mp-ico" viewBox="0 0 120 120" aria-hidden="true"><circle class="mp-halo" cx="60" cy="60" r="58"/><circle cx="60" cy="40" r="19"/><path d="M24 100 C24 72 96 72 96 100"/></svg>
+          <b>Вы</b>
+        </div>
+        <p class="mp n1 mp-wl mp-wl-task">задача</p>
+
+        <!-- 6 · Приложение — широкая рамка; внутри харнесс и модель. Крупно — роль, мелко — сменный выбор -->
+        <div class="mp n6 bx mp-app"><p class="mp-name"><b>Приложение</b><span>GetBB</span></p></div>
+        <div class="mp n6 bx mp-har">
+          <p class="mp-name"><b>Харнесс</b></p>
+          <p class="mp-sub mp-eg">Codex, Claude Code</p>
+          <p class="mp-sub">агент в приложении:</p>
+          <ul class="mp-does"><li>собирает окно</li><li>читает и пишет файлы</li><li>выполняет поручения</li></ul>
+        </div>
+        <p class="mp n5 mp-plug">плагин svaib</p>
+
+        <!-- 2 · Модель — тёмная плитка внутри приложения; 7 · сменная: имена моделей -->
+        <div class="mp n2 bx mp-model">
+          <p class="mp-mt">Модель LLM</p>
+          <p class="mp n7 mp-names">Kimi · DeepSeek · GLM · GPT</p>
+        </div>
+        <p class="mp n6 mp-wl mp-wl-in">собирает окно</p>
+        <p class="mp n6 mp-wl mp-wl-back">ответ</p>
+
+        <!-- 3 · Окно контекста — внутри модели; слой svaib розовеет, когда зажжён svaib -->
+        <div class="mp n3 bx mp-win">
+          <p class="mp-wt">Окно контекста</p>
+          <ol>
+            <li>инструкция разработчика</li>
+            <li>инструкции и память приложения</li>
+            <li class="mp-sv"><b>svaib</b></li>
+            <li>инструкция пространства и файлы</li>
+            <li>чат</li>
+            <li>вопрос</li>
+          </ol>
+        </div>
+
+        <!-- 4 · Пространство — отдельно от приложения: ваши файлы и подключённые программы -->
+        <div class="mp n4 bx mp-space">
+          <p class="mp-name"><b>Пространство</b><span>— всё вместе: ваши файлы и подключённые программы</span></p>
+          <ul>
+            <li class="mp-files">файлы: на диске, в Git, Google Диске</li>
+            <li>таблицы Google</li>
+            <li>1С</li>
+            <li>iiko</li>
+            <li>Bitrix</li>
+          </ul>
+          <!-- 5 · порядок по методологии svaib -->
+          <div class="mp n5 mp-order">
+            <svg viewBox="0 0 48 84" aria-hidden="true"><path class="mp-tr" d="M8 16 V74 M8 34 H22 M8 54 H22 M8 74 H22"/><rect x="0" y="0" width="26" height="16" rx="4"/><rect x="22" y="26" width="26" height="16" rx="4"/><rect x="22" y="46" width="26" height="16" rx="4"/><rect x="22" y="66" width="26" height="16" rx="4"/></svg>
+            <p>структура svaib,<br>а не россыпь</p>
+          </div>
+        </div>
+
+        <!-- Связи: серая основа всегда, бирюзовая линия дорастает, когда часть зажглась -->
+        <svg class="mp-wires" viewBox="0 0 1728 760" aria-hidden="true">
+          <g class="mp n1"><path class="w0" d="M140 260 H214"/><path class="w1" pathLength="1" d="M140 260 H214"/><path class="tp" d="M202 248 L216 260 L202 272"/></g>
+          <g class="mp n6"><path class="w0" d="M700 400 H1176"/><path class="w1" pathLength="1" d="M700 400 H1176"/><path class="tp" d="M1164 388 L1178 400 L1164 412"/></g>
+          <g class="mp n6 mp-back"><path class="w0" d="M1180 490 H704"/><path class="w1" pathLength="1" d="M1180 490 H704"/><path class="tp" d="M716 478 L702 490 L716 502"/></g>
+          <g class="mp n4"><path class="w0" d="M1430 640 V548"/><path class="w1" pathLength="1" d="M1430 640 V548"/><path class="tp" d="M1418 560 L1430 546 L1442 560"/></g>
+          <g class="mp n6"><path class="w0" d="M470 566 V636"/><path class="w1" pathLength="1" d="M470 566 V636"/><path class="tp" d="M458 624 L470 638 L482 624"/></g>
+          <g class="mp n5"><path class="w0" d="M590 96 V190"/><path class="w1" pathLength="1" d="M590 96 V190"/></g>
+          <g class="mp n8"><path class="w0" d="M380 48 H470"/><path class="w1" pathLength="1" d="M380 48 H470"/></g>
+        </svg>
+        <p class="mp n4 mp-wl mp-wl-read">читает</p>
+        <p class="mp n6 mp-wl mp-wl-write">пишет</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 7 · Задание 1 (#b7-task): путь от конца к началу — четыре станции на дороге, открываются справа налево:
+     через три месяца → через две недели тема 2 → к ней у вас → что сделать сейчас; слева «вы здесь», на дороге — семинар ответов через неделю ===== -->
+<section class="slide" id="b7-task" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 110 L1880 196 L1780 196 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-80" cy="1180" r="230" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>07</b><span class="kd" aria-hidden="true"></span>Задание 1</p></header>
+    <main class="mid">
+      <h2>Задание 1: идём <em>от конца к началу</em></h2>
+      <ol class="tk-road">
+        <li class="tk-s tk-now" data-step="4">
+          <p class="tk-when">Что сделать сейчас</p>
+          <ul>
+            <li>Поставить рабочее место: BB и модель</li>
+            <li>Подключить общее пространство компании — Google Диск или git</li>
+            <li>Заполнить свой профиль по нашему шаблону</li>
+            <li>Работать с агентом каждый день: итоги — в файлы, а куда положить — спрашивайте его</li>
+          </ul>
+          <span class="tk-here">вы здесь</span>
+          <span class="tk-mid">через неделю — семинар ответов</span>
+        </li>
+        <li class="tk-s" data-step="3">
+          <p class="tk-when">К теме 2 у вас</p>
+          <p class="tk-lead">Работает AI-партнёр</p>
+          <ul>
+            <li>работает с пространством компании</li>
+            <li>знает, кто вы и за что отвечаете</li>
+            <li>итоги разговоров — в файлах, а не в чатах</li>
+            <li>вы знаете, какие файлы ему дать</li>
+          </ul>
+        </li>
+        <li class="tk-s" data-step="2">
+          <p class="tk-when">Через две недели</p>
+          <p class="tk-lead">Тема 2: выстраиваем пространство компании</p>
+        </li>
+        <li class="tk-s tk-goal" data-step="1">
+          <p class="tk-when">Через три месяца</p>
+          <ul>
+            <li>общее пространство для людей и агентов</li>
+            <li>своё рабочее место у каждого</li>
+            <li>скиллы под ваши процессы</li>
+            <li>новый майндсет</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="tk-note" data-step="4">Структура пока может быть неидеальной — главное, чтобы все работали в пространстве. Как организовать — подскажем, выстраивать будем на теме 2</p>
+    </main>
+  </div>
+</section>
+
+<!-- ===== 24 · Финал — ответы на вопросы: висит на экране всё время вопросов ===== -->
+<section class="slide divider qa" id="s24-final" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1000 70 L1052 160 L948 160 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1130" r="200" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <h2>Ответы на вопросы</h2>
+        <ul class="contacts">
+          <li><span class="k">Вопросы после семинара</span><b>рабочий чат</b></li>
+          <li><span class="k">Канал «освAIваемся»</span><b>@svaib_lab</b></li>
+        </ul>
+      </div>
+      <img class="art" src="img/ai-partner-telegram.webp" alt="svaib с QR-кодом Telegram-канала «освAIваемся» — t.me/svaib_lab">
+    </main>
+  </div>
+</section>
+
+</div>
+
+<!-- Значки семи ракурсов и плитки с ними: определены один раз, слайды ставят их через <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="gl-strategy"><path class="gs" d="M34 112 L104 70 L150 92 L224 44"/><circle class="gs" cx="262" cy="34" r="20"/><circle class="gf" cx="262" cy="34" r="6"/></g>
+    <g id="gl-goals"><rect class="gf" x="30" y="84" width="22" height="36" rx="5"/><rect class="gf" x="62" y="60" width="22" height="60" rx="5"/><rect class="gf" x="94" y="34" width="22" height="86" rx="5"/></g>
+    <g id="gl-team"><circle class="gs" cx="52" cy="78" r="22"/><circle class="gs" cx="86" cy="78" r="22"/><circle class="gs" cx="120" cy="78" r="22"/></g>
+    <g id="gl-finance"><circle class="gs" cx="64" cy="78" r="34"/><path class="gf" d="M64 78 L64 44 A34 34 0 0 1 98 78 Z"/></g>
+    <g id="gl-projects"><rect class="gf" x="30" y="42" width="84" height="16" rx="8"/><rect class="gf" x="58" y="70" width="96" height="16" rx="8"/><rect class="gf" x="96" y="98" width="62" height="16" rx="8"/></g>
+    <g id="gl-process"><path class="gs" d="M64 44 A34 34 0 1 1 30 78"/><path class="gf" d="M16 84 L30 60 L44 84 Z"/></g>
+    <g id="gl-rhythm"><path class="gs" d="M36 46 V110"/><path class="gs" d="M62 64 V92"/><path class="gs" d="M88 46 V110"/><path class="gs" d="M114 64 V92"/><path class="gs" d="M140 46 V110"/></g>
+
+    <g id="t-strategy" class="tile t-deep"><rect class="bg" width="478" height="232" rx="24"/><use href="#gl-strategy"/><text class="lbl" x="28" y="198">стратегия</text></g>
+    <g id="t-goals" class="tile t-yellow"><rect class="bg" width="232" height="232" rx="24"/><use href="#gl-goals"/><text class="lbl" x="28" y="198">цели</text></g>
+    <g id="t-team" class="tile t-tint"><rect class="bg" width="232" height="232" rx="24"/><use href="#gl-team"/><text class="lbl" x="28" y="198">команда</text></g>
+    <g id="t-finance" class="tile t-teal"><rect class="bg" width="232" height="232" rx="24"/><use href="#gl-finance"/><text class="lbl" x="28" y="198">финансы</text></g>
+    <g id="t-projects" class="tile t-block"><rect class="bg" width="232" height="232" rx="24"/><use href="#gl-projects"/><text class="lbl" x="28" y="198">проекты</text></g>
+    <g id="t-process" class="tile t-tint"><rect class="bg" width="232" height="232" rx="24"/><use href="#gl-process"/><text class="lbl" x="28" y="198">процессы</text></g>
+    <g id="t-rhythm" class="tile t-pink"><rect class="bg" width="232" height="232" rx="24"/><use href="#gl-rhythm"/><text class="lbl" x="28" y="198">ритм</text></g>
+    <g id="tiles-assembled">
+      <g transform="translate(0 0)"><use href="#t-strategy"/><circle class="ind" cx="448" cy="30" r="8"/></g>
+      <g transform="translate(492 0)"><use href="#t-goals"/><circle class="ind" cx="202" cy="30" r="8"/></g>
+      <g transform="translate(0 246)"><use href="#t-team"/><circle class="ind" cx="202" cy="30" r="8"/></g>
+      <g transform="translate(492 246)"><use href="#t-finance"/><circle class="ind" cx="202" cy="30" r="8"/></g>
+      <g transform="translate(0 492)"><use href="#t-projects"/><circle class="ind" cx="202" cy="30" r="8"/></g>
+      <g transform="translate(246 492)"><use href="#t-process"/><circle class="ind" cx="202" cy="30" r="8"/></g>
+      <g transform="translate(492 492)"><use href="#t-rhythm"/><circle class="ind" cx="202" cy="30" r="8"/></g>
+    </g>
+  </defs>
+</svg>
+
+<p class="hint">← → листать · F — во весь экран</p>
+<script src="slides.js"></script>
+</body>
+</html>
