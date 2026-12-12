@@ -86,6 +86,7 @@ skills/
 | `tools/send-telegram` | `send-telegram` | Доставка результата в Telegram |
 | `tools/transcript-extract` | `transcript-extract` | Саммари по темам из транскрипта |
 | `tools/content-update` | `content-update` | Запись согласованных правок в файлы пространства |
+| `tools/close-session` | `close-session` | Закрытие рабочего разговора: записи, следующий шаг, сообщение команде |
 | `tools/email-assistant` | — | Триаж входящей почты; в поставку не входит |
 
 ---

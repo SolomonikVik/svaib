@@ -62,6 +62,7 @@ HOOK_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HOOK_DIR)
 try:
     import inject_space_map as nav         # едет рядом: плагин, .claude/hooks, .agents/hooks
+    from hook_space import absolute_links
 except Exception:  # noqa: BLE001 — без соседа хук молчит, запись не блокируется
     nav = None
 SPEC_DIR_CANDIDATES = (
@@ -805,28 +806,6 @@ def version_note(root: str, sdir: str) -> str:
             "описывают новую структуру. Предложи пользователю обновить пространство скиллом `space-scaffold`.")
 
 
-LOCAL_LINK = re.compile(r"(?<!!)(\[[^\]\n]+\]\()([^)\s]+)(\))")
-
-
-def absolute_links(sdir: str, text: str) -> str:
-    """Относительная ссылка спецификации — в абсолютный путь на этой машине.
-
-    Спецификация приходит в причине отказа без своего адреса: относительная ссылка
-    (`../../onboarding/references/…` в плагине) агенту ничего не говорит. Раскрывается
-    только ссылка на существующий файл; внешние адреса, якоря и битые цели не трогаются.
-    """
-    def resolve(m: re.Match) -> str:
-        href = m[2]
-        if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I) or href.startswith(("#", "/", "//")):
-            return m[0]
-        path, sep, frag = href.partition("#")
-        target = os.path.normpath(os.path.join(sdir, path))
-        if not os.path.isfile(target):
-            return m[0]
-        return f"{m[1]}{target.replace(os.sep, '/')}{sep}{frag}{m[3]}"
-    return LOCAL_LINK.sub(resolve, text)
-
-
 def read_spec(sdir: str, spec: str) -> str:
     with open(os.path.join(sdir, spec), encoding="utf-8-sig") as f:
         return absolute_links(os.path.abspath(sdir), f.read().strip())
@@ -885,8 +864,8 @@ def pre_write(hook_input: dict) -> None:
     names = listed(list(dict.fromkeys(f for s in unread for f in files[s])))
     kinds = ", ".join(f"`{s[:-3]}`" for s in unread)
     head = (f"Запись в {names} остановлена: это канонический файл пространства (тип {kinds}), "
-            "а его спецификации в этой сессии ещё не было. Прочитай спецификацию ниже, сверь с ней "
-            "задуманную правку и повтори запись. Область применения каждого типа смотри в поле "
+            "а его спецификации в этой сессии ещё не было. Прочитай её ниже, учти при записи "
+            "и в ответе пользователю, затем повтори запись. Область применения каждого типа смотри в поле "
             "`file_patterns` его спецификации. Применяй её ко всем совпадающим файлам в этой сессии. "
             "Повторно эта спецификация не придёт.")
     more = "Спецификация приходит частями: следующая часть — при повторной попытке записи."

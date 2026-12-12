@@ -9,6 +9,7 @@
 ## Файлы
 
 - [!tools.md](!tools.md) — сводка знаний
+- [openrouter.md](openrouter.md) — OpenRouter: ключи, политики моделей, ценовые ограничения и учёт расходов.
 - [cowork.md](cowork.md) — Cowork: агентная платформа Anthropic для knowledge workers; два режима исполнения (облачный и «Only on this computer»), что работает у плагина в каждом — быстро меняющаяся среда, смотри дату замера
 - [openclaw.md](openclaw.md) — OpenClaw: open-source self-hosted автономный агент
 - [manus.md](manus.md) — Manus: автономный AI-агент (Meta), Telegram-бот
@@ -19,8 +20,8 @@
 - [obsidian.md](obsidian.md) — Obsidian как md-платформа: командная коллаборация (Relay/CRDT), agent-writable через MCP
 - [openknowledge.md](openknowledge.md) — OpenKnowledge (Inkeep): AI-native md IDE / LLM-wiki, нативный MCP для агентов, GPL-3.0
 - [web-scraping-apis.md](web-scraping-apis.md) — Web Scraping APIs: прокси-сервисы для AI
-- [meeting-transcription.md](meeting-transcription.md) — Запись и транскрибация встреч: выбор по контуру данных, механика выгрузки (push vs MCP), российский и зарубежный контуры, цены, приёмочный тест русского
-- [russian-stt-models.md](russian-stt-models.md) — STT-модели для русского: GigaAM-v3 vs Whisper vs T-one, WER-бенчмарк AlphaCephei, бэкенды, облачные API
+- [meeting-transcription.md](meeting-transcription.md) — Запись и транскрибация встреч: форматы, ручная выгрузка, получение по API/MCP и фоновая доставка. [Возможности Zoom](meeting-transcription.md#возможности-интеграции-с-zoom) — готовый VTT, webhook готовности и живой поток RTMS.
+- [russian-stt-models.md](russian-stt-models.md) — STT-модели для русского: GigaAM vs Whisper vs Parakeet vs T-one, бенчмарк AlphaCephei и второй замер на чистой речи, бэкенды, стриминг, облачные API
 - [presentations.md](presentations.md) — Презентации с AI: markdown-first (Marp, Slidev) vs визуальные генераторы (Lovable, Slider AI), сравнение, Agent Skills
 - [html-output.md](html-output.md) — HTML как слой вывода AI: markdown для хранения, HTML-артефакт для показа человеку; скиллы-роутеры, инструментарий, брендирование, безопасность/доставка
 - [claude-project.md](claude-project.md) — Claude Project: delivery-среда для клиентов SVAIB (Google Workspace коннекторы, ограничения Drive API)

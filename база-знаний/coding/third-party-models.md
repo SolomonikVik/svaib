@@ -48,7 +48,7 @@ requires_openai_auth = false
 
 - **Локальные модели** — встроенные `ollama` и `lmstudio` (флаг `--oss`) или vLLM с Responses API.
 - **LiteLLM** — официальный туториал для Codex: прокси отдаёт `/v1/responses` для любых своих провайдеров, а модели Anthropic и Gemini переводит в Chat Completions на своей стороне. Для не-OpenAI моделей Codex пишет `Model metadata for … not found. Defaulting to fallback metadata` — запросы проходят. Для долгих задач туториал советует поднять `stream_idle_timeout_ms` и ретраи.
-- **OpenRouter** — свой `/api/v1/responses`, но **stateless**: `store: true` и `previous_response_id` получают 400, история шлётся целиком. Есть гайд по Codex; ключ через `auth`-команду, иначе Codex не подтягивает каталог моделей.
+- **OpenRouter** — свой `/api/v1/responses`, но **stateless**: `store: true` и `previous_response_id` получают 400, история шлётся целиком. Есть гайд по Codex; ключ через `auth`-команду, иначе Codex не подтягивает каталог моделей. Ограничения ключей, моделей и расходов — в [OpenRouter](../tools/openrouter.md).
 - **Anthropic напрямую — нет.** OpenAI-совместимый эндпоинт Anthropic отдаёт только Chat Completions и сама Anthropic называет его не production-ready.
 
 Codex заточен под модели GPT (промпты, `apply_patch`, каталог моделей); с чужой моделью харнесс работает, но качество работы с инструментами не гарантировано.

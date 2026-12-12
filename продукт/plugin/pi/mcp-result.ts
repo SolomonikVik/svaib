@@ -1,4 +1,4 @@
-import type { SessionEntry } from "@earendil-works/pi-coding-agent";
+import type { ProjectedSessionEntry } from "@earendil-works/pi-coding-agent";
 
 const structuredLabel = "MCP structuredContent:\n";
 export const identityTool = /^mcp__(?:svaib|plugin_svaib_svaib)__(whoami|update_me)$/;
@@ -40,15 +40,18 @@ export function identityDetails(scope: string, details: unknown, envelope: unkno
   return { ...(details as object), svaibIdentityScope: scope, svaibStructuredIndex: index < 0 ? undefined : index };
 }
 
-/** Project only native MCP results and their matching call arguments. */
-export function identityHistory(branch: SessionEntry[]) {
+/** Restore only from intact native MCP results and matching calls visible to the model. */
+export function identityHistory(entries: ProjectedSessionEntry[]) {
   const history = [];
   const calls = new Map<string, { name: string; arguments: unknown }>();
-  for (const entry of branch) {
-    if (entry.type !== "message") continue;
-    const message = entry.message;
+  for (const { sourceEntry, messages } of entries) {
+    if (sourceEntry.type !== "message") continue;
+    const message = sourceEntry.message;
+    if (message.role === "assistant") calls.clear();
+    // Pi reuses the original message unchanged. A context edit omits it
+    // or substitutes a new message that may still carry native MCP metadata.
+    if (!messages.includes(message)) continue;
     if (message.role === "assistant") {
-      calls.clear();
       for (const block of message.content) {
         if (block.type === "toolCall" && identityTool.test(block.name)) calls.set(block.id, block);
       }

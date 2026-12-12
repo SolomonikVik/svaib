@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Встречи — семинар 3 · svaib</title>
+  <link rel="stylesheet" href="fonts/montserrat.css">
+  <link rel="stylesheet" href="slides.css?v=03cbb9b9">
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide cover" id="s01-cover">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <circle class="sh sh-drift" cx="20" cy="1080" r="190" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+    <path class="sh sh-spin k-yellow" d="M860 96 L920 200 L800 200 Z" fill="currentColor" opacity="0.12"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Практикум «Работаем вместе с AI»</p></header>
+    <main class="mid">
+      <div>
+        <p class="sem">Семинар 3</p>
+        <h1 data-fit><span class="ln">Встречи</span></h1>
+        <p class="sub">Как «разговоры» превратить<br> в рабочий контекст<br> для команды и <em>AI</em></p>
+      </div>
+      <img class="art" src="img/разговор-в-документы.webp" alt="Руководительница разговаривает с коллегой, а AI-партнёр показывает, как её реплика становится тезисами в рабочем документе">
+    </main>
+    <footer class="foot"><p>Ведёт <strong>Виктор Соломоник</strong></p></footer>
+  </div>
+</section>
+
+<section class="slide" id="s-participant-story" aria-labelledby="participant-story-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Практикум «Работаем вместе с AI»</p></header>
+    <main class="story-spread">
+      <div class="audit-story">
+        <h2 id="participant-story-title">Ещё неделя подписки.<br>Осталось <em>2%</em> лимита.</h2>
+        <p class="audit-lead">Участник нашей группы сам решил разобраться, на что ушёл лимит и что получилось. Вместе с агентом разобрал <strong>49 диалогов за две недели.</strong></p>
+        <p>За это время он настроил работу с данными iiko, готовил производственные документы и аналитические отчёты.</p>
+        <p>Сделал себе планировщик, который напоминает вернуться к незавершённым задачам.</p>
+        <p class="audit-next"><strong>633 техкарты проверены.</strong><br>Теперь предстоит внести исправления.</p>
+      </div>
+      <aside class="telegram-thread" aria-label="Фрагмент переписки в Telegram 3 декабря">
+        <svg class="thread-paper" viewBox="0 0 940 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="story-paper" width="245" height="210" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m28 39 43-13-15 33-8-12-20-8Zm20 8 14-13"/>
+                <path d="M168 83h28v12q0 16-14 16t-14-16Zm28 3h5q10 3 1 12h-6m-34 20h42"/>
+                <path d="M68 144h24q8 0 8 8v9q0 7-8 7h-9l-9 8v-8h-6q-7 0-7-7v-9q0-8 7-8Z"/>
+                <path d="M156 22v8m-4-4h8m-34 98v8m-4-4h8"/>
+                <circle cx="27" cy="111" r="3"/><circle cx="204" cy="167" r="3"/>
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#story-paper)"/>
+        </svg>
+        <div class="thread-head">
+          <div class="telegram-name"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="var(--teal-deep)"/><path d="M9 23.8 36.8 13c1.3-.5 2.3.3 1.9 2l-4.9 22c-.3 1.3-1.3 1.5-2.4.8l-8.3-6.2-4 3.9.7-7.5L32.6 17.3 16.9 26.4l-7.2-1.7c-.9-.2-.9-.6-.7-.9Z" fill="white"/></svg>Telegram</div>
+          <time datetime="2026-12-03">3 декабря</time>
+        </div>
+        <div class="thread-message">
+          <p class="message-author">Участник семинара</p>
+          <div class="reply-preview">
+            <p><b>Эрик</b> <time datetime="2026-12-03T11:20">11:20</time></p>
+            <q>Скажи еще, у тебя у самого какое субъективное впечатление от работы с агентом?</q>
+          </div>
+          <q class="participant-quote"><span>Я вижу реальную пользу,</span> <strong>он уже помогает<br>мне на кухне,</strong> <span>и я понимаю, что с его помощью могу реализовать один очень важный для меня проект.</span></q>
+          <time class="sent-at" datetime="2026-12-03T11:31">11:31</time>
+        </div>
+      </aside>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s02-where">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1780 120 L1830 206 L1730 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="1120" r="190" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Практикум «Работаем вместе с AI»</p></header>
+    <main class="mid">
+      <div>
+        <h2>Где мы: <em>тема 3</em> из семи</h2>
+        <p class="pg-lead">На тему — две недели: семинар, через неделю — встреча с вашей командой</p>
+      </div>
+      <div class="pg-body">
+        <ol class="pg-list">
+          <li class="pg-done"><span class="pg-n">1</span><h3>Контекст, пространство и&nbsp;моё рабочее место</h3></li>
+          <li class="pg-done"><span class="pg-n">2</span><h3>Пространство моей компании</h3></li>
+          <li class="pg-current" aria-current="step"><span class="pg-n">3</span><h3>Встречи <span class="pg-here">мы здесь</span></h3></li>
+          <li><span class="pg-n">4</span><h3>Мои показатели и&nbsp;данные</h3></li>
+          <li><span class="pg-n">5</span><h3>Менеджмент: команда и&nbsp;проекты</h3></li>
+          <li><span class="pg-n">6</span><h3>Скиллы</h3></li>
+          <li><span class="pg-n">7</span><h3>Целостное управление своим юнитом и&nbsp;агентами</h3></li>
+        </ol>
+        <div class="pg-d">
+          <p class="pg-big" aria-hidden="true">3</p>
+          <p class="pg-tag">Тема 3 · сегодня</p>
+          <h3>Встречи</h3>
+          <p>Как сохранить разговор и вместе с агентом обновить рабочие документы по итогам встречи.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s03-recap-one" data-steps="4">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1820 110 L1870 196 L1770 196 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1120" r="220" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker">Семинар 1 <span class="kd" aria-hidden="true"></span> Контекст</p></header>
+    <main class="mid">
+      <h2>Вспоминаем <em>семинар 1</em></h2>
+      <ol class="rc-cards">
+        <li data-step="1">
+          <svg class="rc-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6 H40 L50 16 V58 H16 Z"/><path d="M40 6 V16 H50"/><path d="M24 30 H42 M24 40 H42 M24 50 H34"/></svg>
+          <div><b>Контекст решает</b><p>Модель продолжает то, что ей подали: ответ зависит от того, что она прочитала</p></div>
+        </li>
+        <li data-step="2">
+          <svg class="rc-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="4"/><path d="M8 22 H56"/><path d="M18 32 H46 M18 42 H38"/></svg>
+          <div><b>Окно не резиновое</b><p>Памяти нет: перед каждым ответом она читает всё заново, лишнее мешает</p></div>
+        </li>
+        <li data-step="3">
+          <svg class="rc-ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12 H54 V40 H28 L18 50 V40 H10 Z"/><path d="M20 22 H44 M20 30 H36"/></svg>
+          <div><b>Чат — расходник</b><p>Важное живёт в файлах пространства</p></div>
+        </li>
+        <li class="rc-key" data-step="4">
+          <svg class="rc-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="32" width="30" height="22" rx="3" transform="rotate(-8 25 43)"/><rect x="24" y="22" width="30" height="22" rx="3" transform="rotate(10 39 33)"/><rect x="14" y="8" width="30" height="22" rx="3" transform="rotate(-4 29 19)"/></svg>
+          <div><b>Куча файлов не решает</b><p>Нужен порядок, понятный и вам, и агенту</p></div>
+        </li>
+      </ol>
+    </main>
+    <footer class="foot"><p class="rc-today" data-step="4">На втором семинаре разобрали, <em>как навести этот порядок</em></p></footer>
+  </div>
+</section>
+
+<section class="slide" id="s04-recap-two" data-steps="3" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Семинар 2 <span class="kd" aria-hidden="true"></span> Пространство компании</p></header>
+    <main class="mid">
+      <h2>Вспоминаем <em>семинар 2</em></h2>
+      <div class="space-map">
+        <div class="objects">
+          <h3>Объекты управления</h3>
+          <ul class="object-row">
+            <li>Компания</li>
+            <li class="marketing">Маркетинг</li>
+            <li>Продажи</li>
+          </ul>
+        </div>
+        <div class="branches" data-step="1">
+          <svg class="fork" viewBox="0 0 1496 80" aria-hidden="true">
+            <path d="M748 0 V12 Q748 39 721 39 H382 Q356 39 356 65 V80 M748 12 Q748 39 775 39 H1114 Q1140 39 1140 65 V80"/>
+          </svg>
+          <div class="branch-pair">
+            <div class="branch">
+              <h3>Обзорные файлы</h3>
+              <ul class="entries">
+                <li>Какая у отдела цель <code>_вводная.md</code></li>
+                <li>Что в работе <code>_делаем.md</code></li>
+                <li class="decision">Что решили и почему <code>_решения.md</code></li>
+              </ul>
+            </div>
+            <div class="branch">
+              <h3>Папки управления</h3>
+              <ul class="entries">
+                <li>Стратегия</li>
+                <li>Показатели</li>
+                <li class="project">Проекты <span class="project-file" data-step="2"><span aria-hidden="true">→</span> Запуск сайта</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="recall-query" data-step="3">«Что решили про…?»</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s05-question">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Семинар 3 <span class="kd" aria-hidden="true"></span> Встречи</p></header>
+    <main class="mid">
+      <div class="question-copy">
+        <p>Вспомните последнюю планёрку, собеседование или переговоры.</p>
+        <h2>Если там договорились<br>о чём-то новом, <em>откуда<br>агент это узнает?</em></h2>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s06-route" data-steps="4" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Семинар 3 <span class="kd" aria-hidden="true"></span> Встречи</p></header>
+    <main class="mid">
+      <h2>Как разговор <em>меняет форму</em></h2>
+      <div class="workbench">
+        <div class="captions" aria-live="polite">
+          <div class="caption" data-scene="0">
+            <h3>Разговор</h3>
+            <p>На встрече обсуждаем идеи, принимаем решения, берёмся за задачи. После неё остаётся то, что каждый запомнил или успел записать.</p>
+          </div>
+          <div class="caption" data-scene="1">
+            <h3>Запись</h3>
+            <p>Теперь разговор можно найти и прослушать. Вместе с записью сохраняем материалы, которые обсуждали.</p>
+          </div>
+          <div class="caption" data-scene="2">
+            <h3>Транскрипт</h3>
+            <p>Видно, кто что сказал. К нужной реплике можно вернуться, не переслушивая всю встречу.</p>
+          </div>
+          <div class="caption" data-scene="3">
+            <h3>Саммари<br>встречи</h3>
+            <p>Собираем итоги по темам. Участникам отправляем короткий протокол с договорённостями.</p>
+          </div>
+          <div class="caption" data-scene="4">
+            <h3>Рабочие<br>документы</h3>
+            <p>Сама встреча остаётся в своей папке. Её итоги могут обновить и описание продукта, и материалы маркетинга.</p>
+          </div>
+        </div>
+
+        <div class="work">
+          <!-- Розовая строка в конце SVG — один и тот же фрагмент разговора на всех пяти этапах. -->
+          <svg class="artifact" viewBox="0 0 880 500" aria-hidden="true">
+            <defs>
+              <!-- Сквозные герои этой презентации. Образец пары — иллюстрация на слайде «Записать встречу» (s07-record). -->
+              <image id="route-colleagues" href="img/герои-разговора.webp" width="1774" height="887"/>
+              <pattern id="route-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+                <circle cx="5" cy="5" r="1.8" fill="var(--tint-edge)"/>
+              </pattern>
+            </defs>
+            <path d="M60 395C7 286 62 122 196 76C337 28 510 35 671 81C797 118 862 207 839 325C816 440 648 470 468 458C299 447 141 485 60 395Z" fill="var(--tint-soft)"/>
+            <path d="M654 56H835V175H654Z" fill="url(#route-dots)"/>
+            <circle cx="139" cy="102" r="34" fill="var(--yellow)"/>
+            <g class="object" data-scene="0">
+              <path d="M88 66H372Q400 66 400 94V164Q400 192 372 192H247L224 222L225 192H88Q60 192 60 164V94Q60 66 88 66Z" fill="var(--card)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M478 66H794Q822 66 822 94V164Q822 192 794 192H661L666 222L635 192H478Q450 192 450 164V94Q450 66 478 66Z" fill="var(--ink)"/>
+              <g font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle">
+                <text x="230" y="116" fill="var(--ink)"><tspan textLength="164" lengthAdjust="spacingAndGlyphs">Сделает</tspan><tspan x="230" y="166" font-size="34" font-weight="600">к пятнице</tspan></text>
+                <text x="636" y="116" fill="var(--card)"><tspan textLength="182" lengthAdjust="spacingAndGlyphs">Подумаю</tspan><tspan x="636" y="166" font-size="34" font-weight="600">до конца недели</tspan></text>
+              </g>
+              <rect x="545" y="125" width="182" height="6" rx="3" fill="var(--pink)"/>
+              <svg x="79" y="211" width="282" height="253" viewBox="0 50 887 803">
+                <use href="#route-colleagues"/>
+              </svg>
+              <svg x="539" y="211" width="282" height="253" viewBox="887 50 887 803">
+                <use href="#route-colleagues"/>
+              </svg>
+            </g>
+            <g class="object" data-scene="1">
+              <rect x="90" y="117" width="700" height="265" rx="40" fill="var(--ink)"/>
+              <circle cx="142" cy="162" r="11" fill="var(--pink)"/>
+              <text x="168" y="172" class="art-label" fill="var(--tint-soft)">Запись встречи</text>
+              <g class="signal">
+              <path d="M132 257H746" stroke="var(--tint-edge)" stroke-width="3" opacity="0.3"/>
+              <path class="stroke" stroke="var(--tint-edge)" stroke-width="8" d="M138 250v14m15-21v27m15-45v63m15-82v103m15-72v39m15-53v68m15-97v127m15-102v80m15-62v40m15-67v89m15-110v133m15-113v93m15-65v36m15-57v79m15-98v114m15-88v60m15-42v23"/>
+              <path class="stroke" stroke="var(--pink)" stroke-width="8" d="M404 231v52m15-75v101m15-119v136m15-107v83m15-65v39m15-72v107m15-128v148m15-112v76m15-57v38"/>
+              <path class="stroke" stroke="var(--tint-edge)" stroke-width="8" d="M539 226v65m15-82v99m15-122v143m15-109v75m15-53v28m15-43v62m15-77v93m15-112v130m15-85v42m15-59v77m15-97v116m15-85v55m15-41v22m15-17v14"/>
+              </g>
+            </g>
+            <g class="object" data-scene="2">
+              <path d="M201 77L664 66L683 407L220 431Z" fill="var(--tint-edge)"/>
+              <path d="M169 52H625L680 107V427H169Z" fill="var(--card)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M625 53V106H678" fill="var(--tint)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+              <text x="216" y="117" class="art-title">Транскрипт</text>
+              <path d="M215 142H627" stroke="var(--line)" stroke-width="3"/>
+              <circle cx="228" cy="184" r="14" fill="var(--teal)"/>
+              <circle cx="228" cy="250" r="14" fill="var(--pink)"/>
+              <circle cx="228" cy="326" r="14" fill="var(--teal)"/>
+              <g class="stroke" stroke="var(--tint-edge)" stroke-width="10"><path d="M265 177H532M265 200H609M265 318H602M265 342H482"/></g>
+              <text x="262" y="257" class="art-quote">Берём вот этот вариант</text>
+            </g>
+            <g class="object" data-scene="3">
+              <path d="M144 84L591 58L614 381L165 417Z" fill="var(--teal-deep)"/>
+              <rect x="131" y="50" width="489" height="344" rx="9" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+              <text x="174" y="113" class="art-title">Итоги встречи</text>
+              <path d="M172 135H566" stroke="var(--tint)" stroke-width="3"/>
+              <text x="175" y="189" class="art-label" fill="var(--ink)">Решения</text>
+              <text x="175" y="226" class="art-detail">Какой вариант выбрали</text>
+              <text x="175" y="279" class="art-label" fill="var(--ink)">Задачи</text>
+              <path class="stroke" d="M178 308H376" stroke="var(--tint-edge)" stroke-width="11"/>
+              <g class="envelope"><g transform="rotate(6 640 325)">
+                <rect x="474" y="270" width="291" height="126" rx="8" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="3"/>
+                <path d="M495 290L518 304L540 290M495 290H540V320H495Z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+                <text x="496" y="360" class="art-label" fill="var(--ink)">Протокол</text>
+              </g></g>
+            </g>
+            <g class="object" data-scene="4">
+              <rect x="318" y="43" width="244" height="69" rx="14" fill="var(--ink)"/>
+              <text x="440" y="89" class="art-label" text-anchor="middle" fill="var(--card)">Итоги встречи</text>
+              <path class="stroke branches" d="M440 115V155H230V215M440 155H657V215" fill="none" stroke="var(--teal-deep)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M219 201l11 15 11-15m405 0 11 15 11-15" fill="none" stroke="var(--teal-deep)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M56 235Q56 224 69 224H197L222 249H405Q419 249 419 263V416H56Z" fill="var(--tint-edge)"/>
+              <path d="M475 235Q475 224 488 224H625L650 249H810Q823 249 823 263V416H475Z" fill="var(--yellow)"/>
+              <rect x="67" y="261" width="342" height="145" rx="9" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="486" y="261" width="326" height="145" rx="9" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+              <text x="89" y="314" class="art-title">Продукт</text>
+              <text x="507" y="314" class="art-title">Маркетинг</text>
+              <text x="89" y="348" class="art-detail">Описание продукта</text>
+              <text x="89" y="380" class="art-detail">Выбранный вариант</text>
+              <text x="507" y="352" class="art-detail">Находка для маркетинга</text>
+              <path class="stroke" d="M510 378H712" stroke="var(--tint-edge)" stroke-width="10"/>
+            </g>
+            <rect class="thread" x="148" y="125" width="164" height="6" rx="3" fill="var(--pink)"/>
+          </svg>
+
+        </div>
+      </div>
+      <nav class="route-nav" aria-label="Как разговор меняет форму">
+        <button type="button" data-route-step="0">Разговор</button>
+        <button type="button" data-route-step="1">Запись</button>
+        <button type="button" data-route-step="2">Транскрипт</button>
+        <button type="button" data-route-step="3">Саммари встречи</button>
+        <button type="button" data-route-step="4">Рабочие документы</button>
+      </nav>
+    </main>
+  </div>
+</section>
+
+<section class="slide divider" id="s07-record" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">01</p>
+        <h2>Записать встречу</h2>
+      </div>
+      <img class="art" src="img/запись-планерки.webp" alt="Участница планёрки нажимает кнопку записи на телефоне между ней и собеседником">
+    </main>
+    <footer class="foot">
+      <ol class="divider-tiles" aria-label="Как разговор меняет форму">
+        <li class="done">Разговор</li>
+        <li aria-current="step">Запись</li>
+        <li>Транскрипт</li>
+        <li>Саммари встречи</li>
+        <li>Рабочие документы</li>
+      </ol>
+    </footer>
+  </div>
+</section>
+
+<section class="slide rec-slide" id="s08-recording-methods" aria-labelledby="s08-recording-methods-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top">
+      <p class="brand">sv<span>ai</span>b<span>.</span></p>
+      <p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Записать встречу</p>
+    </header>
+    <main class="rec-main">
+      <h2 id="s08-recording-methods-title">
+        <span class="rec-overview-title"><em>Четыре способа</em> записать встречу</span>
+        <span class="rec-detail-title">Запись <em>в сервисе звонка</em></span>
+      </h2>
+      <div class="rec-methods" role="group" aria-label="Способы записи встречи">
+        <div>
+          <span>Онлайн</span>
+          <ul aria-label="Онлайн">
+            <li>В сервисе звонка<small>Кнопка записи в окне встречи</small></li>
+            <li>Приложение на компьютере<small>Пишет звук с вашего устройства</small></li>
+            <li>Бот по ссылке<small>Заходит в звонок как участник</small></li>
+          </ul>
+        </div>
+        <div>
+          <span>Очно</span>
+          <ul aria-label="Очно">
+            <li>Диктофон<small>В телефоне или отдельное устройство</small></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec-native" data-step="2">
+        <p class="rec-native-notice">Участники видят, что идёт запись.</p>
+        <div><h3>Zoom</h3><p>Организатор может разрешить участнику записать звонок. При записи на компьютер сохранятся видео и отдельный аудиофайл.</p></div>
+        <div><h3>Контур.Толк</h3><p>Запись включает участник с нужными правами. Облачное видео можно скачать из раздела «Артефакты».</p></div>
+      </div>
+    </main>
+    <footer class="rec-foot" data-step="2"><p>Если встречу созвал клиент, заранее договоритесь, <strong>кто включит запись и пришлёт файл.</strong></p></footer>
+  </div>
+</section>
+
+<section class="slide rec-slide" id="s09-recording-app" aria-labelledby="s09-recording-app-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top">
+      <p class="brand">sv<span>ai</span>b<span>.</span></p>
+      <p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Записать встречу</p>
+    </header>
+    <main class="rec-main">
+      <h2 id="s09-recording-app-title">Приложение <em>на компьютере</em></h2>
+      <div class="rec-methods" role="group" aria-label="Способы записи встречи">
+        <div><span>Онлайн</span><ul aria-label="Онлайн"><li>В сервисе звонка</li><li aria-current="true">Приложение на компьютере</li><li>Бот по ссылке</li></ul></div>
+        <div><span>Очно</span><ul aria-label="Очно"><li>Диктофон</li></ul></div>
+      </div>
+      <div class="rec-desktop">
+        <div class="rec-desktop-lead">
+          <h3>Вы запускаете приложение сами</h3>
+          <p>Оно получает звук звонка и микрофона. В списке участников никто новый не появляется.</p>
+        </div>
+        <dl class="rec-products">
+          <div data-step="1"><dt>MacWhisper Pro <small>Mac</small></dt><dd>Так пишет Виктор. После встречи можно открыть запись и прослушать нужную реплику.</dd></div>
+          <div data-step="2"><dt>Vibe <small>Windows</small></dt><dd>Захватывает звук звонка и микрофона на компьютере.</dd></div>
+          <div data-step="3"><dt>Granola <small>Mac и Windows</small></dt><dd>По ходу встречи составляет транскрипт. После звонка остаются только текст и заметки.</dd></div>
+        </dl>
+      </div>
+    </main>
+    <footer class="rec-foot"><p>Перед началом <strong>предупредите собеседников</strong> и договоритесь, где можно хранить запись.</p></footer>
+  </div>
+</section>
+
+<section class="slide rec-slide" id="s10-recording-bot" aria-labelledby="s10-recording-bot-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top">
+      <p class="brand">sv<span>ai</span>b<span>.</span></p>
+      <p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Записать встречу</p>
+    </header>
+    <main class="rec-main">
+      <h2 id="s10-recording-bot-title"><em>Бот</em> на встрече</h2>
+      <div class="rec-methods" role="group" aria-label="Способы записи встречи">
+        <div><span>Онлайн</span><ul aria-label="Онлайн"><li>В сервисе звонка</li><li>Приложение на компьютере</li><li aria-current="true">Бот по ссылке</li></ul></div>
+        <div><span>Очно</span><ul aria-label="Очно"><li>Диктофон</li></ul></div>
+      </div>
+      <div class="rec-bot-flow" aria-label="Как бот попадает на встречу">
+        <span>Передаёте боту ссылку</span><i aria-hidden="true">→</i>
+        <span>Если есть зал ожидания, организатор впускает бота</span><i aria-hidden="true">→</i>
+        <strong>Все видят его в списке участников</strong>
+      </div>
+      <ul class="rec-bots" data-step="1" aria-label="Примеры сервисов">
+        <li>mymeet.ai</li><li>Fireflies</li><li>tl;dv</li>
+      </ul>
+    </main>
+    <footer class="rec-foot"><p>Если звонок организует другая компания, <strong>согласуйте приглашение внешнего бота.</strong></p></footer>
+  </div>
+</section>
+
+<section class="slide rec-slide" id="s11-recording-room" aria-labelledby="s11-recording-room-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top">
+      <p class="brand">sv<span>ai</span>b<span>.</span></p>
+      <p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Записать встречу</p>
+    </header>
+    <main class="rec-main">
+      <h2 id="s11-recording-room-title">Если встречаемся <em>лично</em></h2>
+      <div class="rec-methods" role="group" aria-label="Способы записи встречи">
+        <div><span>Онлайн</span><ul aria-label="Онлайн"><li>В сервисе звонка</li><li>Приложение на компьютере</li><li>Бот по ссылке</li></ul></div>
+        <div><span>Очно</span><ul aria-label="Очно"><li aria-current="true">Диктофон</li></ul></div>
+      </div>
+      <div class="rec-devices">
+        <div><h3>Диктофон в телефоне</h3><p>Запишите разговор на телефон, затем перенесите аудиофайл на компьютер.</p></div>
+        <div><h3>Отдельный диктофон</h3><p>Например, Plaud. Из его приложения можно выгрузить запись в MP3 или WAV.</p></div>
+      </div>
+      <div class="rec-case" data-step="1">
+        <div class="rec-case-duration"><b>4 часа</b><span>Виктор и Эрик обсуждали продукт у доски</span></div>
+        <div class="rec-case-result">
+          <h3>Два аудиофайла <em>+</em> фото доски</h3>
+          <p>Телефон сохранил разговор. На фотографии видно, какую схему обсуждали.</p>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</section>
+
+<section class="slide rec-slide" id="s12-recording-result" aria-labelledby="s12-recording-result-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top">
+      <p class="brand">sv<span>ai</span>b<span>.</span></p>
+      <p class="kicker"><b>01</b><span class="kd" aria-hidden="true"></span>Записать встречу</p>
+    </header>
+    <main class="rec-main">
+      <h2 id="s12-recording-result-title" class="rec-bridge">Запись встречи <span aria-hidden="true">→</span> <em>Транскрипт</em></h2>
+      <p class="rec-bridge-text">Для разбора встречи агенту нужен текст. Многие сервисы сами расшифровывают разговор.</p>
+    </main>
+    <footer class="rec-foot"><a href="../../../docs/instructions/transcription.md" target="_blank" rel="noopener">Как расшифровать запись ↗</a><small class="rec-demo" data-step="1"><b>MacWhisper</b> Открыть запись утренней встречи с Эриком</small></footer>
+  </div>
+</section>
+
+<section class="slide divider" id="s13-transcript">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div><p class="num">02</p><h2>Превратить запись в транскрипт</h2></div>
+      <img class="art" src="img/реплика-в-транскрипте.webp" alt="Двое коллег смотрят на ноутбук. Героиня указывает на выделенную строку транскрипта.">
+    </main>
+    <footer class="foot">
+      <ol class="divider-tiles" aria-label="Как разговор меняет форму">
+        <li class="done">Разговор</li><li class="done">Запись</li><li aria-current="step">Транскрипт</li><li>Саммари встречи</li><li>Рабочие документы</li>
+      </ol>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" id="s14-transcript-speech" data-steps="2" aria-labelledby="speech-title">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd"></span>Транскрипт</p></header>
+    <main class="tx-main">
+      <h2 id="speech-title">Как речь становится <em>текстом?</em></h2>
+      <div class="speech-flow">
+        <div class="speech-audio">
+          <p class="tx-caption">Утренняя планёрка</p>
+          <h3>Виктор и Эрик</h3>
+          <svg viewBox="0 0 252 85" aria-hidden="true"><path d="M8 38v9m12-19v29m12-37v45m12-39v32m12-47v62m12-55v47m12-33v20m12-26v32m12-48v64m12-73v81m12-57v34m12-29v23m12-36v49m12-55v62m12-47v31m12-28v22m12-32v42m12-36v30m12-22v12m12-9v6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+        </div>
+        <span class="speech-arrow" aria-hidden="true" data-step="1">→</span>
+        <div class="speech-output" data-step="1">
+          <p class="tx-caption">Эрик <time>10:29</time></p>
+          <p>«Надеюсь, сегодня к вечеру тебе закину все вводные…»</p>
+        </div>
+      </div>
+      <div class="speech-models" data-step="2">
+        <h3>Как работает приложение</h3>
+        <p>Слова в записи распознаёт модель, например <b>Whisper</b> или <b>Parakeet</b>. Она может работать прямо на вашем компьютере или в облаке. Во втором случае приложение отправляет звук на сервер.</p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s15-transcript-models" data-steps="1" aria-labelledby="model-choice-title">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd"></span>Транскрипт</p></header>
+    <main class="tx-main">
+      <h2 id="model-choice-title">Как выбрать <em>модель?</em></h2>
+      <p class="compare-subtitle">Ошибки распознавания русской речи, % по словам. Меньше — точнее.</p>
+      <table aria-label="Ошибки распознавания слов в замере AlphaCephei">
+        <thead><tr><th scope="col">Модель</th><th scope="col">Дальний микрофон</th><th scope="col" class="support-score">Звонки в поддержку</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GigaAM2 CTC + LM <small>Сбер</small></th><td>4,1%</td><td class="support-score">12,4%</td></tr>
+          <tr><th scope="row">Parakeet TDT v3 <small>NVIDIA</small></th><td>7,6%</td><td class="support-score">29,4%</td></tr>
+          <tr><th scope="row">Whisper large-v3 <small>OpenAI</small></th><td>17,6%</td><td class="support-score">26,8%</td></tr>
+        </tbody>
+      </table>
+    </main>
+    <footer class="tx-foot"><a href="https://alphacephei.com/nsh/2025/04/18/russian-models.html" target="_blank" rel="noopener">Замер AlphaCephei · 2025 ↗</a></footer>
+  </div>
+</section>
+
+<section class="slide" id="s16-transcript-price" data-steps="3" aria-labelledby="transcript-price-title">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>02</b><span class="kd"></span>Транскрипт</p></header>
+    <main class="tx-main">
+      <h2 id="transcript-price-title"><span class="case-heading">Сколько <em>стоил сервис?</em></span><span class="artifact-heading">Теперь разговор <em>можно найти</em></span></h2>
+      <div class="price-fragment">
+        <div class="time-marker"><time>58:52</time><span></span></div>
+        <div><p class="tx-caption">В транскрипте</p><p class="raw-quote">«…платим 1300 в год»</p></div>
+      </div>
+      <div class="price-readings">
+        <div class="amount-read" data-step="1"><p class="tx-caption">Как поняли при оценке цены</p><strong>1,3 млн ₽</strong><p>в год</p></div>
+        <div class="amount-heard" data-step="2"><p class="tx-caption">Виктор переслушал запись</p><strong>«Тысяч триста»</strong><p>Около 300 тысяч рублей в год</p></div>
+      </div>
+      <div class="verify-note" data-step="2">
+        <h3>Человек в петле <span>(HITL)</span></h3>
+        <p>Даже точная модель может пропустить слово или исказить сумму.</p>
+      </div>
+      <div class="meeting-space">
+        <div class="meeting-location">
+          <h3>Пространство svaib</h3>
+          <ul class="folder-tree" aria-label="Путь к транскрипту">
+            <li><span class="folder-name">продукт</span>
+              <ul><li><span class="folder-name">_встречи</span>
+                <ul><li><span class="folder-name">2026-12-02_daily-sync</span>
+                  <ul><li><b class="selected-file">транскрипт.md</b></li></ul>
+                </li></ul>
+              </li></ul>
+            </li>
+          </ul>
+        </div>
+        <article class="transcript-file" aria-label="Найденная реплика из транскрипта">
+          <header><h3>Утренняя планёрка</h3><p>2 декабря</p></header>
+          <p class="search-term"><span aria-hidden="true"></span>Поиск по слову <b>«вводные»</b></p>
+          <div class="found-passage">
+            <p><b>Эрик</b><time>10:29</time></p>
+            <blockquote>«Надеюсь, сегодня к вечеру тебе закину все <mark>вводные</mark>…»</blockquote>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide divider" id="s17-summary" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div><p class="num">03</p><h2>Превратить транскрипт в саммари</h2></div>
+      <img class="art" src="img/монтажная-разговора.webp" alt="В монтажной мужчина прокручивает длинную ленту разговора, женщина соединяет два фрагмента.">
+    </main>
+    <footer class="foot">
+      <ol class="divider-tiles" aria-label="Как разговор меняет форму">
+        <li class="done">Разговор</li><li class="done">Запись</li><li class="done">Транскрипт</li><li aria-current="step">Саммари встречи</li><li>Рабочие документы</li>
+      </ol>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" id="s18-summary-context" data-steps="1" aria-labelledby="summary-context-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd"></span>Саммари встречи</p></header>
+    <main class="sm-main">
+      <h2 id="summary-context-title">«Что <em>решили</em> про…?»</h2>
+      <p class="sm-sub">О схеме пространства · планёрка продукта 27 ноября</p>
+      <div class="context-pair">
+        <div class="context-amount">
+          <div class="sm-before"><p class="sm-label">Весь транскрипт</p><strong>30 017</strong></div>
+          <div class="sm-after"><p class="sm-label">Саммари встречи</p><strong>4 299</strong></div>
+          <p class="unit">токенов <span class="previous-count sm-after">из 30 017</span></p>
+          <div class="volume-rail" aria-hidden="true"><span></span></div>
+          <p class="volume-note sm-before">Для разбора агент читает весь разговор.</p>
+          <p class="volume-note sm-after">К следующей планёрке агент берёт из саммари главное. В окне контекста остаётся место для цели проекта, текущих задач и новых вопросов.</p>
+        </div>
+        <article class="context-paper">
+          <div class="sm-before">
+            <p class="paper-type">Транскрипт</p>
+            <p class="paper-line"><time>13:25</time> А покажи, что там у нас выше, ниже.</p>
+            <p class="paper-line"><time>13:31</time> Давай, да.</p>
+            <p class="paper-line"><time>13:32</time> Единая схема пространства. […] я ее пока беру на себя […]</p>
+            <p class="paper-line"><time>13:43</time> Да, я видел, что у тебя много апдейтов.</p>
+          </div>
+          <div class="sm-after">
+            <p class="paper-type">Продукт <i>›</i> Встречи <i>›</i> Саммари</p>
+            <h3>Схема пространства</h3>
+            <div class="context-decision"><span>Решение</span><p>Единую схему пространства пока ведёт Виктор.</p></div>
+            <p class="back-to-words">Нужны точные слова — агент открывает исходную реплику.</p>
+            <p class="source-time">Часть 1 · 13:32</p>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="sm-path" aria-label="Как разбираем встречу"><span>Транскрипт</span><i>→</i> Вытянуть суть <i>→</i> Разложить по сущностям <i>→</i> Проверить</footer>
+  </div>
+</section>
+
+<section class="slide" id="s19-summary-uses" data-steps="1" aria-labelledby="summary-uses-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd"></span>Саммари встречи</p></header>
+    <main class="sm-main">
+      <h2 id="summary-uses-title">Зачем раскладывать <em>по сущностям?</em></h2>
+      <div class="uses-spread">
+        <div class="digest">
+          <p>Короткая выжимка помогает вспомнить, <strong>о чём говорили.</strong></p>
+        </div>
+        <div class="uses-outcome" data-step="1">
+          <p>Разбор по сущностям показывает, <strong>что с этим делать дальше.</strong></p>
+          <ul class="uses-list">
+            <li><b>Идею</b> можно обсудить.</li>
+            <li>На <b>решение</b> можно опереться.</li>
+            <li>У <b>задачи</b> можно проверить выполнение.</li>
+            <li>К <b>открытому вопросу</b> нужно вернуться.</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s20-summary-dictionary" data-steps="3" aria-labelledby="summary-dictionary-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd"></span>Саммари встречи</p></header>
+    <main class="sm-main">
+      <h2 id="summary-dictionary-title"><span class="dict-intro">Словарь <em>управленческих сущностей</em></span><span class="dict-quiz">Решение или <em>задача?</em></span></h2>
+      <div class="dict-intro">
+        <p class="sm-sub">Словарь помогает человеку и агенту одинаково понимать, что прозвучало на встрече.</p>
+        <dl class="lexicon">
+          <div><dt>Решение</dt><dd>Из чего договорились исходить.</dd></div>
+          <div><dt>Задача</dt><dd>Кто и что взялся сделать.</dd></div>
+          <div><dt>Идея</dt><dd>Что можно попробовать.</dd></div>
+          <div><dt>Инсайт</dt><dd>Что мы поняли и как это меняет наш взгляд.</dd></div>
+          <div><dt>Факт</dt><dd>Что известно и можно проверить.</dd></div>
+          <div><dt>Запрос</dt><dd>Что кому-то нужно.</dd></div>
+          <div><dt>Риск</dt><dd>Что может пойти плохо.</dd></div>
+          <div><dt>Открытый вопрос</dt><dd>На что пока нет ответа.</dd></div>
+        </dl>
+      </div>
+      <div class="dict-quiz">
+        <div class="quiz-grid">
+          <div class="quiz-item"><p class="quiz-quote">«Решили купить морковку»</p><div class="quiz-answer" data-step="2"><h3>Задача</h3><p>Морковку купили — дело закрыто.</p></div></div>
+          <div class="quiz-item"><p class="quiz-quote">«Решили начать заниматься спортом»</p><div class="quiz-answer" data-step="2"><h3>Решение</h3><p>Первая тренировка прошла. Принятый курс продолжает действовать.</p></div></div>
+        </div>
+      </div>
+    </main>
+    <footer class="quiz-takeaway" data-step="3"><p>Что останется <em>после первого действия?</em></p></footer>
+  </div>
+</section>
+
+<section class="slide" id="s21-summary-records" data-steps="1" aria-labelledby="summary-records-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd"></span>Саммари встречи</p></header>
+    <main class="sm-main">
+      <h2 id="summary-records-title">Как это выглядит <em>в саммари?</em></h2>
+      <div class="review-spread">
+        <article class="review-paper">
+          <p class="paper-type">Саммари · 1 декабря</p>
+          <h3>Подготовка семинара</h3>
+          <p class="review-lead">Обсудили, как получать текст звонка и где показывать подсказки агента.</p>
+          <dl class="record-lines">
+            <div class="decision-line"><dt>Решение</dt><dd>Подсказки показываем в обычном чате BB.</dd></div>
+            <div><dt>Задача</dt><dd>Эрик проверит получение текста после звонка и во время него в Zoom и Контур.Толке.</dd></div>
+            <div><dt>Открытый вопрос</dt><dd>Можно ли запустить разбор по готовому тексту Zoom и Контур.Толка и получать текст ещё во время звонка?</dd></div>
+          </dl>
+        </article>
+        <aside class="source-note" data-step="1">
+          <p class="sm-label">Решение в транскрипте</p>
+          <p class="speaker"><time>85:35</time> Виктор</p><p class="source-quote">«Пока просто чат я предлагаю…»</p>
+          <p class="speaker"><time>86:01</time> Эрик</p><p class="source-quote">«Хорошо, принято».</p>
+          <p class="human-check">Если из реплик неясно, что решили, агент уточняет у руководителя.</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s22-summary-check" data-steps="3" aria-labelledby="summary-check-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>03</b><span class="kd"></span>Саммари встречи</p></header>
+    <main class="sm-main">
+      <h2 id="summary-check-title">
+        <span class="hitl-stage" aria-describedby="hitl-footnote">HITL<sup>*</sup> = что <em>проверяет человек?</em></span>
+        <span class="summary-stage"><em>Саммари</em> остаётся в папке встречи</span>
+        <span class="protocol-stage">Участникам можно отправить <em>протокол</em></span>
+      </h2>
+      <div class="check-spread">
+        <div class="meeting-folder" data-step="2">
+          <p class="folder-tab">продукт / _встречи / 2026-12-02_daily-sync</p>
+          <div class="folder-body">
+            <h3>Утренняя планёрка <span>2 декабря</span></h3>
+            <p class="transcript-row">транскрипт.md</p>
+          </div>
+        </div>
+        <div class="check-paper">
+          <h3 class="paper-heading"><span class="draft">Черновик</span><span class="verified">Проверенное саммари</span></h3>
+          <p class="saved-file-name">саммари.md</p>
+          <div class="paper-strokes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="check-seal" aria-hidden="true"><span class="draft">?</span><span class="verified">✓</span></p>
+        </div>
+        <div class="check-reading">
+          <p>Агент сверяет выводы с записью.</p>
+          <p>Если осталось неясно, <b>что решили</b> или <b>кто взял задачу</b>, он задаёт вопрос.</p>
+          <div class="human-answer" data-step="1">
+            <p><strong>Вы подтверждаете или поправляете.</strong></p>
+            <p>Так черновик становится проверенным саммари.</p>
+          </div>
+        </div>
+        <aside class="protocol-copy" data-step="3" aria-label="Протокол для участников">
+          <article class="protocol-sheet">
+            <h3>Протокол встречи</h3>
+            <p class="protocol-recipients">Виктор и Эрик · 2 декабря</p>
+            <p class="protocol-section">Решения и договорённости</p>
+            <blockquote>«Кейсы клиента разбираем и отвечаем на его вопросы прямо на семинаре, без отдельного созвона».</blockquote>
+          </article>
+          <p class="protocol-note">Вы выбираете, кому отправить протокол, и подтверждаете текст.</p>
+        </aside>
+      </div>
+    </main>
+    <footer class="hitl-stage">
+      <p id="hitl-footnote">* Human-in-the-loop — «человек в петле».</p>
+    </footer>
+  </div>
+</section>
+
+<section class="slide divider" id="s23-documents" aria-labelledby="documents-title" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div><p class="num">04</p><h2 id="documents-title">Обновить документы в пространстве</h2></div>
+      <svg class="art" viewBox="0 0 720 720" role="img" aria-label="Из саммари встречи решение попадает в журнал решений, а задача — в текущие задачи">
+        <g fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round">
+          <path d="M360 306v58H177v65 M360 364h183v65"/>
+          <path d="m165 413 12 16 12-16m342 0 12 16 12-16"/>
+        </g>
+        <g transform="rotate(-4 360 207)">
+          <rect x="197" y="96" width="342" height="217" rx="11" fill="var(--tint-edge)"/>
+          <path d="M184 82h290l45 46v168H184z" fill="var(--card)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M474 82v46h45" fill="var(--tint)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+          <text x="216" y="159" class="drawing-label">Саммари</text>
+          <path d="M218 196h218m-218 35h158" stroke="var(--tint-edge)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M218 261h190" stroke="var(--pink)" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linejoin="round">
+          <path d="M51 451h209l35 35v146H51z" fill="var(--card)"/>
+          <path d="M260 451v35h35z" fill="var(--tint-edge)"/>
+          <path d="M418 451h207l35 35v146H418z" fill="var(--card)"/>
+          <path d="M625 451v35h35z" fill="var(--yellow)"/>
+        </g>
+        <g class="drawing-label" text-anchor="middle"><text x="171" y="565">Решения</text><text x="540" y="565">Задачи</text></g>
+        <path d="M83 594h141m229 0h137" stroke="var(--tint-edge)" stroke-width="8" stroke-linecap="round"/>
+        <circle class="ai-breathe" cx="360" cy="364" r="12" fill="var(--pink)"/>
+      </svg>
+    </main>
+    <footer class="foot"><ol class="divider-tiles" aria-label="Как разговор меняет форму">
+      <li class="done">Разговор</li><li class="done">Запись</li><li class="done">Транскрипт</li><li class="done">Саммари встречи</li><li aria-current="step">Рабочие документы</li>
+    </ol></footer>
+  </div>
+</section>
+
+<section class="slide" id="s24-object-files" data-steps="1" aria-labelledby="object-files-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd"></span>Рабочие документы</p></header>
+    <main class="docs-main">
+      <h2 id="object-files-title">Как устроено <em>пространство</em></h2>
+      <div class="object-board">
+        <div class="object-index">
+          <h3>Объекты управления</h3>
+          <ul><li>Компания</li><li class="selected-object">Продукт</li><li>Маркетинг</li><li>Проект</li></ul>
+        </div>
+        <div class="folder-bridge" aria-hidden="true"></div>
+        <div class="open-folder">
+          <div class="folder-title">Папка продукта</div>
+          <dl class="overview-files">
+            <div><dt>_вводная.md</dt><dd>Что за продукт, кто отвечает</dd></div>
+            <div class="target-file"><dt>_делаем.md</dt><dd>Текущие задачи и открытые вопросы</dd></div>
+            <div class="target-file"><dt>_планы.md</dt><dd>Планы и идеи на потом</dd></div>
+            <div class="target-file"><dt>_решения.md</dt><dd>Что решили и почему</dd></div>
+            <div><dt>_хроника.md</dt><dd>Что произошло и когда</dd></div>
+          </dl>
+        </div>
+      </div>
+    </main>
+    <footer class="docs-foot"><span class="before-board">У каждого объекта своя папка. Человек и AI читают одни и те же файлы.</span><span data-step="1">Текущие задачи, планы и решения хранятся в разных файлах.</span></footer>
+  </div>
+</section>
+
+<section class="slide" id="s25-outcome-address" data-steps="2" aria-labelledby="outcome-address-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd"></span>Рабочие документы</p></header>
+    <main class="docs-main">
+      <h2 id="outcome-address-title">Куда записать <em>договорённость?</em></h2>
+      <div class="address-map">
+        <article class="meeting-sheet">
+          <p class="source-label">Проверенное саммари · 23 ноября</p>
+          <h3>Заменить «партнёр» на «агент»</h3>
+          <p class="summary-row"><b>Решение</b>В клиентских текстах используем слово «агент».</p>
+          <p class="summary-row"><b>Задача</b>Заменить «партнёр» на «агент» в текстах плагина.</p>
+        </article>
+        <div class="map-link to-object" aria-hidden="true"></div>
+        <div class="address-object">
+          <p class="route-question">К какому объекту относятся оба итога?</p>
+          <div class="product-tab" data-step="1">Продукт</div>
+        </div>
+        <div class="address-outputs">
+          <p class="route-question" data-step="1">В какой файл?</p>
+          <div class="output-files" data-step="2">
+            <article><h3>_решения.md</h3><p>В клиентских текстах пишем «агент». «Партнёр» можно спутать с деловым партнёром.</p></article>
+            <article><h3>_делаем.md</h3><p>Задача исправить прежние тексты</p></article>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="docs-foot"><span data-step="2">Саммари остаётся в папке встречи. Её итоги могут попасть в файлы разных проектов и отделов.</span></footer>
+  </div>
+</section>
+
+<section class="slide" id="s26-update-record" data-steps="2" aria-labelledby="update-record-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd"></span>Рабочие документы</p></header>
+    <main class="docs-main">
+      <h2 id="update-record-title">Как обновляется <em>запись?</em></h2>
+      <div class="update-flow">
+        <div class="update-rule">
+          <h3>Агент читает файл</h3>
+          <div class="file-choice"><b>Задача уже есть</b><p>Показывает прежний текст и предлагает правку.</p></div>
+          <div class="file-choice new-record"><b>Задача новая</b><p>Предлагает, что записать и куда.</p></div>
+        </div>
+        <div class="change-paper">
+          <div class="file-heading"><span>Продукт</span> / _делаем.md</div>
+          <div class="paper-state initial-state">
+            <p>Текущие задачи</p><div class="file-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="task-preview" data-step="1">
+            <p class="proposal-state">Агент предлагает добавить</p>
+            <p class="written-state">Руководитель подтвердил → агент записал</p>
+            <h3>Заменить «партнёр» на «агент» в клиентских текстах плагина</h3>
+            <p class="task-source">Основание — решение о слове «агент».</p>
+          </div>
+          <p class="approval-prompt" data-step="1">Руководитель проверяет текст и место записи.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="docs-foot last-foot" data-step="2">
+      <p><b>Общий контекст для человека и AI</b><br>Команда видит задачу продукта. Агент может взять её в повестку.</p>
+      <small class="demo-cue"><b>BB</b> Утренняя встреча 3 декабря<br>Открыть обновлённый файл</small>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" id="s27-meeting-cases" data-steps="1" aria-labelledby="meeting-cases-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd"></span>Рабочие документы</p></header>
+    <main class="case-main">
+      <h2 id="meeting-cases-title">Что обновилось после встречи <em>с клиентом?</em></h2>
+      <div class="case-scene">
+        <div class="case-start">
+          <div class="meeting-paper">
+            <span class="case-label">27 ноября</span>
+            <h3>Саммари<br>встречи</h3>
+            <div class="paper-ink" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <span class="case-arrow" aria-hidden="true">→</span>
+          <div class="closed-folder"><h3>Досье клиента</h3></div>
+        </div>
+        <div class="case-dossier" data-step="1">
+          <div class="dossier-tab">Досье клиента</div>
+          <ul class="file-spread">
+            <li><h3>Делаем</h3><p>Закрыли выполненные задачи, добавили новые.</p></li>
+            <li><h3>Решения</h3><p>Записали принятое правило.</p></li>
+            <li><h3>Планы</h3><p>Добавили пожелания клиента.</p></li>
+            <li><h3>Вводная</h3><p>Уточнили условия работы с клиентом.</p></li>
+            <li><h3>Описание компании</h3><p>Указали, что агент берёт цифры прямо из учётной системы.</p></li>
+            <li><h3>Хроника</h3><p>Отметили, что уже заработало.</p></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s28-shared-context" data-status="принят" data-steps="1" aria-label="От разговора к рабочим документам">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>04</b><span class="kd"></span>Рабочие документы</p></header>
+    <main class="recap-main">
+      <div class="recap-headings">
+        <h2 class="recap-question">Откуда агент <em>это узнает?</em></h2>
+        <h2 data-step="1">Договорённости уже <em>в пространстве</em></h2>
+      </div>
+      <div class="recap-camera">
+        <div class="recap-route" data-step="1">
+          <div class="meeting-folder"><span>Папка встречи</span></div>
+          <ol class="route-stops" aria-label="Как разговор менял форму">
+            <li>
+              <img src="img/герои-разговора.webp" alt="" class="route-mark">
+              <b>Разговор</b>
+            </li>
+            <li>
+              <svg class="route-mark" viewBox="0 0 162 110" aria-hidden="true">
+                <rect x="7" y="20" width="148" height="74" rx="14" fill="var(--ink)"/>
+                <path d="M24 55h7m7-9v18m10-26v34m10-24v16m10-36v52m10-44v34m10-22v14m10-32v50m10-38v24m10-17v11m10-8h8" fill="none" stroke="var(--tint-edge)" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <b>Запись</b>
+            </li>
+            <li>
+              <svg class="route-mark" viewBox="0 0 162 110" aria-hidden="true">
+                <path d="M32 8h85l16 17v78H32z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+                <g fill="var(--teal-deep)"><circle cx="48" cy="34" r="5"/><circle cx="48" cy="57" r="5"/><circle cx="48" cy="80" r="5"/></g>
+                <path d="M62 34h46M62 57h55M62 80h32" stroke="var(--ink-soft)" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <b>Транскрипт</b>
+            </li>
+            <li>
+              <svg class="route-mark" viewBox="0 0 162 110" aria-hidden="true">
+                <path d="M32 8h85l16 17v78H32z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+                <path d="M48 35h57M48 51h30M48 72h25" stroke="var(--ink-soft)" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="119" cy="78" r="21" fill="var(--teal-deep)"/>
+                <path d="m109 78 7 7 14-16" fill="none" stroke="var(--card)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <b>Саммари<br>встречи</b>
+            </li>
+          </ol>
+        </div>
+        <div class="product-board">
+          <div class="board-tab">Продукт</div>
+          <h3 data-step="1">Рабочие документы</h3>
+          <article class="board-note decision-note">
+            <h4>Решения</h4>
+            <p>В клиентских текстах пишем «агент».</p>
+          </article>
+          <article class="board-note task-note" data-step="1">
+            <h4>Делаем</h4>
+            <p>Заменить «партнёр» на «агент» в текстах плагина.</p>
+          </article>
+        </div>
+      </div>
+      <p class="recap-result" data-step="1">Команда и агент открывают <strong>одни и те же документы.</strong></p>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Блок 5 · Помощь агента во время встречи ===== -->
+<section class="slide divider" id="s29-live-divider" aria-labelledby="live-divider-title">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <p class="num">05</p>
+        <h2 id="live-divider-title">Агент во&nbsp;время встречи</h2>
+      </div>
+      <img class="art" src="img/агент-на-встрече.webp?v=46781bd0" alt="Пока двое коллег разговаривают, агент сверяется с документом и подсказывает в чате">
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 296 40" role="img" aria-label="Блок 5 из 5">
+        <line x1="20" y1="20" x2="276" y2="20"/>
+        <circle class="done" cx="20" cy="20" r="9"/><circle class="done" cx="84" cy="20" r="9"/>
+        <circle class="done" cx="148" cy="20" r="9"/><circle class="done" cx="212" cy="20" r="9"/>
+        <circle class="now" cx="276" cy="20" r="14"/>
+      </svg>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" id="s30-live-meeting" data-steps="3" aria-labelledby="live-meeting-title">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>05</b><span class="kd" aria-hidden="true"></span>Агент во время встречи</p></header>
+    <main class="flow-main">
+      <h2 id="live-meeting-title">Откуда агент берёт <em>подсказку?</em></h2>
+      <div class="meeting-flow">
+        <div class="flow-sources">
+          <div class="flow-record">
+            <div class="flow-speech">
+              <div class="speech-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <h3>Разговор идёт</h3>
+            </div>
+            <span class="flow-record-link" data-step="1" aria-hidden="true">↓</span>
+            <div class="flow-transcript" data-step="1">
+              <div class="flow-paper" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div><h3>Текущий текст встречи</h3><p>Реплики появляются по ходу разговора</p></div>
+            </div>
+            <ul class="flow-tools" data-step="1" aria-label="Откуда берётся живой текст">
+              <li>Сервис звонка <span>Zoom</span></li>
+              <li>Приложение <span>MacWhisper</span></li>
+              <li>Бот <span>в звонке</span></li>
+            </ul>
+          </div>
+          <div class="flow-context" data-step="2">
+            <div class="flow-folder" aria-hidden="true"></div>
+            <div><h3>Материалы из пространства</h3><p>Повестка, прошлое решение</p></div>
+          </div>
+        </div>
+        <div class="flow-merge" data-step="2" aria-hidden="true"></div>
+        <div class="flow-reader" data-step="2">Агент</div>
+        <span class="flow-arrow" data-step="3" aria-hidden="true">→</span>
+        <div class="flow-chat" data-step="3">
+          <p>Вы задаёте вопрос</p>
+          <h3>Агент подсказывает в чате</h3>
+        </div>
+      </div>
+      <!-- Ведущему. Zoom: организатор включает транскрипцию, участник с правом сохранения передаёт текст агенту.
+           MacWhisper: участник запускает распознавание на своём Mac, в звонке или через микрофон в переговорной.
+           Бот: входит в звонок и передаёт новые реплики, если подключение настроено.
+           https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0085682
+           https://docs.recall.ai/docs/bot-real-time-transcription -->
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s31-live-uses" data-steps="3" aria-labelledby="live-uses-title">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>05</b><span class="kd" aria-hidden="true"></span>Агент во время встречи</p></header>
+    <main class="live-main">
+      <h2 id="live-uses-title">Чем агент <em>может помочь?</em></h2>
+      <div class="live-use-grid">
+        <article class="live-use-card">
+          <h3>Собеседование</h3>
+          <p>Подсказать, какой важный вопрос кандидату ещё не задали.</p>
+        </article>
+        <article class="live-use-card" data-step="1">
+          <h3>Переговоры с клиентом</h3>
+          <p>Подсказать, какой аргумент в пользу покупки ещё можно добавить.</p>
+        </article>
+        <article class="live-use-card" data-step="2">
+          <h3>Планёрка</h3>
+          <p>Подсветить, что важное ещё не обсудили.</p>
+        </article>
+        <article class="live-use-card" data-step="3">
+          <h3>Мозговой штурм</h3>
+          <p>Предложить идею, которую ещё никто не называл.</p>
+        </article>
+        <span class="live-use-focus" aria-hidden="true"></span>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s32-live-demo" data-steps="1" aria-labelledby="live-demo-title">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker"><b>05</b><span class="kd" aria-hidden="true"></span>Агент во время встречи</p></header>
+    <main class="demo-main">
+      <div class="demo-copy">
+        <h2 id="live-demo-title">Открываем <em>BB</em></h2>
+        <p>Проверим на нашем семинаре</p>
+        <ul aria-label="Что поручаем агенту">
+          <li>Сразу — выбрать вопрос, который поможет применить материал</li>
+          <li>Дальше — следить за вопросами до конца обсуждения</li>
+        </ul>
+      </div>
+      <div class="demo-conversation" aria-label="Вопрос агенту во время семинара">
+        <span class="demo-light" aria-hidden="true"></span>
+        <div class="demo-chat">
+          <div class="demo-chat-header">
+            <p>Чат с агентом</p>
+            <button type="button" id="copy-demo-request" data-step="1">Скопировать запрос</button>
+          </div>
+          <blockquote id="demo-request" data-step="1">Подключись к текущей записи семинара в MacWhisper и прочитай её с начала. Сразу выбери из уже заданных вопросов тот, который лучше всего помогает применить материал на практике. Заполни последний слайд семинара «Встречи» — «Вопрос семинара»: добавь сам вопрос, шуточную награду и одну фразу, почему ты его выбрал. Имя автора укажи, только если точно знаешь, кто спросил.
+
+После правки не завершай ход: продолжай читать новые реплики до конца блока вопросов. Если ведущие перешли дальше, а вопрос остался без ответа, коротко ответь в чате. Если услышишь важную ошибку — поправь. В остальное время не перебивай.</blockquote>
+          <p id="demo-copy-status" role="status"></p>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Кейс · Встреча собственника и HR ===== -->
+<section class="slide divider" id="s-hr-case-intro" aria-labelledby="hr-case-intro-title" data-status="принят">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" stroke-width="2" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Семинар 3 <span class="kd" aria-hidden="true"></span> Встречи</p></header>
+    <main class="mid">
+      <div>
+        <h2 id="hr-case-intro-title">Кейс клиента</h2>
+        <p class="hr-intro-caption">Как разобрать встречу с учётом прав участников</p>
+      </div>
+      <img class="art" src="img/герои-разговора.webp" alt="Двое коллег разговаривают">
+    </main>
+    <footer class="foot">
+      <svg class="path" viewBox="0 0 296 40" role="img" aria-label="Все пять блоков пройдены">
+        <line x1="20" y1="20" x2="276" y2="20"/>
+        <circle class="done" cx="20" cy="20" r="9"/><circle class="done" cx="84" cy="20" r="9"/>
+        <circle class="done" cx="148" cy="20" r="9"/><circle class="done" cx="212" cy="20" r="9"/>
+        <circle class="done" cx="276" cy="20" r="9"/>
+      </svg>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" id="s-hr-case-brief" data-steps="4" aria-labelledby="hr-case-brief-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker">Кейс клиента</p></header>
+    <main class="hr-brief">
+      <h2 id="hr-case-brief-title">Встреча собственника <em>и HR</em></h2>
+      <div class="hr-brief-grid">
+        <aside class="hr-situation" aria-label="Что произошло на встрече">
+          <p class="hr-situation-label">Два фонда премий</p>
+          <article class="hr-fund"><h3>Сервисное подразделение</h3><p>Фонд утвердили</p></article>
+          <article class="hr-fund hr-fund-pending"><span class="hr-pending-dot ai-breathe" aria-hidden="true"></span><h3>Второе подразделение</h3><p>Ждут проверки расчёта</p></article>
+          <p class="hr-situation-note">Обсудили топ-менеджера. Оценка остаётся вне его профиля.</p>
+          <div class="hr-deadlines"><p><b>К пятнице</b> руководители обоих подразделений готовят предложения по командам.</p><p><b>До завтра</b> финдиректор проверяет расчёт.</p></div>
+        </aside>
+        <div class="hr-brief-requirements">
+          <h3 data-step="1">Требования к агенту</h3>
+          <dl>
+            <div data-step="1"><dt>До встречи</dt><dd>Каждому участнику справку из доступных ему источников. Протокол из Confluence, открытые поручения из Битрикса, расчёт из 1С.</dd></div>
+            <div data-step="2"><dt>После встречи</dt><dd>Закрытый протокол и оценка топ-менеджера только собственнику и HR. Руководителю сервиса выписку об утверждённом фонде, руководителю второго подразделения выписку о проверке и отложенном решении. До публикации показать текст и получателей.</dd></div>
+            <div data-step="3"><dt>Личный фрагмент</dt><dd>Убрать личную просьбу из протокола, выписок, задач и памяти агента. Решить, как обработать исходную запись и транскрипт.</dd></div>
+            <div data-step="4"><dt>Поручения</dt><dd>Подтвердить текст, исполнителей и сроки. Создать три карточки в Битриксе. К следующей встрече проверить статусы и решение по второму фонду.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section class="slide" id="s-hr-case-flow" data-steps="5" aria-labelledby="hr-case-flow-title" data-status="принят">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker">Кейс клиента</p></header>
+    <main class="hr-flow">
+      <h2 id="hr-case-flow-title">Как собрать <em>на svaib</em></h2>
+      <aside class="hr-source-strip" aria-label="Что настраиваем у компании">
+        <div><h3>Карта и правила</h3><p>Адреса источников и правила обработки. Доступ проверяют системы.</p></div>
+        <div><h3>Confluence Cloud</h3><p>Atlassian MCP и ссылка на протокол</p></div>
+        <div><h3>Битрикс24</h3><p>Официальный MCP к задачам. Проект и исполнители.</p></div>
+        <div><h3>1С</h3><p>Настраиваемый MCP для чтения разрешённого расчёта</p></div>
+      </aside>
+      <ol class="hr-stages" aria-label="От справки до следующей встречи">
+        <li class="hr-stage" data-step="1">
+          <h3>Повестка встречи</h3>
+          <p>Добавляем к скиллу чтение трёх источников с правами участника.</p>
+          <div class="hr-paper"><b>Справка участника</b><span>Договорённости и вопросы</span></div>
+        </li>
+        <li class="hr-stage" data-step="2">
+          <h3>Разбор встречи</h3>
+          <p>До запуска убираем личный фрагмент из рабочей копии.</p>
+          <div class="hr-paper hr-paper-input"><b>Рабочий транскрипт</b></div>
+          <span class="hr-down" aria-hidden="true"></span>
+          <div class="hr-paper"><b>Проверенное саммари</b><span>В закрытой папке</span></div>
+        </li>
+        <li class="hr-stage hr-stage-approval" data-step="3">
+          <h3>Согласование и запись</h3>
+          <p>Руководитель подтверждает тексты и получателей. Скилл «Обновление документов» правит файлы.</p>
+          <div class="hr-paper hr-paper-approval"><b>Пакет правок</b><span class="hr-approval-dot ai-breathe" aria-hidden="true"></span></div>
+          <div class="hr-publication" data-step="4">
+            <div><b>Confluence</b><span>Закрытый протокол</span></div>
+            <div><b>Файлы</b><span>Адресные выписки. Решение и вопрос в файлах объекта.</span></div>
+            <div><b>Битрикс</b><span>Три карточки задач</span></div>
+            <p>Запись в Confluence и Битрикс, доставка выписок требуют настройки.</p>
+          </div>
+        </li>
+        <li class="hr-stage" data-step="5">
+          <h3>Следующая повестка</h3>
+          <p>Агент снова обращается к рабочим системам.</p>
+          <div class="hr-paper"><b>Что изменилось</b><span>Статусы задач по ссылкам. Решение по фонду в журнале.</span></div>
+        </li>
+      </ol>
+    </main>
+  </div>
+</section>
+<section class="slide" id="s36-meeting-task" data-steps="2" aria-labelledby="meeting-task-title">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1830 120 L1880 206 L1780 206 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="-60" cy="1120" r="210" fill="none" stroke="currentColor" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker">Задание на две недели</p></header>
+    <main class="meeting-task-main">
+      <h2 id="meeting-task-title">Попробуйте <em>на одной встрече</em></h2>
+      <div class="meeting-task-route">
+        <article class="task-example">
+          <div class="task-illustration task-summary" aria-hidden="true"><span></span><i></i><i></i><i></i></div>
+          <div>
+            <p class="task-level">Минимум</p>
+            <h3>Разберите встречу</h3>
+            <p>Дайте агенту полный транскрипт. Проверьте, верно ли в саммари записаны договорённости.</p>
+          </div>
+        </article>
+        <div class="task-arrow" data-step="1" aria-hidden="true">→</div>
+        <article class="task-example task-next" data-step="1">
+          <div class="task-illustration task-document" aria-hidden="true"><span></span><i></i><i></i><i></i></div>
+          <div>
+            <p class="task-level">Максимум</p>
+            <h3>Обновите рабочий документ</h3>
+            <p>Возьмите одну подтверждённую договорённость. Согласуйте правку и проверьте результат в документе.</p>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="task-example-cue" data-step="2">На встречу с вашей командой принесите <strong>один разбор</strong> или покажите, где застряли.</footer>
+  </div>
+</section>
+
+<section class="slide" id="s37-meetings-next" aria-labelledby="meetings-next-title">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="sh sh-spin k-yellow" d="M1770 146 L1819 231 L1721 231 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-breathe k-pink" cx="-60" cy="1085" r="135" fill="currentColor" opacity="0.08"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="kicker">Практикум «Работаем вместе с AI»</p></header>
+    <main class="meetings-next-main">
+      <h2 id="meetings-next-title">Что <em>дальше</em></h2>
+      <ol class="meetings-timeline">
+        <li>
+          <p class="timeline-when">Сегодня</p>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <h3>Встречи</h3>
+        </li>
+        <li>
+          <p class="timeline-when">Между семинарами</p>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <h3>Встреча с вашей командой</h3>
+          <p class="timeline-about">Разберём ваш пример и поможем там, где вы застряли.</p>
+        </li>
+        <li>
+          <p class="timeline-when"><time datetime="2026-12-17">17 декабря</time></p>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <h3>Мои показатели и данные</h3>
+          <p class="timeline-about">Как описать показатели и получать цифры из ваших рабочих источников.</p>
+        </li>
+      </ol>
+    </main>
+  </div>
+</section>
+
+<section class="slide divider qa" id="s38-meetings-questions" aria-labelledby="meetings-questions-title">
+  <div class="stripe"></div>
+  <svg class="shapes" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="blob" d="M1180 330 C1230 190 1420 130 1580 170 C1740 210 1840 330 1830 480 C1820 620 1760 700 1780 800 C1800 900 1660 960 1500 940 C1340 920 1200 870 1150 740 C1100 610 1130 470 1180 330 Z"/>
+    <path class="sh sh-spin k-yellow" d="M1010 90 L1062 180 L958 180 Z" fill="currentColor" opacity="0.12"/>
+    <circle class="sh sh-drift" cx="1960" cy="-40" r="210" fill="none" stroke="currentColor" opacity="0.22"/>
+  </svg>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p></header>
+    <main class="mid">
+      <div>
+        <h2 id="meetings-questions-title">Ответы на вопросы</h2>
+        <ul class="contacts">
+          <li><span class="k">Вопросы после семинара</span><b>рабочий чат</b></li>
+          <li><span class="k">Канал «освAIваемся»</span><b>@svaib_lab</b></li>
+        </ul>
+      </div>
+      <img class="art" src="img/ai-partner-telegram.webp" alt="svaib с QR-кодом Telegram-канала «освAIваемся» — t.me/svaib_lab">
+    </main>
+  </div>
+</section>
+
+<!-- Слайды, которые идут перед финалом, вставляются выше. -->
+<section class="slide" id="s39-seminar-question" aria-labelledby="seminar-question-title">
+  <div class="stripe"></div>
+  <div class="frame">
+    <header class="top"><p class="brand">sv<span>ai</span>b<span>.</span></p><p class="meta">Семинар 3 <span class="kd" aria-hidden="true"></span> Встречи</p></header>
+    <main class="question-finale">
+      <h2 id="seminar-question-title">Вопрос <em>семинара</em></h2>
+      <!-- Агенту: впиши только текст в четыре элемента data-field ниже. Если автор неизвестен, оставь author пустым. -->
+      <div class="question-spread">
+        <div class="question-voice">
+          <span class="quote-mark" aria-hidden="true">«</span>
+          <blockquote data-field="question">Что делать, если у нас уже есть свой скилл для разбора переговоров, а у svaib другой?</blockquote>
+          <p class="awaiting-question">Здесь появится вопрос из зала.</p>
+          <p data-field="author">Андрей</p>
+        </div>
+        <aside class="question-prize" aria-label="Награда за вопрос">
+          <div class="medal" aria-hidden="true"><i></i></div>
+          <div class="prize-copy">
+            <p class="prize-label">Награда</p>
+            <h3 data-field="award">Орден «За скилл без увольнения»</h3>
+            <p data-field="reason">Вопрос можно проверить на ближайших переговорах: сохранить свой разбор и добавить перенос решений и задач в рабочие документы.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const spread = document.currentScript.closest('section').querySelector('.question-spread');
+      function fitQuestion() {
+        if (!spread.clientHeight) return;
+        for (const column of spread.children) {
+          column.style.removeProperty('font-size');
+          let size = parseFloat(getComputedStyle(column).fontSize);
+          while (column.offsetHeight > spread.clientHeight - 24 && size > 26) {
+            size -= 1;
+            column.style.fontSize = size + 'px';
+          }
+        }
+      }
+      new ResizeObserver(fitQuestion).observe(spread);
+      new MutationObserver(fitQuestion).observe(spread, { childList: true, characterData: true, subtree: true });
+      document.fonts.ready.then(fitQuestion);
+    })();
+  </script>
+</section>
+
+</div>
+<script src="slides.js?v=4b8973af"></script>
+</body>
+</html>

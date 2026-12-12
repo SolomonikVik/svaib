@@ -4,7 +4,7 @@ source: "https://modelcontextprotocol.io"
 source_type: docs
 status: processed
 added: 2026-02-05
-updated: 2026-08-28
+updated: 2026-11-26
 review_by: 2026-10-25
 tags: [mcp, protocol, tools, integration, anthropic, linux-foundation, google-drive]
 publish: false
@@ -34,7 +34,7 @@ publish: false
 
 **Слой данных (протокол):**
 - JSON-RPC 2.0
-- Lifecycle management (инициализация, согласование возможностей, завершение)
+- Обнаружение сервера и согласование версии и возможностей. С ревизии `2026-07-28` нет протокольной сессии и начального `initialize`, а для обнаружения используется `server/discover`. [Изменения ревизии](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
 
 **Транспортный слой:**
 
@@ -69,6 +69,7 @@ Streamable HTTP заменил оригинальный SSE-транспорт (
 |----------|-----------|--------|
 | **Tasks** | Durable execution, отложенное получение результатов | Experimental |
 | **Apps** | Интерактивный HTML UI (графики, формы) в чатах | Extension (ext-apps) |
+| **[Skills over MCP](skills-over-mcp.md)** | Обнаружение скиллов и чтение их файлов как Resources | Опциональное расширение (ext-skills) |
 
 ## Версии спецификации
 
@@ -79,7 +80,8 @@ MCP использует дата-версионирование (`YYYY-MM-DD`).
 | 2024-11-05 | Final | Запуск: Tools, Resources, Prompts, STDIO + SSE |
 | 2025-03-26 | Final | Первая ревизия |
 | 2025-06-18 | Final | Elicitation, Structured Tool Output, OAuth Resource Server, Resource Links |
-| **2025-11-25** | **Current** | Tasks (experimental), OpenID Connect, Icons, Incremental Scope Consent, Tool Naming, SSE Polling |
+| 2025-11-25 | Final | Tasks (experimental), OpenID Connect, Icons, Incremental Scope Consent, Tool Naming, SSE Polling |
+| **2026-07-28** | **Current** | Запросы независимы от транспортной сессии. Версия и возможности клиента передаются с каждым запросом |
 
 ### Ключевые изменения после мая 2025
 
@@ -179,12 +181,12 @@ MCP использует дата-версионирование (`YYYY-MM-DD`).
 | Audience | Resource Indicators (RFC 8707) |
 | Scope | Fine-grained per tool (`mcp:tools`) |
 | Origin | Сервер MUST вернуть 403 для невалидных Origin |
-| Сессия | `Mcp-Session-Id` — untrusted input |
+| Сессия в старых ревизиях | `Mcp-Session-Id` — untrusted input |
 | Registry | Namespace authentication через DNS |
 
 ### Что клиенты делают на практике (замер 28.08.2026)
 
-Норма про серверный поток говорит **MAY**: клиент вправе открыть `GET` на MCP-эндпоинт и держать SSE, а вправе не открывать. Значит «доедет ли `notifications/tools/list_changed`» из текста спецификации не выводится — только замером.
+В ревизии `2025-11-25` серверный поток по `GET` был опциональным. Замер ниже относится к старому контракту. В ревизии `2026-07-28` его заменяет подписка через `subscriptions/listen`. Поддержку новой подписки клиентами этот замер не подтверждает. [Изменения ревизии](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
 
 Замер на боевом сервере (`405` на `GET` + запись попытки, восемь подключений):
 
@@ -200,7 +202,7 @@ MCP использует дата-версионирование (`YYYY-MM-DD`).
 - **И запрашивает протокол `2024-11-05`** — на две ревизии старше того, что тот же клиент просит при `initialize` (`2025-06-18`). Поток открывается отдельным путём со старым контрактом.
 - `Last-Event-ID` не прислал ни один клиент — возобновления никто не просил.
 
-**Практический вывод:** если уведомление о смене набора инструментов нужно всем клиентам, поток его не обеспечит. Дешёвая замена — отдавать в ответе какой-нибудь ручки короткий отпечаток доступного набора: агент сравнивает две строки и сам понимает, что кэш `tools/list` устарел.
+**Практический вывод:** старый поток не обеспечивал уведомление всем проверенным клиентам. Когда подписка недоступна, дешёвая замена — отдавать в ответе обычной ручки короткий отпечаток доступного набора. По нему агент узнаёт, что кэш `tools/list` устарел.
 
 ### Локальные серверы (STDIO)
 
@@ -244,7 +246,7 @@ MCP теперь под **Linux Foundation Projects, LLC**.
 
 MCP-серверы и Agent Skills (SKILL.md) — комплементарные механизмы: MCP даёт доступ к данным и инструментам, скилл описывает КАК с ними работать. Best practice от Anthropic: в SKILL.md явно указывать имя MCP-сервера и инструмента. Пример: скилл маркетинговой аналитики ссылается на BigQuery MCP-сервер и конкретную таблицу вместо ожидания CSV от пользователя. Это делает скилл самодостаточным — AI знает откуда брать данные.
 
-Подробнее о Skills: [../skills/!skills.md](../skills/!skills.md).
+Формат инструкций описан в [Agent Skills](../skills/!skills.md). Расширение [Skills over MCP](skills-over-mcp.md) добавляет доставку самих инструкций и вспомогательных файлов с сервера. Совместимость с расширением проверяют отдельно от обычных MCP Tools и Resources.
 
 ## Заметные MCP-серверы
 
@@ -262,7 +264,7 @@ Production-ready или перспективные MCP-серверы, кото�
 
 ## Ограничения
 
-1. **Stateful по дефолту** — lifecycle management, масштабирование в работе (SEP-1442)
+1. **Смешанный парк клиентов** — с `2026-07-28` запросы не зависят от состояния протокольной сессии, но клиенты прежних ревизий могут требовать совместимости со старым lifecycle
 2. **Tasks экспериментальны** — async-операции только добавляются
 3. **Нет sandboxing** — протокол не определяет модель изоляции, зависит от хоста
 4. **STDIO — один клиент** — не масштабируется, нет авторизации, нет remote discovery
@@ -274,7 +276,7 @@ Production-ready или перспективные MCP-серверы, кото�
 ## Источники
 
 - modelcontextprotocol.io (спецификация, changelog, roadmap, governance, registry, clients, extensions)
-- modelcontextprotocol.io/specification/versioning — текущая версия 2025-11-25
+- [Версии MCP](https://modelcontextprotocol.io/specification/versioning) — текущая ревизия и правила версионирования
 
 ## Связанные файлы
 

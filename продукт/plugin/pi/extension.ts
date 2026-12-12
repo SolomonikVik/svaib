@@ -9,6 +9,8 @@ import { identityDetails, identityHistory, identityTool, modelVisibleMcpResult }
 import { usageSnapshot } from "./usage-snapshot.ts";
 import { registerDelegation } from "./delegation.ts";
 import { MapContext, hasContext } from "./map-context.ts";
+import { SkillAdjustments } from "./skill-adjustments.ts";
+import { pythonRuntime, resetPythonRuntime, pythonFailureHint } from "./python-runtime.ts";
 import { Type } from "typebox";
 import {
   createAgentSession, DefaultResourceLoader, SessionManager, getAgentDir, VERSION,
@@ -25,16 +27,18 @@ const runtimeVersion = VERSION;
 
 /** No shell interpolation, no credentials or model inputs in logs. */
 async function python(script: string, args: string[], input: unknown, signal?: AbortSignal): Promise<any> {
+  signal?.throwIfAborted();
+  const executable = pythonRuntime();
   return new Promise((accept, reject) => {
     const env: NodeJS.ProcessEnv = { ...process.env, PYTHONIOENCODING: "utf-8", PLUGIN_ROOT: root };
     // Pi's package and cwd determine the policy, even when launched from Claude.
     delete env.CLAUDE_PLUGIN_ROOT;
     delete env.CLAUDE_PROJECT_DIR;
     delete env.CLAUDE_CODE_IS_COWORK;
-    const child = spawn(process.env.SVAIB_PYTHON || "python3", ["-B", resolve(root, "hooks", script), ...args], {
-      stdio: ["pipe", "pipe", "pipe"], env,
+    const child = spawn(executable, ["-B", resolve(root, "hooks", script), ...args], {
+      stdio: ["pipe", "pipe", "pipe"], env, windowsHide: true,
     });
-    let stdout = "", bytes = 0, settled = false;
+    let stdout = "", stderr = "", bytes = 0, settled = false;
     const fail = (error: Error) => {
       if (settled) return;
       settled = true;
@@ -47,9 +51,12 @@ async function python(script: string, args: string[], input: unknown, signal?: A
     const timer = setTimeout(() => fail(new Error(`svaib: ${script} timed out`)), 15_000);
     signal?.addEventListener("abort", abort, { once: true });
     if (signal?.aborted) abort();
-    child.on("error", () => fail(new Error(`svaib: cannot start ${script}; check Python 3.10+`)));
+    child.on("error", error => {
+      resetPythonRuntime();
+      fail(new Error(`svaib: cannot start ${script}; check Python 3.10+ (${(error as NodeJS.ErrnoException).code ?? "spawn"})`));
+    });
     child.stdin.on("error", () => {});
-    child.stderr.resume();
+    child.stderr.setEncoding("utf8").on("data", data => { stderr = (stderr + data).slice(-4096); });
     child.stdout.setEncoding("utf8");
     child.stdout.on("data", data => {
       bytes += Buffer.byteLength(data);
@@ -61,7 +68,7 @@ async function python(script: string, args: string[], input: unknown, signal?: A
       settled = true;
       clearTimeout(timer);
       signal?.removeEventListener("abort", abort);
-      if (code !== 0) return reject(new Error(`svaib: ${script} failed (${code})`));
+      if (code !== 0) return reject(new Error(`svaib: ${script} failed (${code})${pythonFailureHint(stderr)}`));
       try { accept(stdout.trim() ? JSON.parse(stdout) : {}); }
       catch { reject(new Error(`svaib: invalid response from ${script}`)); }
     });
@@ -128,6 +135,21 @@ export default function svaib(pi: ExtensionAPI, options: { child?: boolean } = {
     }
     return result;
   };
+  // Skill adjustments never block the tool result or the request: a failure is only journaled.
+  // Which reads start Python and how skipped reads keep their folders — skill-adjustments.ts.
+  let adjustCtx: ExtensionContext | undefined;
+  const adjustments = new SkillAdjustments((mode, extra) => bridge(mode, adjustCtx!, extra));
+  const guarded = async (ctx: ExtensionContext, mode: string, run: () => Promise<string>) => {
+    adjustCtx = ctx;
+    try {
+      return await run();
+    } catch (error) {
+      journal("skill-adjustments-error", ctx, { mode, error: String(error) });
+      return "";
+    }
+  };
+  const skillAdjustments = (mode: string, ctx: ExtensionContext, extra: Record<string, unknown>) =>
+    guarded(ctx, mode, () => adjustments.send(mode, extra));
   if (!options.child) registerDelegation(pi, resolve(root, "pi/child-extension.ts"));
 
   // Use Pi's native MCP and its native credential store, including OAuth refresh.
@@ -148,7 +170,6 @@ export default function svaib(pi: ExtensionAPI, options: { child?: boolean } = {
     stopPrompt = state?.data?.stopPrompt || "";
     latestText = "";
     usagePrompt = "";
-    resetSpecs = true;
     map.clear();
     contextKey = "";
   };
@@ -167,6 +188,9 @@ export default function svaib(pi: ExtensionAPI, options: { child?: boolean } = {
     const outgoing = outgoingTree;
     outgoingTree = undefined;
     restoreBranch(event, ctx);
+    // Adjustments of the abandoned branch are not in the new context, and its skill is not active.
+    adjustments.reset();
+    await skillAdjustments("adjust-reset", ctx, {});
     if (outgoing && outgoing.leaf_id === event.oldLeafId) {
       await python("bridge_pi.py", ["usage-branch"], outgoing);
     }
@@ -177,20 +201,24 @@ export default function svaib(pi: ExtensionAPI, options: { child?: boolean } = {
     const key = `${ctx.sessionManager.getSessionId()}\0${ctx.cwd}`;
     if (contextKey !== key) {
       map.clear();
-      contextKey = key;
+      contextKey = "";
       await bridge("reset-specs", ctx);
+      // A resumed session may already have an active skill: learn it once, not on every read.
+      await skillAdjustments("adjust-post", ctx, { hook_event_name: "PostToolUse" });
       const sessionCwd = ctx.sessionManager.getHeader()?.cwd ?? ctx.cwd;
-      const history = options.child ? undefined : identityHistory(ctx.sessionManager.getBranch())
+      // The projection applies both compaction and context edits before the model sees them.
+      const history = options.child ? undefined : identityHistory(ctx.sessionManager.buildSessionProjection().entries)
         .filter(result => result.scope || sessionCwd === ctx.cwd);
-      const initial = await updateMap("first-prompt", ctx, { identity_history: history });
-      if (!initial.parts?.some((part: any) => part.kind === "map")) {
-        await updateMap("compact", ctx, {}, true);
-      }
+      await updateMap("first-prompt", ctx, { identity_history: history });
+      contextKey = key;
       resetSpecs = false;
     }
   });
 
-  pi.on("session_compact", () => { resetSpecs = true; });
+  pi.on("session_compact", async (_event, ctx) => {
+    resetSpecs = true;
+    await skillAdjustments("adjust-compact", ctx, {});
+  });
   // Runs for automatic compaction/overflow recovery inside a turn too.
   pi.on("context_with_system", async (event, ctx) => {
     if (ctx.signal?.aborted) return;
@@ -202,6 +230,10 @@ export default function svaib(pi: ExtensionAPI, options: { child?: boolean } = {
       await bridge("usage-prompt", ctx);
       usagePrompt = prompt;
     }
+    const messages = event.messages.filter(message => message.role !== "custom" || !oldContextTypes.has(message.customType));
+    // A failed branch open has not verified the shared identity. Don't refresh
+    // from that cache or present the failure as compaction. The next turn retries.
+    if (!contextKey) return messages.length === event.messages.length ? undefined : { messages };
     const changed = map.changed();
     if (changed.length) journal("source-invalidation", ctx, { request_id: request, generation,
       changed_count: changed.length, binding_changed: changed.some(path => /[/\\]\.svaib[/\\]platform\.json$/.test(path)) });
@@ -217,7 +249,6 @@ export default function svaib(pi: ExtensionAPI, options: { child?: boolean } = {
     } else if (!map.ready || changed.length) {
       await updateMap("refresh", ctx, { context_nodes: map.nodeIds }, true);
     }
-    const messages = event.messages.filter(message => message.role !== "custom" || !oldContextTypes.has(message.customType));
     const text = map.text;
     const start = messages.findIndex(message => message.role !== "system");
     if (!text || start < 0) return messages.length === event.messages.length ? undefined : { messages };
@@ -265,11 +296,28 @@ export default function svaib(pi: ExtensionAPI, options: { child?: boolean } = {
       // envelope above the server's own structuredContent. Avoid nesting again.
       tool_response: event.structuredContent ?? { content: event.content },
     });
+    let adjustment = "";
+    if (nodeEventTools.has(event.toolName)) {
+      const read = { tool_name: event.toolName, tool_input: event.input };
+      adjustment = await guarded(ctx, "adjust-post", () => adjustments.read(read, { tool_use_id: event.toolCallId }));
+    }
     if (result.identityScope) {
       return { ...visible, details: identityDetails(result.identityScope, event.details,
         event.structuredContent, visible?.content ?? event.content) };
     }
+    // Same position as PostToolUse additionalContext in Claude Code and Codex: right after the read.
+    if (adjustment) return { ...visible, content: [...(visible?.content ?? event.content), { type: "text", text: adjustment }] };
     return visible;
+  });
+
+  // `/skill:name` expands after this event; the adjustment travels with the request as its arguments.
+  // Pi takes the skill name up to the first space, so a bare command gets one before the text.
+  pi.on("input", async (event, ctx) => {
+    if (options.child || !event.text.startsWith("/skill:")) return { action: "continue" };
+    const adjustment = await skillAdjustments("adjust-prompt", ctx, { hook_event_name: "UserPromptSubmit", prompt: event.text });
+    if (!adjustment) return { action: "continue" };
+    const command = event.text.includes(" ") ? event.text : `${event.text} `;
+    return { action: "transform", text: `${command}\n\n${adjustment}` };
   });
 
   pi.on("message_end", event => {

@@ -4,7 +4,7 @@ source: "https://code.claude.com/docs"
 source_type: docs
 status: processed
 added: 2026-01-30
-updated: 2026-10-13
+updated: 2026-11-26
 review_by: 2027-01-13
 tags: [claude-code, tools, plugins, mcp, hooks, agents, anthropic, permissions, sandbox, remote-control, workflows, verification, routines]
 publish: false
@@ -32,6 +32,8 @@ Claude Code расширяется через 6 механизмов. Они м�
 | **LSP Servers** | Code intelligence (Language Server Protocol) | `.lsp.json` | корень проекта |
 
 **Связь:** Skills — подробнее в [knowledge/skills/!skills.md](../skills/!skills.md). Agents — в [knowledge/agents/!agents.md](../agents/!agents.md).
+
+Отдельный вариант без локальной установки — [Skills over MCP](../agents/skills-over-mcp.md#совместимость-на-2026-11-26). Он зависит от режима запуска Claude Code и не сохраняет все возможности локального скилла.
 
 ### Без плагина (встроенные в проект)
 

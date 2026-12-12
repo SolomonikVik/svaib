@@ -2,7 +2,7 @@
 title: "Skills — исполняемые инструкции для AI — сводка знаний"
 status: processed
 added: 2026-01-30
-updated: 2026-10-13
+updated: 2026-11-26
 review_by: 2026-11-11
 tags: [skills, index, marketplace, ecosystem, skill-graph, patterns, tooling, code-enforcement, rule-enforcement, hooks, fallback, verification, claude-5]
 publish: false
@@ -320,6 +320,8 @@ Causes и solutions:
 При конфликте имён — побеждает более высокий уровень.
 
 **Установка:** Вручную (скопировать папку), CLI `npx skills add owner/repo` (Vercel, 40+ агентов), плагин-система Claude Code (`/plugin marketplace add`), CLI `npx plugins add owner/repo` — ставит плагин стандарта [Agent Plugins 1.0](../plugins/agent-plugins-standard.md) в любую распознанную цель (Claude Code, Cursor, Codex, Copilot CLI, VS Code и др.), транслируя формат под клиента. Скиллы переживают такую трансляцию, хуки и субагенты — нет. Codex ставит и нетранслированный плагин Claude Code — [../plugins/codex-plugins.md](../plugins/codex-plugins.md).
+
+**Доставка без локальной установки.** [Skills over MCP](../agents/skills-over-mcp.md) сохраняет формат `SKILL.md`, но отдаёт инструкции и зависимости с сервера по запросу. Поддержка локальных Agent Skills не означает поддержку удалённого обнаружения и активации. Хуки и локальные зависимости проверяются отдельно.
 
 ### Где найти скиллы
 

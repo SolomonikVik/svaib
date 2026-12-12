@@ -1,0 +1,6 @@
+{"hooks": {
+ "PreToolUse": [{"matcher": "Skill", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/emit.py PreToolUse"}]}],
+ "PostToolUse": [{"matcher": "Skill", "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/emit.py PostToolUse"}]}],
+ "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/emit.py UserPromptSubmit"}]}],
+ "UserPromptExpansion": [{"hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/emit.py UserPromptExpansion"}]}]
+}}

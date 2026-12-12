@@ -17,6 +17,7 @@ from pathlib import Path
 
 import inject_company
 import inject_file_spec
+import inject_skill_adjustments
 import inject_space_map
 import hook_space
 from pi_paths import tool_path
@@ -69,7 +70,7 @@ def identity_scope(base: Path) -> str:
 
 
 def restore_identity(ev: dict) -> None:
-    """Rebuild the shared session record from MCP results on Pi's active branch."""
+    """Rebuild the shared session record from intact MCP results visible to Pi."""
     root = inject_space_map.resolve_root(ev, host="pi")
     gen = inject_space_map.load_generator(root) if root else None
     if gen is None:
@@ -88,8 +89,13 @@ def restore_identity(ev: dict) -> None:
         operation = inject_space_map.svaib_operation(result["tool_name"])
         response = result.get("tool_response")
         if operation == "whoami":
+            if inject_space_map.reading_preferences_page(result.get("tool_input")):
+                continue
             try:
-                who = gen.parse_whoami(response)
+                payload = gen.tool_payload(response)
+                if not isinstance(payload, dict) or not isinstance(payload.get("preferences"), str):
+                    continue
+                who = gen.parse_whoami({"structuredContent": payload})
             except (ValueError, TypeError, AttributeError):
                 continue
             if inject_space_map.identity_matches_company(who, view, result.get("tool_input")):
@@ -144,6 +150,8 @@ def _handle(mode: str, raw: dict) -> dict:
         actual = "refresh" if mode == "plain" else mode
         scope = None
         if mode == "node-enter" and operation == "whoami":
+            if inject_space_map.reading_preferences_page(ev.get("tool_input")):
+                return {}
             actual = "post-whoami"
         if mode == "node-enter" and operation == "update_me":
             capture(inject_space_map.run, "post-update-me", ev, host="pi")
@@ -214,6 +222,24 @@ def _handle(mode: str, raw: dict) -> dict:
     if mode == "reset-specs":
         inject_file_spec.markers_clear(ev["session_id"])
         return {}
+    if mode.startswith("adjust-"):
+        # Reads the adapter skipped while no skill was active: remember their folders first.
+        for earlier in ev.get("earlier") or []:
+            if isinstance(earlier, dict):
+                inject_skill_adjustments.run("touch", normalized({**raw, **earlier}), host="pi")
+    if mode in {"adjust-compact", "adjust-reset", "adjust-touch"}:
+        # Compaction drops delivered adjustments, not the current skill; a /tree switch drops both.
+        # The adapter learns the state from `active`: after compaction the skill stays active.
+        if mode != "adjust-touch":
+            inject_skill_adjustments.run(mode.removeprefix("adjust-"), ev, host="pi")
+        return {"active": inject_skill_adjustments.active(ev)}
+    if mode in {"adjust-post", "adjust-prompt"}:
+        # Pi appends the text to the tool result or to the `/skill:` input itself.
+        text = inject_skill_adjustments.run(mode.removeprefix("adjust-"), ev, host="pi")
+        out = {"active": inject_skill_adjustments.active(ev)}
+        if text:
+            out["text"] = text
+        return out
     if mode in {"usage-prompt", "usage-stop", "usage-end", "usage-branch", "usage-fork"}:
         usage_pi.run(mode.removeprefix("usage-"), ev)
         return {}

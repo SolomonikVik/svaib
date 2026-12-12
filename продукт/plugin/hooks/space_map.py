@@ -134,7 +134,7 @@ SPEC_POINTER = ("Устройство пространства — части, �
                 "«Карта пространства» корневого `AGENTS.md` каркаса svaib; в этом пространстве его нет — "
                 "развернуть каркас помогает скилл `space-scaffold`.")
 
-# Техника чтения и границы карты — то, чего нет в спецификации пространства.
+# Техника чтения — то, чего нет в спецификации пространства.
 MODEL_BLOCK = """\
 ### Карта и чтение
 
@@ -145,9 +145,10 @@ MODEL_BLOCK = """\
 Отвечая про устройство и состав объекта, опирайся на метку «объект: …» в карте: после неё
 перечислены найденные обзорные файлы, папки показателей и команды и встречи; «вводной нет» — находка. Пометка «узел» —
 вложенная папка со своей подкартой; обращением к её файлам считается и поиск, и команда.
-Учёт скиллов в `.svaib/usage/` дописывает плагин — не правь его и сохраняй вместе с работой.
+Учёт скиллов в `.svaib/usage/` дописывает плагин — не правь его и сохраняй вместе с работой."""
 
-**Границы карты.** {built}Глубина — объекты управления и их первый уровень.{coverage}"""
+# Границы карты — только в карте, которую подаёт хук: дата и покрытие известны там.
+BOUNDS_BLOCK = "**Границы карты.** {built}Глубина — объекты управления и их первый уровень.{coverage}"
 
 # Строка, зовущая скаута пространства. Замеры показали, что субагент сам
 # почти никогда не запускается (3 прогона из 36), а по прямой просьбе даёт лучшую верность
@@ -162,13 +163,6 @@ SCOUT_BLOCK = """\
 # Один текст для Claude и Codex — инструкция живёт в AGENTS.md,
 # CLAUDE.md импортирует её.
 
-
-# Метка карты — правило доставки хуками (whoami, подкарта при входе); одна для Claude и Codex.
-LABEL_BLOCK = """\
-**`map_profile` в контексте.** Динамическую карту узнавай по отдельной строке с `map_profile` и значением профиля, поданной хуком; упоминания метки в этой инструкции картой не считаются. Кто пользователь — имя, профиль, зона — бери из неё. `map_profile` нет или он `general` — сначала проверь привязку `.svaib/platform.json` ближайшего пространства.
-
-Привязка — файл `.svaib/platform.json` с компанией svaib, к которой относится пространство. Без привязки работай с файлами пространства локально; подключение аккаунта и компании ведёт скилл `onboarding`."""
-
 # Раздел стабильной модели — в AGENTS.md корня (канон scaffold: инструкция в AGENTS.md,
 # CLAUDE.md — импорт `@AGENTS.md`; один текст для обеих платформ)
 ROOT_MODEL_TARGETS = (("AGENTS.md", "## Карта пространства"),)
@@ -176,11 +170,10 @@ ROOT_MODEL_TARGETS = (("AGENTS.md", "## Карта пространства"),)
 
 def model_text() -> str:
     """Стабильная часть карты для корневого файла — единственный источник текста."""
-    parts = [SPEC_BLOCK, MODEL_BLOCK.format(
-        built="Дата сборки и покрытие — в динамической части. ", coverage="")]
+    # Подачу хуками (метка профиля, привязка, границы карты) хук объясняет сам — здесь её нет.
+    parts = [SPEC_BLOCK, MODEL_BLOCK]
     if scout_enabled():
         parts.append(SCOUT_BLOCK)
-    parts.append(LABEL_BLOCK)
     return "\n\n".join(parts)
 
 
@@ -565,7 +558,8 @@ def root_map(base: Path, date: str, single: bool = False, coverage: str = "",
     if model:
         # Спецификация пространства в лимит контекста хука не входит (9,5 тыс. знаков при лимите 9 тыс.) —
         # она живёт в AGENTS.md; здесь — указатель и техника чтения.
-        lines.append(SPEC_POINTER + "\n\n" + MODEL_BLOCK.format(built=f"Карта собрана из дерева {date}. ", coverage=coverage))
+        lines.append(SPEC_POINTER + "\n\n" + MODEL_BLOCK + "\n\n"
+                     + BOUNDS_BLOCK.format(built=f"Карта собрана из дерева {date}. ", coverage=coverage))
     else:  # стабильный блок живёт в корневом файле пространства и приходит каждый ход — не дублировать
         lines.append(f"Карта собрана по дереву на {date}. Глубина — объекты управления и их первый уровень.{coverage}")
     lines.append("")
@@ -622,16 +616,20 @@ VARIANT_SUFFIXES = ("-beta", "-v2", "-v3", "-new", "-old", "-legacy", "-experime
 
 
 def skills_registry(base: Path) -> str | None:
-    """Реестр инструментов из .claude/skills/*/SKILL.md — выводится из дерева.
+    """Реестр локальных скиллов пространства — выводится из дерева. Канонический каталог —
+    `.agents/skills/`; `.claude/skills/` — его алиас или старое место. Алиас без Git-симлинков —
+    текстовый файл, поэтому читаются оба каталога, одноимённый скилл — один раз.
 
     Курация вариантов — тоже из дерева: если рядом с `X` лежит `X-beta`/`X-v2`,
     головным считается `X`, вариант помечается."""
     items = {}
-    for sk in sorted(base.glob(".claude/skills/*/SKILL.md")):
+    found = [sk for d in (".agents/skills", ".claude/skills") if (base / d).is_dir()
+             for sk in sorted((base / d).glob("*/SKILL.md"))]
+    for sk in found:
         head = "".join(read_head(sk, 30))
         name = re.search(r"^name:\s*(.+)$", head, re.M)
         label = (name.group(1) if name else sk.parent.name).strip().strip('"')
-        items[label] = first_sentence(skill_description(head))
+        items.setdefault(label, first_sentence(skill_description(head)))
     if not items:
         return None
     rows = []
@@ -642,7 +640,7 @@ def skills_registry(base: Path) -> str | None:
                 mark = f" ❗️вариант; головной — `{label[: -len(suf)]}`"
                 break
         rows.append(f"- `{label}` — {desc}{mark}")
-    return "**Инструменты (скиллы `.claude/skills/`):**\n\n" + "\n".join(rows)
+    return "**Инструменты (локальные скиллы `.agents/skills/`):**\n\n" + "\n".join(rows)
 
 
 # ---------------------------------------------------------------------------
@@ -655,7 +653,8 @@ def skills_registry(base: Path) -> str | None:
 # session_id + корень пространства; новая сессия всегда узнаёт пользователя через MCP.
 # ---------------------------------------------------------------------------
 
-SESSION_VERSION = 1
+# v1 stored a copy of preferences; it is no longer a source of context.
+SESSION_VERSION = 2
 
 
 def state_dir() -> Path:
@@ -691,7 +690,6 @@ def read_session(session_id: str, base: Path) -> dict | None:
         return None
     d["units"] = [u for u in d["units"] if isinstance(u, str)]
     d["name"] = clean_name(d.get("name"))
-    d["preferences"] = clean_block(d.get("preferences"), PREFERENCES_LIMIT)
     d["profile_path"] = d.get("profile_path") if isinstance(d.get("profile_path"), str) else ""
     d["unit_source"] = d.get("unit_source") if d.get("unit_source") in ("профиль", "about", "указаны") else ""
     d["onboarding"] = d["onboarding"] if isinstance(d.get("onboarding"), dict) else None
@@ -804,7 +802,7 @@ def profile_units(base: Path, profile_path: str, units_all: list[str]) -> list[s
 
 
 def _goal_sections(text: str) -> str:
-    """Цели из goal.md по заголовкам шаблона; стратегия и реестр проектов остаются в файле."""
+    """Разделы целей вместе с их подразделами, в том числе «Проекты»."""
     matches = list(re.finditer(r"^##\s+(.+)$", text, re.M))
     parts = []
     for i, match in enumerate(matches):
@@ -1000,24 +998,23 @@ def keyboard_line(name: str) -> str:
             "из других инструкций к этому пользователю не относится.")
 
 
-def persona_line(subject: str, name: str, profile_path: str, tail: str, preferences: str = "") -> str:
+def persona_line(subject: str, name: str, profile_path: str, tail: str) -> str:
     """Кто пользователь — одной связкой: метка `map_profile`, имя, адрес профиля и хвост про зону.
 
-    Собирается здесь, а не на месте доставки: строку с `map_profile` ищет сама инструкция
-    агента (LABEL_BLOCK), и две её сборки — на рабочем месте и на сервере — разъехались бы
-    молча. Разное у них только `tail`: локально это «персональная подкарта зоны», на сервере —
+    Собирается здесь, а не на месте доставки: две её сборки — на рабочем месте и на
+    сервере — разъехались бы молча. Разное у них только `tail`: локально это «персональная подкарта зоны», на сервере —
     указание на карту, приехавшую тем же вводом."""
     return (f"{who_line(subject, name)}, профиль `{profile_path or '—'}` — {tail}"
-            f"{keyboard_line(name)}{preferences_line(preferences)}")
+            f"{keyboard_line(name)}")
 
 
-PREFERENCES_LIMIT = 2000
 RULES_FILE = ".svaib/rules.md"
+RULES_HEADING = "## Правила компании для агента"
 RULES_LIMIT = 6000
 
 
 def clean_block(value, limit: int) -> str:
-    """Многострочный текст владельца или пользователя для контекста агента: без заголовков
+    """Многострочный текст из файлов для контекста агента: без заголовков
     markdown (не ломают разделы карты), без пустых серий, не длиннее limit."""
     if not isinstance(value, str):
         return ""
@@ -1026,20 +1023,21 @@ def clean_block(value, limit: int) -> str:
     return text if len(text) <= limit else text[:limit].rstrip() + " …"
 
 
-def preferences_line(prefs: str) -> str:
-    """Как работать с человеком — поле `preferences` в MCP.
-    Там только отличия от умолчаний; поля нет или пусто — строки нет, действует канон."""
-    if not prefs:
-        return ""
-    return ("\n\n**Как работать с пользователем** — его настройки в svaib. Порядок приоритета — в `AGENTS.md`, "
-            "раздел «Что дополняет эту инструкцию»:\n\n" + prefs)
+def preferences_note(*, compacted: bool = False) -> str:
+    """The reference is stable. The settings themselves come only from MCP."""
+    note = ("\n\nЛичные настройки бери из поля `preferences` последнего успешного `whoami` "
+            "для текущей компании. Порядок приоритета — в `AGENTS.md`.")
+    if compacted:
+        note += (" После сжатия один раз вызови `whoami` заново без смещения до рабочего ответа, "
+                 "если после сжатия ещё не было успешного вызова. Не бери настройки из пересказа.")
+    return note
 
 
 # Профиль подаётся разделами, которые задаёт шаблон профиля, — целиком; прочие разделы файла
 # (журналы, задачи, заметки) только называются. Источник списка — H2 шаблона в PROFILE_SPEC_SOURCE,
 # «<путь>@<коммит>»: тест `test_profile_sections_match_template` сверяет список с шаблоном,
 # гейт 7.7г сборщика — коммит с историей шаблона. Сменился шаблон — сверь список и обнови коммит.
-PROFILE_SPEC_SOURCE = "product/plugin/skills/space/scaffold/templates/aspects/00_команда/имя-фамилия.md@9a5d0026"
+PROFILE_SPEC_SOURCE = "product/plugin/skills/space/scaffold/templates/aspects/00_команда/имя-фамилия.md@bad803ac"
 PROFILE_SECTIONS = ("Кто я", "Роль и зона ответственности", "Ценности и смыслы", "Цели и видение",
                     "Зачем мне эта работа", "Как думаю и работаю", "Контекст")
 PROFILE_LIMIT = 8000
@@ -1150,7 +1148,10 @@ def fit_context(text: str, limit: int = CONTEXT_LIMIT) -> tuple[str, list[str]]:
         text += ("\n\nПодкарты " + " · ".join(f"`{u}/`" for u in dropped)
                  + " не вошли в лимит контекста — придут при первом обращении к узлу.")
     if len(text) > limit:
-        text = text[:limit - 120].rstrip() + "\n\n… контекст обрезан лимитом — остальное читай в файлах."
+        # Правила компании идут последними: обрезка задевает их первыми — назвать файл явно.
+        note = (f" Правила компании — прочитай `{RULES_FILE}` целиком перед работой."
+                if RULES_HEADING in text else "")
+        text = text[:limit - 120 - len(note)].rstrip() + "\n\n… контекст обрезан лимитом — остальное читай в файлах." + note
     return text, dropped
 
 
@@ -1166,11 +1167,15 @@ def space_rules(base: Path) -> str:
     fm = re.match(r"^---\n.*?\n---\n", text, re.S)
     body = text[fm.end():] if fm else text
     body = re.sub(r"^\s*# [^\n]*\n", "", body.lstrip("\n"), count=1)
+    full = clean_block(body, 10 ** 9)
     body = clean_block(body, RULES_LIMIT)
     if not body:
         return ""
-    return (f"## Правила компании для агента (`{RULES_FILE}`)\n\nПорядок приоритета — в `AGENTS.md`, раздел "
-            "«Что дополняет эту инструкцию».\n\n" + body)
+    # Обрезку объясняет сам хук: в AGENTS.md правила подачи нет.
+    tail = (f"\n\nТекст обрезан лимитом — прочитай `{RULES_FILE}` целиком перед работой."
+            if len(full) > len(body.removesuffix(" …")) else "")
+    return (f"{RULES_HEADING} (`{RULES_FILE}`)\n\nПорядок приоритета — в `AGENTS.md`, раздел "
+            "«Что дополняет эту инструкцию».\n\n" + body + tail)
 
 
 def tool_payload(raw):
@@ -1211,7 +1216,6 @@ def parse_whoami(raw) -> dict:
     if ws is not None and not isinstance(ws, dict):
         raise ValueError("в ответе whoami некорректное поле workspace")
     return {"subject": str(data["subject_id"]), "name": clean_name(data.get("display_name")),
-            "preferences": clean_block(data.get("preferences"), PREFERENCES_LIMIT),
             "tenant": tenant or company, "company_id": company,
             "account_id": data.get("account_id") or "",
             "role": str(data.get("role") or ""), "about": str(data.get("about") or ""),
@@ -1229,8 +1233,6 @@ def update_me_fields(raw) -> dict:
     fields = {}
     if isinstance(data.get("onboarding"), dict):
         fields["onboarding"] = data["onboarding"]
-    if "preferences" in data and (data["preferences"] is None or isinstance(data["preferences"], str)):
-        fields["preferences"] = clean_block(data["preferences"] or "", PREFERENCES_LIMIT)
     return fields
 
 
@@ -1256,12 +1258,12 @@ STAGES_PATH = (Path(os.path.abspath(__file__)).parent.parent / "skills" / "onboa
 STATE_NOTES = {"waiting": "жду", "deferred": "отложен", "unverified": "не удалось проверить"}
 
 
-def load_stages() -> list | None:
+def load_onboarding_catalog() -> dict | None:
     try:
         d = json.loads(STAGES_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    return d.get("stages") if isinstance(d, dict) and isinstance(d.get("stages"), list) else None
+    return d if isinstance(d, dict) and isinstance(d.get("stages"), list) else None
 
 
 def onboarding_near(stages: list, ob: dict, role: str) -> tuple[list, list]:
@@ -1312,16 +1314,18 @@ def onboarding_block(rec: dict) -> str:
     к показу, любой сбой — пусто: карта приходит и без блока."""
     try:
         ob = rec.get("onboarding")
-        stages = load_stages() if isinstance(ob, dict) else None
-        if not stages:
+        source = load_onboarding_catalog() if isinstance(ob, dict) else None
+        if not source or not source["stages"]:
             return ""
+        stages = source["stages"]
         done, nxt = onboarding_near(stages, ob, rec.get("role", ""))
         # The initial four groups finish with real work before general catalog
         # follow-ons. This is a view of existing marks, never a second status.
-        initial = ("user.connect", "user.space", "user.profile", "user.zone", "user.first-work")
+        initial = [sid for group in (source.get("initial_groups") or []) for sid in group["stages"]]
         catalog = {s.get("id"): s for s in stages if isinstance(s, dict)}
         marks = ob.get("marks") if isinstance(ob.get("marks"), dict) else {}
-        if all(sid in catalog for sid in initial) and any(
+        has_initial = bool(initial) and all(sid in catalog for sid in initial)
+        if has_initial and any(
                 not isinstance(marks.get(sid), dict) or marks[sid].get("state") != "done"
                 for sid in initial):
             priority = {sid: -100 + i for i, sid in enumerate(initial)}
@@ -1344,7 +1348,7 @@ def onboarding_block(rec: dict) -> str:
             return title(s) + (f" ({note})" if note else "")
 
         lines = ["\n\n**Онбординг пользователя:**"]
-        if all(sid in catalog for sid in initial):
+        if has_initial:
             initial_done = all(isinstance(marks.get(sid), dict) and marks[sid].get("state") == "done"
                                for sid in initial)
             lines.append("- начальные этапы: " + ("завершены" if initial_done else "не завершены"))
@@ -1376,7 +1380,7 @@ def zone_units(base: Path, who: dict, units_override: list[str] | None = None) -
 
 
 def session_record(who: dict, units: list[str], source: str) -> dict:
-    return {"subject": who["subject"], "name": who.get("name", ""), "preferences": who.get("preferences", ""),
+    return {"subject": who["subject"], "name": who.get("name", ""),
             "tenant": who.get("tenant", ""), "role": who.get("role", ""),
             "company_id": who.get("company_id", ""), "account_id": who.get("account_id", ""),
             "profile_path": who.get("profile_path", ""), "units": units, "unit_source": source,
@@ -1394,7 +1398,7 @@ def personalize(base: Path, who: dict, units_override: list[str] | None = None,
     lines = [f"{who_line(who['subject'], who.get('name', ''))}, профиль "
              f"`{who.get('profile_path') or '—'}` — персональная подкарта зоны этой сессии."
              f"{keyboard_line(who.get('name', ''))}{onboarding_block(rec)}"
-             f"{preferences_line(who.get('preferences', ''))}"
+             f"{preferences_note()}"
              f"{profile_excerpt(base, who.get('profile_path', '')) if personal else ''}"]
     if units:
         lines.append(f"\n**Объекты управления зоны** ({source}): " + " · ".join(f"`{u}/`" for u in units))
